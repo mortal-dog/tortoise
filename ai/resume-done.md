@@ -383,3 +383,12 @@ Phase 0 (D-021).
   (5) the Google sign-in popup flashes too often: at most once per app opening, only when changes wait to sync.
   D-072 player fixes, D-073 jump and reach, D-074 the flash.
 - Done: `07b0ed9` pushed (gates green: 268 Vitest, 16 e2e); worktree `../tortoise-wt-bugs` and branch removed.
+
+## 2026-11-30 — back extension name, forearm plank Core L1, Continue a left session (D-076 to D-078)
+
+- Four player and plan asks (D-076 to D-078). Owner's asks of 2026-11-30: (1) one name for the back
+extension (exercise "Prone back extension" vs ladder level "Prone chest lift": same exercise, same video); (2) Core L1
+dead bug -> forearm plank 3 x 45 s (his picker; needs a checked video); (3) the player's X stays but leaves without the
+"Nothing of it is saved" confirm (his picker); (4) a left session is kept (localStorage per date+slot) and Today shows
+Continue + Done as planned.
+- Done: `d3a4295` pushed (gates green: 275 Vitest, 17 e2e).

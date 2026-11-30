@@ -32,3 +32,8 @@ holds `var ytInitialData = {…};`; walk it for `videoRenderer` (videoId, title 
 clips (10–20 s) often have only 48×27 storyboards (level 0): unusable, pick a longer one. Frames come about one per
 second, so a jump's peak may fall between them: tile several sheets (`ffmpeg … xstack`) and look for the airborne frames.
 A video checked on another day passes its date as `yt()`'s fourth argument (`checked`).
+
+**A title can name the wrong variant (2026-11-30, D-077):** Hinge Health's "How to Do a Plank" is a high plank on
+the hands, not the forearm plank the ladder needed; only the frames showed it. A clinic video with a 160 × 90
+storyboard on a treatment table (Legacy Physical Therapy) lost to a health body's 320 × 180 one with side and front
+views (Children's Hospital Colorado).

@@ -3,16 +3,39 @@
 <!-- Written only by the compact-ai skill. This repo is PUBLIC: project facts only, no personal facts (D-022), English
      only (the owner's words are quoted in English translation). -->
 
-## Open work and next steps (as of 2026-11-27, 16:17 ET)
+## Open work and next steps (as of 2026-11-30, 15:49 ET)
 
-- **Nothing in flight; the handoff sheet is empty.** The owner's 2026-11-27 asks are built and pushed: the sync of all
-  state across devices as `5d0bb73` (D-071), the four player bugs and the Google flash as `07b0ed9` (D-072 to D-074),
-  and the automatic update as `a8c56bd` (D-075); gates green on `a8c56bd`: 271 Vitest in 31 files, build, 16 e2e (one
-  e2e run on `07b0ed9` timed out once in `progress.spec.ts` under load, 35.8 s; it passed alone and in the full rerun).
-- **Live is `06c521d`** (D-071 to D-074), deployed by manual run 46059533911 (2026-11-27 19:50 UTC, 14:50 ET, deploy
-  job green). **Not deployed yet:** `a8c56bd` (D-075); the next scheduled run (23:07 UTC 2026-11-27, 18:07 ET; GitHub
-  starts schedules late) publishes it. A manual deploy run needs his yes in a picker. Note: the first deploy of D-075
-  still reaches phones through the old banner (the running version is the old one); every update after it is automatic.
+- **Nothing in flight; the handoff sheet is empty.** The owner's 2026-11-30 asks are built and pushed as `d3a4295`
+  (D-076 to D-078); gates green on it: 275 Vitest in 32 files, build, 17 e2e.
+- **Live is `9a11afa`** (up to D-075, the automatic update), published by scheduled run 46200454759 (2026-11-28 23:12
+  UTC, 18:12 ET). **Not deployed yet:** `d3a4295`; the next scheduled run (23:07 UTC 2026-11-30, 18:07 ET; GitHub
+  starts schedules late) publishes it. A manual deploy run needs his yes in a picker.
+- **D-076 (`d3a4295`): one name for the back extension.** The owner: "prone back extension and back extension L1 have
+  the same video. If they are the same, let's use the same term across the app." The exercise `prone-chest-lift` reads
+  "Back extension"; every ladder level starts with it ("Back extension, arms by the sides" … "Back extension, a loaded
+  backpack on the upper back, starting at 2 kg"); the morning block's step 4 note is "Back extension, arms in a W".
+  Ids unchanged (logs and finished steps still match). Plan §5 table, §7.6, Appendix A updated.
+- **D-077 (`d3a4295`): the forearm plank replaces the dead bug as Core L1**, 3 × 45 s (*our rule*). The owner: "core
+  L1 is the dead bug? That is too easy, doesn't feel like core at all; replace it with a harder one"; his picker
+  "Forearm plank" over "hollow hold first" (recommended) and "dead bug with a dumbbell". L2/L3 stay the hollow holds,
+  so Hollow Shell (Core L3) is unchanged and every core level is a hold; C1's dose "3 × 30–45 s". Exercise id
+  `forearm-plank` (seconds); video Children's Hospital Colorado "Core Exercise: Plank" (`pvIjsG5Svck`, embeddable,
+  frames checked 2026-11-30: side and front views, forearms down, body in one line). Rejected: Hinge Health's "How to
+  Do a Plank" (`LSd0aTrVWlg`) is a high plank on the hands; Legacy Physical Therapy's (`WE5AOjBhwhY`) is a forearm
+  plank on a treatment table with a 160 × 90 storyboard. The dead bug and its video left the app (still 35 exercises,
+  32 videos); logs saved as `dead-bug` stay.
+- **D-078 (`d3a4295`): a session left half way is kept; Today offers Continue.** The owner: "remove the ✕ … which says
+  'leave the session? nothing of it is saved'"; "somehow during the session the user navigates out of it; then Today
+  should show Continue and Done as planned, so Continue lets the user continue the session instead of starting all
+  over again"; his picker: "keep the ✕ button, but no need to show the warning message, since we have the Continue
+  button now". `src/lib/play-progress.ts` (localStorage `tortoise.play.<date>.<slot>`, zod-checked: sessionId,
+  variant, unitIds, startedAt, savedAt, finished units' results; never synced); `Player.tsx` restores it when session,
+  variant and unit ids match (a step left half way starts again; `startedAt` moves on by the time away since
+  `savedAt`; an unsaved summary comes back), writes it after every step, on `pagehide` and on unmount, and clears it on
+  Save; the ✕ has no `confirm`. Today's `PlanCard` (`start.sessionId`) shows "Continue" in place of "Start" (the
+  link uses the kept variant); Done as planned clears it; `pruneProgress(t)` drops earlier days. Tests:
+  `tests/component/play-progress.test.ts`, e2e "a session left half way is continued from Today" (leave by ✕,
+  Continue, reload, Done as planned, Undo). Phase 8 row "Continue" added. Design §3.1 and §3.2 updated.
 - **D-075 (`a8c56bd`): the app updates by itself, with no banner.** The owner: "a notification 'there is a new version'
   and then an update button is unnecessary; just always update to the latest version automatically by default, refresh
   the app automatically or even restart it"; his picker "auto-update, no reload during a session (Recommended)".
@@ -197,8 +220,8 @@
 - **Gates before every code commit:** `pnpm check && pnpm test && pnpm build && pnpm e2e`, chained with `&&` (CLAUDE.md
   rule 3). `pnpm e2e` builds and serves `dist/` itself, on port 4173 or `TORTOISE_E2E_PORT` (one port per worktree;
   a running server is never reused), at the iPhone profile's 3x unless `TORTOISE_E2E_DPR` says otherwise (CI sets 1).
-  Last green: 271 Vitest tests in 31 files and 16 e2e tests on `a8c56bd` (local); CI green last on `06c521d` (run
-  46059533911, manual, deployed).
+  Last green: 275 Vitest tests in 32 files and 17 e2e tests on `d3a4295` (local); CI green last on `9a11afa` (run
+  46200454759, scheduled, deployed).
   The two heavy tests (`tests/db/db.test.ts` 60 years of days, `tests/guard/personal-terms.test.ts`) carry their own
   30-s limit since `4933a2a`: under vitest's 5-s default they failed twice while another repo's tests loaded the Mac.
   `tests/unit/dates.test.ts` (every day of 1900–2100) timed out once at 5.5 s on 2026-11-23 under load and passed on
@@ -231,7 +254,7 @@
   fetch: `ai/memory/reading-sources-raw.md`.
 - **Docs and data change together:** a plan change updates `docs/2-exercise-plan.md`, `src/data/` and (for a number)
   `docs/sources.md` in one commit; `tests/content/verbatim.test.ts` catches drift.
-- **Decisions** get a D-number in `docs/decisions.md`; **the next is D-076**. Entries sit in the section of their topic
+- **Decisions** get a D-number in `docs/decisions.md`; **the next is D-079**. Entries sit in the section of their topic
   (CI rulings under "Building and the repo"). The docs guard requires the numbers with no gap, so parallel sessions'
   entries are renumbered after main's at merge (done for D-042 and D-043; D-047 and D-048 were reserved up front).
 - **Settings saves:** `saveSettings` reads and writes the record in one transaction; a nested field (profile, units)
@@ -293,7 +316,7 @@
   (`src/lib/wake-lock.ts`): the wake lock, re-asked on every tap until held, plus the looping silent video fallback; no
   notice anywhere, no `WakeLockContext`. No pocket lock. The owner: the lock and "Hold to unlock" felt pointless; "once the app is open the
   screen stays on, the OS cannot lock it".
-- **Today:** cards with **Start** (the player) and "Done as planned", each with its time of day (D-052); the Week 0
+- **Today:** cards with **Start** (the player; **Continue** when a session was left half way, D-078) and "Done as planned", each with its time of day (D-052); the Week 0
   and light-week banners. No test card or test banners (D-067), no level suggestions (D-069), no day ring and no "Yesterday has nothing logged" banner (D-057), no habits
   card, no daylight strip (D-053), no backup reminder (D-055). Run days start at Outdoor.
 - **Day page** (`/day/<date>`, D-057): the same list for any day: morning block, main session,
@@ -302,7 +325,7 @@
   "Nothing was done this day." when so. `plan-view.ts` `dayItems()`: a part record with `steps` counts only those
   (the player's finished, not skipped, steps; `Player.tsx` `skipped`), one without (Done as planned) counts all.
   Read only: no fields, no switches, no "Sick or injured"; no `paused` in records or statuses.
-- **Player** (`/play/<date>/<morning|main|split>`, D-040): units from `src/lib/player.ts` `buildUnits()` (pairs
+- **Player** (`/play/<date>/<morning|main|split>`, D-040; the ✕ leaves with no question and the session is kept for Continue, D-078): units from `src/lib/player.ts` `buildUnits()` (pairs
   alternate and rest after each pair; level holds vs reps by the pass target; run–walk and rope levels as intervals;
   the interval stage by block; Week 0, ramp and light changes; Friday's push-up `levelOffset: 1`); each exercise's name
   opens its video, no cue or "How" text (D-056); timers from
@@ -314,7 +337,7 @@
   `play.$date.$slot.tsx` computes `checkInsDue()` once, frozen with the units.
 - **Exercises and videos** (D-056, D-060, D-061): no Library page and no exercise text; an exercise is `{id, name,
   area, unit, video?}` (`src/data/exercises.ts`, 35, well-known names); `videos.ts` holds 32 YouTube videos, each
-  chosen by its storyboard frames, title, channel and length (checked 2026-11-23; jump-and-reach 2026-11-27, D-073); `NO_VIDEO` = rope-basics, run, walk
+  chosen by its storyboard frames, title, channel and length (checked 2026-11-23; jump-and-reach 2026-11-27, D-073; forearm-plank 2026-11-30, D-077); `NO_VIDEO` = rope-basics, run, walk
   ("everyone knows them"); `src/components/ExerciseLink.tsx` turns a name into a button that opens the in-app video
   sheet (`videoId()`, `embedUrl()`); every exercise is used by a step or a ladder level (tested).
   Plan Appendix A is the name → video table, generated from the data and checked by `tests/content/plan.test.ts`.
@@ -399,7 +422,9 @@
   both ways; a clash of plans asks; the shared file, generation and ranking are builder's rulings),
   D-072 (owner: screen on with no notice, the keep-awake video, countdowns read out, every rest skippable), D-073
   (owner's picker: jump and reach), D-074 (owner: Google's window at most once per opening, only with changes waiting), D-075 (owner's picker: the app
-  updates by itself, never during a session; no banner).
+  updates by itself, never during a session; no banner), D-076 (owner: one name, "Back extension"), D-077 (owner's picker:
+  the forearm plank as Core L1), D-078 (owner's picker: a left session is kept, Today offers Continue, the ✕ asks
+  nothing).
 
 ## Where things are
 
