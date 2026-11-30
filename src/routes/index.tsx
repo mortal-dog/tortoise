@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Check, Clock, Play, Undo2 } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { FirstRun } from '@/components/FirstRun'
 import { Banner, Button, Card } from '@/components/ui'
 import { plan } from '@/data/plan'
@@ -11,6 +11,7 @@ import { cn } from '@/lib/cn'
 import { compareDates, daysBetween, formatShort, type LocalDate } from '@/lib/dates'
 import { useLive } from '@/lib/live'
 import { minutesText, sessionOf, sessionSummary, splitKind, stepsFor } from '@/lib/plan-view'
+import { clearProgress, progressFor, pruneProgress } from '@/lib/play-progress'
 import { type DayRecord, type LevelRecord, nowIso, type Variant } from '@/lib/records'
 import { getLevels, getOverride, type Slot, updateDay } from '@/lib/repo'
 import { type History, planDayOf, useHistory, useSettings, useToday } from '@/lib/use-app'
@@ -71,6 +72,8 @@ function TodayPlan({ startDate, history, t }: TodayProps) {
   const tmpl = dayTemplate(pd, plan.week, override?.swaps ?? [])
   const day = history.days.get(t)
   const [variantChoice, setVariantChoice] = useState<Variant | null>(null)
+  // Sessions left on earlier days are no longer offered (D-078).
+  useEffect(() => pruneProgress(t), [t])
   if (!tmpl) return null
 
   const morning = sessionOf(tmpl.morning)
@@ -121,7 +124,7 @@ function TodayPlan({ startDate, history, t }: TodayProps) {
         done={morningDone}
         onDone={() => void updateDay(t, (d) => ({ ...d, morning: { doneAt: nowIso() } }))}
         onUndo={() => void updateDay(t, (d) => ({ ...d, morning: null }))}
-        start={{ date: t, slot: 'morning' }}
+        start={{ date: t, slot: 'morning', sessionId: morning.id }}
       />
 
       {!(folded && !mainDone) && (
@@ -133,7 +136,7 @@ function TodayPlan({ startDate, history, t }: TodayProps) {
           lines={[sessionSummary(main, variant, levels, pd).join(' · ')]}
           done={mainDone}
           onDone={() => void markMain(main.id, main.hasVariants ? variant : undefined)}
-          start={{ date: t, slot: 'main', ...(main.hasVariants ? { variant } : {}) }}
+          start={{ date: t, slot: 'main', sessionId: main.id, ...(main.hasVariants ? { variant } : {}) }}
           onUndo={() =>
             void updateDay(t, (d) => ({ ...d, main: null, ...(tmpl.split ? {} : { split: null }) }))
           }
@@ -154,7 +157,7 @@ function TodayPlan({ startDate, history, t }: TodayProps) {
             void updateDay(t, (d) => ({ ...d, split: { doneAt: nowIso(), kind: splitKind(split.id) } }))
           }
           onUndo={() => void updateDay(t, (d) => ({ ...d, split: null }))}
-          start={{ date: t, slot: 'split' }}
+          start={{ date: t, slot: 'split', sessionId: split.id }}
         />
       )}
 
@@ -214,8 +217,8 @@ interface PlanCardProps {
   done: boolean
   onDone: () => void
   onUndo: () => void
-  /** Opens the player for this card (design §3.1). */
-  start?: { date: LocalDate; slot: Slot; variant?: Variant }
+  /** Opens the player for this card (design §3.1), or continues the session left on it (D-078). */
+  start?: { date: LocalDate; slot: Slot; sessionId: string; variant?: Variant }
   children?: ReactNode
 }
 
@@ -231,6 +234,11 @@ function PlanCard({
   start,
   children,
 }: PlanCardProps) {
+  // A session left half way (D-078): Continue picks it up where it was; Done as planned drops it.
+  const [left, setLeft] = useState(() =>
+    start ? progressFor(start.date, start.slot, start.sessionId) : null,
+  )
+  const playVariant = left ? left.variant : start?.variant
   return (
     <Card data-testid={testId} tone={done ? 'primary' : undefined}>
       <div className="flex items-baseline justify-between gap-3">
@@ -256,18 +264,26 @@ function PlanCard({
           </Button>
         ) : (
           <>
-            <Button variant="quiet" onClick={onDone} aria-label={`Done as planned: ${title}`}>
+            <Button
+              variant="quiet"
+              onClick={() => {
+                if (start) clearProgress(start.date, start.slot)
+                setLeft(null)
+                onDone()
+              }}
+              aria-label={`Done as planned: ${title}`}
+            >
               Done as planned
             </Button>
             {start && (
               <Link
                 to="/play/$date/$slot"
                 params={{ date: start.date, slot: start.slot }}
-                search={start.variant ? { v: start.variant } : {}}
-                aria-label={`Start ${title}`}
+                search={playVariant ? { v: playVariant } : {}}
+                aria-label={`${left ? 'Continue' : 'Start'} ${title}`}
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary"
               >
-                <Play aria-hidden className="size-4" /> Start
+                <Play aria-hidden className="size-4" /> {left ? 'Continue' : 'Start'}
               </Link>
             )}
           </>

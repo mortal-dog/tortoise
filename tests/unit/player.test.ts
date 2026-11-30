@@ -90,8 +90,11 @@ describe('the step engine', () => {
     expect(byStep(list, 'a1').exercises[0]?.level).toBe(1)
   })
 
-  it('runs the core ladder as reps at level 1 and as a hold at level 2', () => {
-    expect(byStep(units('strength-a', '2026-12-28', { core: 1 }), 'c1').kind).toBe('reps')
+  it('runs every core level as a hold: the forearm plank at level 1, the hollow hold at level 2 (D-077)', () => {
+    const plank = byStep(units('strength-a', '2026-12-28', { core: 1 }), 'c1')
+    expect(plank.kind).toBe('hold')
+    expect(plank.holdS).toBe(45)
+    expect(plank.exercises.find((e) => e.stepId === 'c1')?.exerciseId).toBe('forearm-plank')
     const hold = byStep(units('strength-a', '2026-12-28', { core: 2 }), 'c1')
     expect(hold.kind).toBe('hold')
     expect(hold.holdS).toBe(30)

@@ -16,7 +16,7 @@ const rows: Row[] = [
   { id: 'cat-camel', name: 'Cat–camel', area: 'spine', unit: 'reps' },
   { id: 'chin-tuck', name: 'Chin tuck', area: 'spine', unit: 'reps' },
   { id: 'wall-angel', name: 'Wall angel', area: 'spine', unit: 'reps' },
-  { id: 'prone-chest-lift', name: 'Prone back extension', area: 'spine', unit: 'reps' },
+  { id: 'prone-chest-lift', name: 'Back extension', area: 'spine', unit: 'reps' },
   { id: 'hip-flexor-stretch', name: 'Half-kneeling hip-flexor stretch', area: 'spine', unit: 'seconds' },
   { id: 'one-leg-stance', name: 'Single-leg balance', area: 'spine', unit: 'seconds' },
   // Wrists and handstand
@@ -38,7 +38,7 @@ const rows: Row[] = [
   { id: 'farmer-carry', name: "Farmer's carry", area: 'strength', unit: 'seconds' },
   { id: 'side-plank', name: 'Side plank', area: 'strength', unit: 'seconds' },
   { id: 'calf-raise', name: 'Single-leg calf raise', area: 'strength', unit: 'reps' },
-  { id: 'dead-bug', name: 'Dead bug', area: 'strength', unit: 'reps' },
+  { id: 'forearm-plank', name: 'Forearm plank', area: 'strength', unit: 'seconds' },
   { id: 'hollow-hold', name: 'Hollow body hold', area: 'strength', unit: 'seconds' },
   // Jumps, rope, running and walking
   { id: 'jump-and-reach', name: 'Jump and reach', area: 'cardio', unit: 'reps' },

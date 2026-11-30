@@ -182,7 +182,7 @@ function unitFor(step: Step, input: BuildInput): Unit {
   const inSeconds = exercisesById.get(exercise.exerciseId)?.unit === 'seconds'
 
   // Holds: a level whose target is in seconds, or a step in seconds without reps (a dead hang to the maximum).
-  // A level is a hold when its pass target is in seconds (core level 1, the dead bug, is reps; level 2 is a hold).
+  // A level is a hold when its pass target is in seconds (every core level since D-077).
   const holdLevel = level ? level.pass.seconds !== undefined && level.pass.reps === undefined : false
   if (holdLevel || (!level && !step.reps && (step.seconds || inSeconds))) {
     const holdS = level?.pass.seconds ?? step.seconds?.max

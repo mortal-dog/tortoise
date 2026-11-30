@@ -3,8 +3,8 @@
 // targets are the plan's own choices (our rule). A level's `exerciseId` is the base exercise of Appendix A whose entry
 // describes the variant.
 //
-// `kind` says how the dose reads; `askEveryDays` sets the check-ins (D-069). The core ladder mixes reps and holds
-// (the dead bug is reps); its levels say which by `pass.reps` or `pass.seconds`.
+// `kind` says how the dose reads; `askEveryDays` sets the check-ins (D-069). A level is reps or a hold by
+// `pass.reps` or `pass.seconds` (every core level is a hold since D-077).
 import type { z } from 'zod'
 import type { Ladder } from './schema'
 
@@ -339,35 +339,35 @@ export const ladders: LadderInput[] = [
         level: 1,
         code: '1',
         exerciseId: 'prone-chest-lift',
-        name: 'Prone chest lift, arms by the sides',
+        name: 'Back extension, arms by the sides',
         pass: { sets: 3, reps: 8, text: '3 × 8, 3-s hold' },
       },
       {
         level: 2,
         code: '2',
         exerciseId: 'prone-chest-lift',
-        name: 'Arms in a W',
+        name: 'Back extension, arms in a W',
         pass: { sets: 3, reps: 8, text: '3 × 8' },
       },
       {
         level: 3,
         code: '3',
         exerciseId: 'prone-chest-lift',
-        name: 'Hands by the ears',
+        name: 'Back extension, hands by the ears',
         pass: { sets: 3, reps: 8, text: '3 × 8' },
       },
       {
         level: 4,
         code: '4',
         exerciseId: 'prone-chest-lift',
-        name: 'Arms overhead in a Y',
+        name: 'Back extension, arms overhead in a Y',
         pass: { sets: 3, reps: 8, text: '3 × 8' },
       },
       {
         level: 5,
         code: '5',
         exerciseId: 'prone-chest-lift',
-        name: 'A loaded backpack on the upper back, starting at 2 kg',
+        name: 'Back extension, a loaded backpack on the upper back, starting at 2 kg',
         pass: { sets: 3, reps: 8, text: '3 × 8; add 1 kg when easy' },
       },
     ],
@@ -384,9 +384,9 @@ export const ladders: LadderInput[] = [
       {
         level: 1,
         code: '1',
-        exerciseId: 'dead-bug',
-        name: 'Dead bug',
-        pass: { sets: 3, reps: 8, perSide: true, text: '3 × 8 per side' },
+        exerciseId: 'forearm-plank',
+        name: 'Forearm plank',
+        pass: { sets: 3, seconds: 45, text: '3 × 45 s' },
       },
       {
         level: 2,

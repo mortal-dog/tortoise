@@ -186,7 +186,7 @@ hours (half volume every day, D-067) and the ramp-up weeks about 6½.
 | 1 | Cat–camel | 6 slow rounds | Moves each part of the spine before the day starts |
 | 2 | Chin tuck | 8 × 3 s hold | Keeps the head over the shoulders; trains the deep neck muscles |
 | 3 | Wall angel | 8 slow | Shoulder blades down and back, arms overhead with the ribs down: the handstand shoulder position |
-| 4 | Prone chest lift, arms in a W | 5 × 3–5 s hold | The UK consensus dose for the back extensors [ros2022]. Eight years after a back-extension programme, fewer spine bones had fractured: 1.6% against 4.3% [sinaki2002] |
+| 4 | Back extension, arms in a W | 5 × 3–5 s hold | The UK consensus dose for the back extensors [ros2022]. Eight years after a back-extension programme, fewer spine bones had fractured: 1.6% against 4.3% [sinaki2002] |
 | 5 | Half-kneeling hip-flexor stretch | 30 s per side | Undoes sitting; prepares the front split's back leg |
 | 6 | Wrist prep | 90 s | Readies the wrists to carry body weight |
 | 7 | Handstand practice at your level (§7.4) | Your level's holds, with rests: 3–6 min in all | A skill grows with frequency: little, often, and fresh (*our rule*) |
@@ -215,7 +215,7 @@ and reps; where it has a ladder, your level's own numbers are in §7.
 | A2 | Push-up (§7.3): incline, then floor, then feet on a chair | 3 × 6–15 | 75 s | In active men, those who could do more than 40 push-ups had far fewer heart events over 10 years than those who could do fewer than 10 [yang2019] |
 | B1 | Row (§7.5): one-arm dumbbell row, hand and knee on a chair | 3 × 8–12 per side | after B2 | The upper-back pull that holds the shoulders back |
 | B2 | Back extension (§7.6), 3-s hold at the top | 3 × 8 | 60 s | 3 sets of 8, the arms moving from the sides to a W to the ears [katzman2010] |
-| C1 | Core (§7.7): dead bug, then hollow hold | 3 × 8 per side, or 20–40 s | after C2 | Trunk stability; the hollow line is the handstand line |
+| C1 | Core (§7.7): forearm plank, then hollow hold | 3 × 30–45 s | after C2 | Trunk stability; the hollow line is the handstand line |
 | C2 | Single-leg calf raise on a step, 3 s down | 2 × 10–15 per leg | 45 s | Calves and Achilles tendons for rope and running |
 
 ### 6.4 Strength B — Wednesday
@@ -424,11 +424,11 @@ back flat (D-056).
 
 | Level | Variant | Pass at |
 |---|---|---|
-| 1 | Prone chest lift, arms by the sides | 3 × 8, 3-s hold |
-| 2 | Arms in a W | 3 × 8 |
-| 3 | Hands by the ears | 3 × 8 |
-| 4 | Arms overhead in a Y | 3 × 8 |
-| 5 | A loaded backpack on the upper back, starting at 2 kg | 3 × 8; add 1 kg when easy |
+| 1 | Back extension, arms by the sides | 3 × 8, 3-s hold |
+| 2 | Back extension, arms in a W | 3 × 8 |
+| 3 | Back extension, hands by the ears | 3 × 8 |
+| 4 | Back extension, arms overhead in a Y | 3 × 8 |
+| 5 | Back extension, a loaded backpack on the upper back, starting at 2 kg | 3 × 8; add 1 kg when easy |
 
 Every level keeps the 3-s hold at the top. The levels follow the published protocols: arms from the sides to a W to
 the ears in 3 × 8, or a backpack loaded up to 30% of a one-repetition maximum [katzman2010].
@@ -437,7 +437,7 @@ the ears in 3 × 8, or a backpack loaded up to 30% of a one-repetition maximum [
 
 | Level | Variant | Pass at |
 |---|---|---|
-| 1 | Dead bug | 3 × 8 per side |
+| 1 | Forearm plank | 3 × 45 s |
 | 2 | Hollow hold, knees bent | 3 × 30 s |
 | 3 | Hollow hold, legs straight | 3 × 40 s |
 
@@ -703,7 +703,7 @@ channel as YouTube gives them; the list with its check date is in `src/data/vide
 | Cat–camel | [Cat & Camel (Royal Free London NHS Foundation Trust)](https://www.youtube.com/watch?v=JJkjIKlimW8) |
 | Chin tuck | [NUH Physiotherapy - Chin Tucks (National University Hospital (NUH) Singapore)](https://www.youtube.com/watch?v=LkLed6m3twY) |
 | Wall angel | [Wall Angels (Harris Health)](https://www.youtube.com/watch?v=VdMRN6iTgR8) |
-| Prone back extension | [How To Do Prone Thoracic Extension - Posture Exercises - Wellen (Wellen)](https://www.youtube.com/watch?v=WJkydq1RVvk) |
+| Back extension | [How To Do Prone Thoracic Extension - Posture Exercises - Wellen (Wellen)](https://www.youtube.com/watch?v=WJkydq1RVvk) |
 | Half-kneeling hip-flexor stretch | [Back Exercises to Strengthen and Stretch (Half-Kneeling Hip Flexor Stretch) / HSS (Hospital for Special Surgery)](https://www.youtube.com/watch?v=mzPvzMivukw) |
 | Single-leg balance | [Single Leg Stance (balance) (National Stroke Association)](https://www.youtube.com/watch?v=HTVVv4ESgms) |
 
@@ -733,7 +733,7 @@ channel as YouTube gives them; the list with its check date is in `src/data/vide
 | Farmer's carry | [The Dumbbell Farmers Carry (CrossFit)](https://www.youtube.com/watch?v=p5MNNosenJc) |
 | Side plank | [Complete Physio – 16: Simple Side Plank with Progressions (Complete Physio)](https://www.youtube.com/watch?v=FwbhtRs8uj4) |
 | Single-leg calf raise | [Single Leg Calf Raise Off Step (John Kahl PT DPT SCS CSCS)](https://www.youtube.com/watch?v=NVMrM-e8eoY) |
-| Dead bug | [How to Do a Dead Bug: A Guide from Physical Therapists (Hinge Health)](https://www.youtube.com/watch?v=GbSC02oU3To) |
+| Forearm plank | [Core Exercise: Plank (Children's Hospital Colorado)](https://www.youtube.com/watch?v=pvIjsG5Svck) |
 | Hollow body hold | [Hollow Body Hold Progression - Gymnastic Core Stability Exercise (GMB Fitness (Praxis))](https://www.youtube.com/watch?v=LlDNef_Ztsc) |
 
 ### Jumps, rope, running and walking

@@ -188,3 +188,37 @@ test('the 4 × 4 runs from timestamps through work and rest, and catches up afte
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByTestId('card-main').getByLabel('done')).toBeVisible()
 })
+
+test('a session left half way is continued from Today, and the ✕ asks nothing (D-078)', async ({ page }) => {
+  await startPlanThenGoTo(page, '2026-12-28')
+  const card = page.getByTestId('card-morning')
+  await card.getByRole('link', { name: 'Start Morning block' }).click()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await page.getByRole('button', { name: 'Skip this' }).click()
+  await page.getByRole('button', { name: 'Skip this' }).click()
+  const count = page.getByTestId('step-count')
+  await expect(count).toContainText('Step 3 of')
+  const total = (await count.textContent())?.replace('Step 3', '') ?? ''
+
+  // The ✕ goes straight back to Today: no question (a dialog would be dismissed and keep the player open).
+  await page.getByRole('link', { name: 'Leave the session' }).click()
+  await expect(page.getByTestId('today-label')).toBeVisible()
+  await expect(card.getByRole('link', { name: 'Start Morning block' })).toHaveCount(0)
+  await expect(card.getByRole('button', { name: 'Done as planned: Morning block' })).toBeVisible()
+
+  // Continue opens the player at the first unfinished step, with no Start screen.
+  await card.getByRole('link', { name: 'Continue Morning block' }).click()
+  await expect(count).toHaveText(`Step 3${total}`)
+
+  // The app closed by the phone (a reload) keeps it too.
+  await page.getByRole('button', { name: 'Skip this' }).click()
+  await page.reload()
+  await expect(count).toHaveText(`Step 4${total}`)
+
+  // Done as planned drops it: after Undo the card starts over.
+  await page.getByRole('link', { name: 'Leave the session' }).click()
+  await card.getByRole('button', { name: 'Done as planned: Morning block' }).click()
+  await expect(card.getByLabel('done')).toBeVisible()
+  await card.getByRole('button', { name: 'Undo Morning block' }).click()
+  await expect(card.getByRole('link', { name: 'Start Morning block' })).toBeVisible()
+})

@@ -219,7 +219,8 @@ iPhone, sound, wake lock and background catch-up have been checked by hand.
 stretches, Friday's level offset and the timeline arithmetic. `tests/e2e/player.spec.ts` runs Strength A on a fake
 clock (the rest timer, the pair, saving the logs and the card) and the 4 × 4 (work and rest, a
 10-minute jump standing in for the background, pause). Today's cards have **Start**; the player is full screen
-(`/play/<date>/<slot>`). Construction choices: D-040. Sound, speech, wake lock and background catch-up on the iPhone
+(`/play/<date>/<slot>`). Since D-078 a session left half way is kept (`src/lib/play-progress.ts`) and Today's card
+shows **Continue**; the e2e leaves by the ✕, continues, reloads and ends with Done as planned. Construction choices: D-040. Sound, speech, wake lock and background catch-up on the iPhone
 are in the Phase 8 checklist.
 
 ### Phase 5 — Library and content (M)
@@ -344,6 +345,7 @@ a picker.
 | Update | After a new deploy, opening the app (or bringing it back to the foreground) loads the new version by itself, with no banner: Settings › About shows the new number, at the latest after a second opening; during a session nothing reloads until the player closes (D-075) |
 | Sound | Cues with the ring/silent switch on and off; every countdown read out at its start, last three seconds and end (D-072); music from another app keeps playing |
 | Screen | In the installed app the screen never dims or locks while the app is open, after any first tap, and again after a return from the background; no notice about Auto-Lock anywhere (D-050, D-072) |
+| Continue | Start a session, finish a step, then close the app from the app switcher (and once by the ✕): reopened, Today's card shows Continue and Done as planned, and Continue opens the first unfinished step (D-078) |
 | Background | Timers catch up after locking the phone mid-interval |
 | Google Drive | Sign in from the installed app (Google's window opens and returns); a change syncs within a minute and the card's last sync time moves; after an hour, with a change waiting, tapping anything renews the sign-in with no other step (a window may flash and close by itself, at most once per opening of the app, D-074), and with nothing waiting no window flashes; on a second device or after Delete all data, signing in brings in everything: plan, days, levels, badges, settings, even after a plan was chosen there first; a session done on one device shows on the other after its next sync (open it, or wait 5 min); two devices with different plans and progress show the choice dialog, and REPLACE is asked when the replaced side holds more (D-054, D-055, D-071) |
 | Layout | Safe areas, dark mode, larger text |

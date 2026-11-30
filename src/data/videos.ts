@@ -85,7 +85,9 @@ export const videos: Readonly<Record<string, VideoLink>> = {
     'Complete Physio',
   ),
   'calf-raise': yt('NVMrM-e8eoY', 'Single Leg Calf Raise Off Step', 'John Kahl PT DPT SCS CSCS'),
-  'dead-bug': yt('GbSC02oU3To', 'How to Do a Dead Bug: A Guide from Physical Therapists', 'Hinge Health'),
+  // D-077: replaced the dead bug as Core L1; frames checked 2026-11-30 (side and front views, forearms on the floor,
+  // a straight line from the head to the heels).
+  'forearm-plank': yt('pvIjsG5Svck', 'Core Exercise: Plank', "Children's Hospital Colorado", '2026-11-30'),
   'hollow-hold': yt(
     'LlDNef_Ztsc',
     'Hollow Body Hold Progression - Gymnastic Core Stability Exercise',

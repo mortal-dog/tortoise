@@ -92,6 +92,9 @@ open full screen above the tabs.
   it belongs (plan §4: after waking; lunch to mid-afternoon; right after the main session, in the same sitting, D-052),
   its time, its exercises with their current ladder levels, **Start** (opens the player) and **Done as planned** (one tap). The main
   card includes the session's warm-up.
+- **Continue (D-078):** a session left in the player before its summary was saved (by the ✕, a swipe, or the phone
+  closing the app) shows **Continue** in place of Start, beside **Done as planned**. Continue opens the player at the
+  first unfinished step; Done as planned drops the left session. Only today's cards offer it.
 - **Run days** (Tuesday, Thursday, Saturday): an **Outdoor ☀ / Indoor** switch picks the variant; it starts at Outdoor
   (D-053).
 - **Sunday:** the split work is inside the Light session, so there is no split card; finishing the session records the
@@ -121,6 +124,12 @@ open full screen above the tabs.
 - **Every rest can be skipped (D-072):** "Skip the rest" between sets, and in a timeline a Skip button on every rest,
   walk, side change and lead-in.
 - **Fixed doses (D-069):** no questions after an exercise and no rep or weight steppers; the session is the plan's.
+- **Leaving keeps the session (D-078):** the ✕ at the top left goes back to Today with no question. The player keeps
+  the session on this device after every finished step and when it closes (localStorage `tortoise.play.<date>.<slot>`:
+  the session, the variant, the units' ids and the finished units' results, the start time; never synced). Continue
+  comes back to the first unfinished step (a step left half way starts again), leaves the time away out of the
+  session's time, and shows the summary again if it was left unsaved. Saving drops it; so does a session rebuilt
+  differently (other levels, a week swap), which starts over.
 - **No lock layer (D-050).** The screen stays on for as long as the app is open, and only the phone's side button locks
   it. There is no pocket lock: on an outdoor run a stray touch in a pocket can tap a button, which the owner accepted.
 - **Summary at the end:** total time and sets; the distance on an outdoor run (for the running badges); and the

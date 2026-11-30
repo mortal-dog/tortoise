@@ -1,12 +1,14 @@
 // The session player (design §3.2): full screen, one unit at a time at the plan's fixed dose, and a summary that asks
-// the check-ins that are due (D-069), saves the logs and marks the card done.
+// the check-ins that are due (D-069), saves the logs and marks the card done. Leaving keeps where it was (D-078): the
+// ✕ goes back to Today with no question, and Today's card offers Continue.
 import { Link, useNavigate } from '@tanstack/react-router'
 import { ArrowDown, ArrowUp, Equal, Volume2, VolumeX, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ExerciseLink } from '@/components/ExerciseLink'
 import { Button, Card } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import type { LocalDate } from '@/lib/dates'
+import { clearProgress, loadProgress, type PlayProgress, saveProgress } from '@/lib/play-progress'
 import { clockText, coachingText, type Unit } from '@/lib/player'
 import { type Answer, type CheckIn, levelAfter } from '@/lib/progression'
 import type { Variant } from '@/lib/records'
@@ -35,12 +37,55 @@ export interface PlayerProps {
   asksDistance: boolean
 }
 
+/** The kept session for these units (D-078), its start moved on by the time away; null when there is none. */
+function resumed(props: PlayerProps): { startedAt: number; done: Done[] } | null {
+  const { date, slot, sessionId, variant, units } = props
+  const p = loadProgress(date, slot)
+  if (!p || p.sessionId !== sessionId || p.variant !== variant) return null
+  if (p.unitIds.length !== units.length || p.unitIds.some((id, i) => id !== units[i]?.id)) return null
+  if (p.done.length > units.length) return null
+  const away = Math.max(0, Date.now() - p.savedAt)
+  return {
+    startedAt: p.startedAt + away,
+    done: p.done.map((d, i) => ({
+      unit: units[i] as Unit,
+      result: d.result,
+      ...(d.skipped ? { skipped: true } : {}),
+    })),
+  }
+}
+
 export function Player(props: PlayerProps) {
-  const { units, title } = props
+  const { units, title, date, slot, sessionId, variant } = props
   const navigate = useNavigate()
-  const [startedAt, setStartedAt] = useState<number | null>(null)
-  const [index, setIndex] = useState(0)
-  const [done, setDone] = useState<Done[]>([])
+  const [resume] = useState(() => resumed(props))
+  const [startedAt, setStartedAt] = useState<number | null>(resume?.startedAt ?? null)
+  const [index, setIndex] = useState(resume?.done.length ?? 0)
+  const [done, setDone] = useState<Done[]>(resume?.done ?? [])
+  const saved = useRef(false)
+
+  // Every finished step is kept, so a session left half way can be continued from Today (D-078).
+  useEffect(() => {
+    if (startedAt === null || saved.current) return
+    const p: PlayProgress = {
+      sessionId,
+      ...(variant ? { variant } : {}),
+      unitIds: units.map((u) => u.id),
+      startedAt,
+      savedAt: Date.now(),
+      done: done.map((d) => ({ result: d.result, ...(d.skipped ? { skipped: true } : {}) })),
+    }
+    saveProgress(date, slot, p)
+    // Written again on leaving, so the time away starts when the player closes.
+    const keep = () => {
+      if (!saved.current) saveProgress(date, slot, { ...p, savedAt: Date.now() })
+    }
+    window.addEventListener('pagehide', keep)
+    return () => {
+      window.removeEventListener('pagehide', keep)
+      keep()
+    }
+  }, [startedAt, done, date, slot, sessionId, variant, units])
   const [spoken, setSpoken] = useState(() => spokenCuesOn())
   // The switch is a setting, synced with the other devices (D-071); the local copy shows until it is read.
   useEffect(() => {
@@ -74,10 +119,6 @@ export function Player(props: PlayerProps) {
         <Link
           to="/"
           aria-label="Leave the session"
-          onClick={(e) => {
-            if (startedAt !== null && !window.confirm('Leave the session? Nothing of it is saved.'))
-              e.preventDefault()
-          }}
           className="glass flex size-11 items-center justify-center rounded-xl border border-edge text-primary"
         >
           <X aria-hidden className="size-5" />
@@ -117,7 +158,16 @@ export function Player(props: PlayerProps) {
             }}
           />
         ) : finished ? (
-          <Summary {...props} startedAt={startedAt} done={done} onSaved={() => void navigate({ to: '/' })} />
+          <Summary
+            {...props}
+            startedAt={startedAt}
+            done={done}
+            onSaved={() => {
+              saved.current = true
+              clearProgress(date, slot)
+              void navigate({ to: '/' })
+            }}
+          />
         ) : unit ? (
           <UnitView unit={unit} key={`${unit.id}-${index}`}>
             <UnitRunner unit={unit} spoken={spoken} onComplete={complete} />
