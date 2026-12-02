@@ -3,13 +3,34 @@
 <!-- Written only by the compact-ai skill. This repo is PUBLIC: project facts only, no personal facts (D-022), English
      only (the owner's words are quoted in English translation). -->
 
-## Open work and next steps (as of 2026-11-30, 15:49 ET)
+## Open work and next steps (as of 2026-12-02, 12:35 ET)
 
-- **Nothing in flight; the handoff sheet is empty.** The owner's 2026-11-30 asks are built and pushed as `d3a4295`
-  (D-076 to D-078); gates green on it: 275 Vitest in 32 files, build, 17 e2e.
-- **Live is `9a11afa`** (up to D-075, the automatic update), published by scheduled run 46200454759 (2026-11-28 23:12
-  UTC, 18:12 ET). **Not deployed yet:** `d3a4295`; the next scheduled run (23:07 UTC 2026-11-30, 18:07 ET; GitHub
-  starts schedules late) publishes it. A manual deploy run needs his yes in a picker.
+- **Nothing in flight; the handoff sheet is empty.** The owner's 2026-12-02 ask, the daily eating check (D-079), is
+  built and pushed as `faa4837`; gates green on it: 282 Vitest in 33 files, build, 18 e2e.
+- **Live is `ba67d2e`** (up to D-078), published by scheduled run 46768245552 (2026-12-01 23:17 UTC, 18:17 ET).
+  **Not deployed yet:** `faa4837`; the next scheduled run (23:07 UTC 2026-12-02, 18:07 ET; GitHub starts schedules
+  late) publishes it. A manual deploy run needs his yes in a picker.
+- **D-079 (`faa4837`): a daily eating check on Today.** The owner (translated): "Today just gets 2 buttons that say
+  whether today's eating was healthy … unhealthy can be ticked any time, because once it is unhealthy, that's it. But
+  healthy only after 9 pm; the day isn't over, so you can't know … count how many days were healthy, with badges. At
+  9:30 pm local time, an automatic notification if the check mark is not ticked … if the user still ticks nothing, the
+  day is unknown." Told him the 21:30 notification needs a push server that would also learn each tick (D-013). His
+  four pickers, all recommended: no push, a Today prompt from 21:00; yesterday open until 12:00; badges by total
+  healthy days; healthy → unhealthy any time, never back.
+  - Rules: `src/lib/eating.ts` (pure: `isOpen`, `healthyAllowed`, `eatingStatus` healthy/unhealthy/open/unknown,
+    `canMark`, `canUndo` one minute after a tap, `needsReminder` from 21:00, `marked`/`undone`, `healthyDays`); all
+    local time, *our rule*.
+  - Data: `DayRecord.eating {mark, at, prev?}` (`prev` = the healthy mark an unhealthy tap replaced, so Undo brings it
+    back; null after an Undo of the only mark); no migration, syncs with the day record. No part in day status or the
+    streak.
+  - UI: `src/components/EatingCard.tsx`, Today's last card (own 5-s clock via `useNow`); a yesterday row while it is
+    open and not ticked; Progress tiles "Healthy eating days" (`progress-healthy`) and "Healthy days this month".
+  - Badges: metric `healthyDays`, `count()` habit milestones `greens-7` Clover, `greens-30` Dandelion, `greens-100`
+    Hibiscus, `greens-365` Prickly Pear, `greens-1000` Evergreen (icon `Salad`; metals bronze, gold, jade, sapphire,
+    sapphire: five steps, four metals). Plan §11 table added.
+  - Tests: `tests/unit/eating.test.ts`, `tests/e2e/eating.spec.ts`; `tests/e2e/progress.spec.ts` counts 46 badge
+    labels. Phase 8 row "Eating" added. D-001's scope line now reads "exercise, plus one daily eating check" in
+    CLAUDE.md, plan.md, design §1/§14.
 - **D-076 (`d3a4295`): one name for the back extension.** The owner: "prone back extension and back extension L1 have
   the same video. If they are the same, let's use the same term across the app." The exercise `prone-chest-lift` reads
   "Back extension"; every ladder level starts with it ("Back extension, arms by the sides" … "Back extension, a loaded
@@ -135,10 +156,11 @@
   wiyanad2018 (oc2023 stays via a §9 rationale entry `bone-density-checks`). Week 0 is half volume all seven days
   (about 6 h, was 5½). `test-repo.ts` → `milestone-repo.ts`. The DB `tests` store and `TestRecord` stay for old data,
   no screen. Plan §10 is now "No fitness test" (numbering kept).
-- **Badges now (D-058, D-066, D-067, D-070):** 41, each with a real name, never its rule (D-070, owner: "don't use the
+- **Badges now (D-058, D-066, D-067, D-070, D-079):** 46, each with a real name, never its rule (D-070, owner: "don't use the
   details as a badge's name. The details are what a tap shows"; ≤ 14 characters, no digit, tested; plan §11 lists
-  name → rule, tested). 12 habit: Hatchling, Juvenile, Adult, Elder, Ancient (streaks); First Light, Warm Shell,
-  Sunbather, Sun King (10/50/100/500 outdoor sessions); Wanderer, Voyager, Odyssey (100/500/1,000 km). 29 ability:
+  name → rule, tested). 17 habit: Hatchling, Juvenile, Adult, Elder, Ancient (streaks); First Light, Warm Shell,
+  Sunbather, Sun King (10/50/100/500 outdoor sessions); Wanderer, Voyager, Odyssey (100/500/1,000 km); 5 eating (D-079):
+  Clover, Dandelion, Hibiscus, Prickly Pear, Evergreen (7/30/100/365/1,000 healthy days in all). 29 ability:
   Floor Strong, Slow Burn, Sky Feet, Pack Mule (Push L3–L6); Split Second, Deep Roots (Squat L3/L5); Drawbridge, Stone
   Arch (Bridge L3/L5); Oarsman (Row P3); Upright, Iron Spine (Back L3/L5); Hollow Shell (Core L3); Wall Climber,
   Topsy-Turvy, Cartwheel, Free Spirit (Handstand H6/H8/H10/H13); Atlas (strength track S3); Heron, Flamingo (Balance
@@ -254,7 +276,7 @@
   fetch: `ai/memory/reading-sources-raw.md`.
 - **Docs and data change together:** a plan change updates `docs/2-exercise-plan.md`, `src/data/` and (for a number)
   `docs/sources.md` in one commit; `tests/content/verbatim.test.ts` catches drift.
-- **Decisions** get a D-number in `docs/decisions.md`; **the next is D-079**. Entries sit in the section of their topic
+- **Decisions** get a D-number in `docs/decisions.md`; **the next is D-080**. Entries sit in the section of their topic
   (CI rulings under "Building and the repo"). The docs guard requires the numbers with no gap, so parallel sessions'
   entries are renumbered after main's at merge (done for D-042 and D-043; D-047 and D-048 were reserved up front).
 - **Settings saves:** `saveSettings` reads and writes the record in one transaction; a nested field (profile, units)
@@ -318,7 +340,7 @@
   screen stays on, the OS cannot lock it".
 - **Today:** cards with **Start** (the player; **Continue** when a session was left half way, D-078) and "Done as planned", each with its time of day (D-052); the Week 0
   and light-week banners. No test card or test banners (D-067), no level suggestions (D-069), no day ring and no "Yesterday has nothing logged" banner (D-057), no habits
-  card, no daylight strip (D-053), no backup reminder (D-055). Run days start at Outdoor.
+  card, no daylight strip (D-053), no backup reminder (D-055). Run days start at Outdoor. The last card is the eating check (D-079).
 - **Day page** (`/day/<date>`, D-057): the same list for any day: morning block, main session,
   split block, each step with its level name, dose and its exercise linking to YouTube (`ExerciseLink`); a future run
   day also lists "Indoors (rain or ice)". Past days (and today once a part is done) mark each step ✓ or ✗ and say
@@ -342,9 +364,10 @@
   sheet (`videoId()`, `embedUrl()`); every exercise is used by a step or a ladder level (tested).
   Plan Appendix A is the name → video table, generated from the data and checked by `tests/content/plan.test.ts`.
   A level can no longer be set by hand (that lived in the library); the check-ins move it (D-069).
-- **Progress** (D-041, D-062, D-067): numbers (streak, longest, full and Shell days this month) and minutes per pillar
+- **Progress** (D-041, D-062, D-067): numbers (streak, longest, full and Shell days this month, healthy eating days in
+  all and this month, D-079) and minutes per pillar
   this week; milestones: next up, and **badges** (D-058: `src/lib/badges.ts`, `src/components/progress/BadgeMedal.tsx`,
-  `BadgeDialog.tsx`; one per milestone, 41; a shell-hexagon SVG medal, metal by step along a ladder or metric: bronze,
+  `BadgeDialog.tsx`; one per milestone, 46; a shell-hexagon SVG medal, metal by step along a ladder or metric: bronze,
   gold, jade, sapphire, Hatchling bronze, a lone one gold; earned = stored or `reached()` now; glint and sparkles in
   `styles.css`, still under reduced motion; locked grey with a lock, the owner's ask; a tap opens the card, D-066;
   milestones awarded on open, `milestone-repo.ts` `awardMilestones`). No Tortoise Test button, no At 99 (D-067). Gone by
@@ -372,7 +395,7 @@
 ## Decisions to remember (details in docs/decisions.md)
 
 - **Goals (D-002):** at 99, a straight back and still able to jump and run; on the way, a handstand, the side split and
-  the front split. Exercise only (D-001).
+  the front split. Exercise only (D-001), plus one daily eating check since D-079.
 - **Equipment (D-003–D-006, D-056, D-063):** a yoga mat, a jump rope and one fixed medium/heavy dumbbell pair (7–15 kg),
   listed in Settings › About from `src/data/equipment.ts`; **no bar at all**
   (the owner: "there is no bar; at home only dumbbells and a jump rope"); every pull is a one-arm dumbbell row.
@@ -429,7 +452,7 @@
 ## Where things are
 
 - `src/data/` the plan as data (`plan.ts`, `schema.ts`, `sessions.ts`, `ladders.ts`, `exercises.ts`, `videos.ts`,
-  `rules.ts`, `start-rules.ts` (the five start questions' bands), `milestones.ts` (41), `rationale.ts`, `equipment.ts`).
+  `rules.ts`, `start-rules.ts` (the five start questions' bands), `milestones.ts` (46), `rationale.ts`, `equipment.ts`).
   `tests.ts` and `at99.ts` went with D-067.
 - `src/lib/` `dates`, `calendar`, `status`, `progression`, `calc`, `milestones`, `pillars`, `records`,
   `db` (migrations 1–2), `repo`, `live`, `plan-view`, `use-app`, `player`, `sound`, `wake-lock`, `use-now`,
@@ -454,7 +477,7 @@
   `a9153fc` Phase 9 offline parts, `bd7a9b8` D-045; afternoon: `7f2ef15` the settings race, `e64c8ed` CI side by side
   (D-046), `856d3d7` the install card (D-047), `af76e29` the glass (D-048), `5a32c8d` CI e2e at 1x (D-049), `3fa4a81`
   the Phase 8 glass check; Phases 0–3 earlier (`79befb7` … `f63c61d`). 2026-11-23: `a512c90` D-050, `9e7400e`
-  D-051/D-052, `bda0535` D-053, `4933a2a` the heavy tests' limits, `dcf1621` D-054, `687985c` D-055, `f9bdde3` D-056 to D-059, `ec23c75` D-060, `df84136` D-061/D-062, `4dad116` D-063/D-064, `6f049f2` D-065 (version from git), `447a5f6` D-066, `3c09296` D-067/D-068, `c8f6d07` D-069, `12b73a1` D-070 (badge names), `5d0bb73` D-071 (sync of all state, 2026-11-27), `07b0ed9` D-072 to D-074, `a8c56bd` D-075, and the source counts in `docs/sources.md` (Part A 21, Part B 17).
+  D-051/D-052, `bda0535` D-053, `4933a2a` the heavy tests' limits, `dcf1621` D-054, `687985c` D-055, `f9bdde3` D-056 to D-059, `ec23c75` D-060, `df84136` D-061/D-062, `4dad116` D-063/D-064, `6f049f2` D-065 (version from git), `447a5f6` D-066, `3c09296` D-067/D-068, `c8f6d07` D-069, `12b73a1` D-070 (badge names), `5d0bb73` D-071 (sync of all state, 2026-11-27), `07b0ed9` D-072 to D-074, `a8c56bd` D-075, `d3a4295` D-076 to D-078, `faa4837` D-079 (eating check), and the source counts in `docs/sources.md` (Part A 21, Part B 17).
 
 ## Background
 
