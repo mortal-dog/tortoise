@@ -222,6 +222,7 @@ export const Metric = z.enum([
   'longRunMin',
   'splitBlocks', // split blocks done
   'healthyDays', // days the eating check marked healthy (D-079)
+  'goodNights', // nights the sleep check marked in bed by 22:00 (D-080)
   'level', // the highest level ever reached on the milestone's ladder (D-067)
 ])
 export type Metric = z.infer<typeof Metric>

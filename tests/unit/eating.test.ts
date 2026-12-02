@@ -58,13 +58,19 @@ describe('the daily eating check (D-079)', () => {
     expect(canMark(unhealthy, D23, 'unhealthy', at(23, 23))).toBe(false)
   })
 
-  it('undoes a tap within a minute, and an unhealthy tap brings the healthy mark back', () => {
+  it('undoes a tap while the day is open (D-081), and an unhealthy tap brings the healthy mark back', () => {
     const first = marked(undefined, 'healthy', at(23, 21))
     expect(first).toEqual({ mark: 'healthy', at: at(23, 21).toISOString() })
     const r1 = rec(D23, first)
-    expect(canUndo(r1, D23, at(23, 21, 0, 59))).toBe(true)
-    expect(canUndo(r1, D23, at(23, 21, 1))).toBe(false)
+    expect(canUndo(r1, D23, at(23, 23, 59))).toBe(true)
+    expect(canUndo(r1, D23, at(24, 11, 59))).toBe(true)
+    expect(canUndo(undefined, D23, at(23, 22))).toBe(false)
     expect(undone(r1)).toBeNull()
+
+    // A mis-tapped unhealthy, hours later, can still be undone the same day.
+    const unhealthy = rec(D23, marked(undefined, 'unhealthy', at(23, 8)))
+    expect(canUndo(unhealthy, D23, at(23, 20))).toBe(true)
+    expect(undone(unhealthy)).toBeNull()
 
     const second = marked(r1, 'unhealthy', at(23, 22, 30))
     expect(second).toEqual({

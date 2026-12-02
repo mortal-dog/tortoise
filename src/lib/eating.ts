@@ -1,7 +1,7 @@
 // The daily eating check (D-079): two buttons on Today say whether the day's eating was healthy. Unhealthy can be ticked
 // at any time, since one unhealthy meal settles the day; healthy only from 21:00, when the day's eating is done. A
-// healthy day can still turn unhealthy until the day closes, never the other way round, except an Undo just after the
-// tap. Yesterday stays open until 12:00 the next day; a day closed with no tick is unknown. Every time is the phone's
+// healthy day can still turn unhealthy until the day closes; a tap can be undone while the day is open (D-081: mis-taps
+// are easy), and an Undo of "unhealthy after all" brings the healthy mark back. Yesterday stays open until 12:00 the next day; a day closed with no tick is unknown. Every time is the phone's
 // local time, and every number here is our rule.
 import { addDays, compareDates, type LocalDate, today } from './dates'
 import type { DayRecord } from './records'
@@ -13,8 +13,6 @@ export type EatingStatus = EatingMark | 'open' | 'unknown'
 export const HEALTHY_FROM_MIN = 21 * 60
 /** Yesterday can still be ticked until this time (12:00). */
 export const LATE_UNTIL_MIN = 12 * 60
-/** An Undo is offered this long after a tap, for a mis-tap. */
-export const UNDO_MS = 60_000
 
 function minuteOfDay(now: Date): number {
   return now.getHours() * 60 + now.getMinutes()
@@ -52,12 +50,9 @@ export function canMark(rec: DayRecord | undefined, date: LocalDate, mark: Eatin
   return true
 }
 
-/** Whether the last tap can be undone: within a minute of it, while the day is open. */
+/** Whether the tick can be undone: any time while the day is open (D-081). */
 export function canUndo(rec: DayRecord | undefined, date: LocalDate, now: Date): boolean {
-  const e = rec?.eating
-  if (!e || !isOpen(date, now)) return false
-  const age = now.getTime() - Date.parse(e.at)
-  return age >= 0 && age < UNDO_MS
+  return !!rec?.eating?.mark && isOpen(date, now)
 }
 
 /**

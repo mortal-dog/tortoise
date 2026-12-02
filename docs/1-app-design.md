@@ -2,7 +2,8 @@
 
 Tortoise is a phone app (a PWA, installed from the browser) that runs the [exercise plan](2-exercise-plan.md). It shows the
 day's session, guides it with timers, records what was done, and keeps the levels and milestones for decades. Exercise,
-plus one daily eating check (D-079): nutrition tracking, sleep and medicine are out of scope.
+plus two daily checks, healthy eating (D-079) and in bed by 22:00 (D-080): nutrition and sleep tracking and medicine
+are out of scope.
 
 **At a glance**
 
@@ -89,6 +90,12 @@ open full screen above the tabs.
 │ EATING                                 │  the daily eating check (D-079)
 │ Healthy can be ticked from 21:00, …    │
 │              [ Unhealthy ] [ Healthy ] │  Healthy disabled before 21:00
+├────────────────────────────────────────┤
+│ SLEEP                                  │  the nightly sleep check (D-080)
+│ In bed, lights out, by 22:00.          │
+│ Last night is not ticked yet.          │  a row until 12:00
+│      [ Late ] [ In bed by 22:00 ]      │
+│ Tonight can be ticked from 18:00.      │
 └────────────────────────────────────────┘
 ```
 
@@ -113,14 +120,24 @@ open full screen above the tabs.
   - **Unhealthy** can be ticked at any time: one unhealthy meal settles the day.
   - **Healthy** can be ticked from 21:00, once the day's eating is done; before then its button is disabled and the
     card says when it opens.
-  - A healthy day can still turn **Unhealthy after all** until the day closes; an unhealthy day never turns healthy.
-    For a mis-tap, **Undo** shows for one minute after a tap (an Undo of "Unhealthy after all" brings the healthy
-    mark back).
+  - A healthy day can still turn **Unhealthy after all** until the day closes; an unhealthy tap never turns into
+    healthy by itself. For a mis-tap, **Undo** shows as long as the day is open (D-081; an Undo of "Unhealthy after
+    all" brings the healthy mark back, an Undo of a lone mark clears it).
   - **Yesterday** stays open until 12:00 the next day: while it is not ticked, the card shows a second row with its
     own two buttons. A day closed with no tick is **unknown**; it counts for nothing.
   - **The reminder:** from 21:00, while today is not ticked, the card says "Today's eating is not ticked yet." There is
     no notification: a web app has none without a push server (§9).
   - The check has no part in the day's status or the tortoise streak (§5.2).
+- **The sleep check (D-080)**, after the eating card: in bed, lights out, by 22:00 (the owner's rule; no source says
+  22:00 is best). A night belongs to its evening's date. The app cannot tell when the user falls asleep; the user
+  ticks it.
+  - **In bed by 22:00** can be tapped at bedtime, from 18:00 (*our rule*) until 22:00, or the next morning until 12:00.
+  - **Late** can be tapped from 22:00 until 12:00 the next day: being up after 22:00 settles the night.
+  - A good night can turn **Late after all** until noon; **Undo** shows while the night is open (D-081).
+  - Two rows: **last night**, until 12:00, and **tonight** (before 18:00 it only says when it opens). A night still
+    unticked at noon is **unknown**.
+  - **The reminder:** until 12:00, while last night is not ticked, its row says "Last night is not ticked yet." No
+    notification (§9). No part in the day's status or the streak.
 
 ### 3.2 Session player (full screen)
 
@@ -175,7 +192,7 @@ outdoor-sessions count, the photos, the test trends and the level charts went (t
 the Tortoise Test button and the At-99 board (D-067).
 
 - **Numbers:** the tortoise streak and the longest one; full days this month; Shell days; healthy eating days in all
-  and this month (D-079); minutes per pillar (strength, aerobic, skills, mobility) this week against the plan.
+  and this month (D-079); nights in bed by 22:00, in all and this month (D-080); minutes per pillar (strength, aerobic, skills, mobility) this week against the plan.
 - **Milestones:** "next up" with progress bars, and **badges** (D-058): every milestone is a tortoise-shell hexagon
   medal, its metal (bronze, gold, jade, sapphire) set by its step, with an icon (no ribbon or mark since D-070). Earned medals shine (a
   glint sweeps across, two sparkles twinkle); locked ones are grey with a lock. A tap opens the badge's card (D-066):
@@ -185,7 +202,7 @@ the Tortoise Test button and the At-99 board (D-067).
   the same card. A badge counts as
   earned when stored or when its goal is reached now, so a reached goal never shows locked. The ability badges are
   ladder levels reached (the highest level ever, so a step back keeps them), split blocks done and runs (D-067). The
-  eating badges count the days ticked healthy, in all (D-079).
+  eating badges count the days ticked healthy, in all (D-079); the sleep badges the nights in bed by 22:00 (D-080).
 
 ### 3.7 Settings
 
@@ -287,7 +304,7 @@ Settings ─ Profile / Units / Google Drive sync / About
 | Store | Key | Fields |
 |---|---|---|
 | `settings` | `"settings"` | startDate; profile {birthYear, sex, weightKg, heightCm} (all optional); units {mass, distance}; spokenCues (D-071). Records from before D-053 also held dumbbellKg, location, runDefault and reminders, and from before D-055 backup {lastAt, everyDays}; they are dropped when read |
-| `days` | `YYYY-MM-DD` | morning {doneAt, steps}; main {doneAt, sessionId, variant (outdoor or indoor), minutes, distanceKm, effort 1–10 and note (no longer written since D-069), asPlanned (a one-tap "Done as planned"), steps}; split {doneAt, kind (front, side, both or long), steps}; folded (the "Make it a Shell day" tap); eating {mark (healthy or unhealthy), at, prev {mark, at} (the healthy mark an unhealthy tap replaced, for its Undo)}, null after an Undo of the only mark (D-079). `steps` lists the step ids the player finished; without it the whole part counts (D-057). Records from before D-057 may hold paused; it is dropped when read |
+| `days` | `YYYY-MM-DD` | morning {doneAt, steps}; main {doneAt, sessionId, variant (outdoor or indoor), minutes, distanceKm, effort 1–10 and note (no longer written since D-069), asPlanned (a one-tap "Done as planned"), steps}; split {doneAt, kind (front, side, both or long), steps}; folded (the "Make it a Shell day" tap); eating {mark (healthy or unhealthy), at, prev {mark, at} (the healthy mark an unhealthy tap replaced, for its Undo)}, null after an Undo of the only mark (D-079); sleep, for the night of this date's evening, {mark (onTime or late), at, prev {mark, at}} the same way (D-080). `steps` lists the step ids the player finished; without it the whole part counts (D-057). Records from before D-057 may hold paused; it is dropped when read |
 | `logs` | a random id, unique across devices; indexes on date and on ladder | date, sessionId, exerciseId, ladderId, level, sets [{seconds}] (reps, kg and feedback no longer written since D-069) |
 | `levels` | ladderId | level, since, history [{level, date}], askedAt, eased (D-069) |
 | `tests` | date of Day 1 | (no screen since D-067; the store keeps any test records taken before) results {rockport {minutes, heartRate, weightKg}, jumpReachCm, farmerS, heightCm, wallCm, sitRise {sit, rise}, oneLeg {openL, openR, closedL, closedR}, pushups, squatHoldS, splits {frontL, frontR, side}, handstand {wallS, freeS}, restingHr}; start answer {runMin} (Week 0 only); computed {vo2max, sitRiseScore} |
@@ -342,8 +359,8 @@ One typed data module, validated by a schema in the tests and at start-up:
 
 No notifications since D-053: the owner removed the calendar-file reminders, and a web app has no push notifications
 without a push server (D-013). The Today cards say when in the day each part belongs (plan §4). The one reminder is on
-Today itself: from 21:00 the eating card says while today's eating is not ticked (D-079); it shows only when the app
-is open.
+Today itself: from 21:00 the eating card says while today's eating is not ticked (D-079), and until 12:00 the sleep
+card says while last night is not ticked (D-080); they show only when the app is open.
 
 ---
 
@@ -462,7 +479,7 @@ and the Today reminder went with D-055.
 
 | Not in the app | Why |
 |---|---|
-| Nutrition tracking (food, calories), sleep, medicine | The owner's scope: exercise, plus the one daily eating check (D-001, D-079) |
+| Nutrition tracking (food, calories), sleep tracking (hours, stages), medicine | The owner's scope: exercise, plus the two daily checks (D-001, D-079, D-080) |
 | Accounts, cloud sync, sharing | Private, on-device design (D-012) |
 | Push notifications | Would need a server (D-013) |
 | Apple Health, GPS tracking | Not available to a web app (Health), or a battery drain with no background mode (GPS) |

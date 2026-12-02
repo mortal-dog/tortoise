@@ -72,6 +72,18 @@ export const DayRecord = z.object({
     })
     .nullable()
     .optional(),
+  /**
+   * The nightly sleep check (D-080) for the night of this date's evening: in bed by 22:00 (onTime) or late, and when
+   * it was tapped; `prev` is the onTime mark a late tap replaced, so an Undo can bring it back.
+   */
+  sleep: z
+    .object({
+      mark: z.enum(['onTime', 'late']),
+      at: Instant,
+      prev: z.object({ mark: z.literal('onTime'), at: Instant }).optional(),
+    })
+    .nullable()
+    .optional(),
   updatedAt: Instant,
 })
 export type DayRecord = z.infer<typeof DayRecord>

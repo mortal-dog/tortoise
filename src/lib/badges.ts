@@ -11,6 +11,7 @@ import {
   Dumbbell,
   Egg,
   Footprints,
+  Moon,
   MoveHorizontal,
   MoveVertical,
   PersonStanding,
@@ -78,6 +79,11 @@ const STYLE: Record<Exclude<Metric, 'level'>, MetricStyle> = {
     icon: Salad,
     how: (n) =>
       `Eat healthy on ${n} days in all. On Today, tick "Ate healthy" from 21:00, or by noon the next day; the days need not be in a row.`,
+  },
+  goodNights: {
+    icon: Moon,
+    how: (n) =>
+      `Be in bed, lights out, by 22:00 on ${n} nights in all. On Today, tick it at bedtime or the next morning by noon; the nights need not be in a row.`,
   },
 }
 

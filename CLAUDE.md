@@ -1,7 +1,7 @@
 # Tortoise — rules for AI sessions in this repo
 
 Tortoise is a private, offline iPhone app (a PWA) for a 60-year exercise plan: the goal is a straight back, jumping and
-running at 99, plus a handstand and the splits. It covers exercise, plus one daily eating check (D-079).
+running at 99, plus a handstand and the splits. It covers exercise, plus two daily checks: healthy eating (D-079) and in bed by 22:00 (D-080).
 
 **Status:** building. Phases 0 to 7 and Phase 9's offline parts are done (2026-11-22); Phase 8, the deployment and the
 phone checks, is next. See `docs/3-implementation.md`.

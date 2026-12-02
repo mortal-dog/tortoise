@@ -4,7 +4,7 @@
 
 Tortoise is a phone app (a PWA) that keeps a 60-year exercise plan on track, one day at a time. It shows the day's session,
 guides it with timers, records what was done, and tracks levels and milestones over the decades. It is about exercise,
-with one daily eating check: healthy or not, one tap a day (D-079).
+with two daily checks of one tap each: healthy eating (D-079) and in bed by 22:00 (D-080).
 
 ## Goals (the owner's, 2026-11-21)
 
@@ -95,3 +95,6 @@ The stack is React 19, TypeScript, Vite, Tailwind, TanStack Router, zod, Vitest,
   chosen takes Drive's progress, and two different plans with progress ask the user which side stays (D-071).
 - **2026-12-02:** a daily eating check on Today: "Unhealthy" at any time, "Healthy" from 21:00, yesterday until noon,
   a prompt on Today after 21:00 and badges for healthy days in all (D-079). It narrows D-001's "exercise only".
+- **2026-12-02, later:** a nightly sleep check: in bed, lights out, by 22:00, ticked at bedtime or the next morning
+  until noon, with badges for good nights in all (D-080); a tick on either check can be undone while its day is open
+  (D-081).

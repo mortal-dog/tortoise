@@ -3,6 +3,7 @@ import { Check, Clock, Play, Undo2 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { EatingCard } from '@/components/EatingCard'
 import { FirstRun } from '@/components/FirstRun'
+import { SleepCard } from '@/components/SleepCard'
 import { Banner, Button, Card } from '@/components/ui'
 import { plan } from '@/data/plan'
 import type { Session } from '@/data/schema'
@@ -185,6 +186,7 @@ function TodayPlan({ startDate, history, t }: TodayProps) {
       )}
 
       <EatingCard days={history.days} week0={history.week0} />
+      <SleepCard days={history.days} week0={history.week0} />
 
       <p className="pt-1 text-center">
         <Link to="/day/$date" params={{ date: t }} className="text-sm font-semibold text-primary underline">

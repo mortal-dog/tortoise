@@ -51,6 +51,12 @@ test('the eating check: healthy from 21:00, unhealthy any time, yesterday until 
   await at(page, '2026-11-26T13:00:00Z')
   await expect(card.getByTestId('eating-yesterday')).toHaveCount(0)
 
+  // A mis-tapped Unhealthy can still be undone hours later, while the day is open (D-081).
+  await unhealthy.click()
+  await at(page, '2026-11-26T18:00:00Z')
+  await card.getByRole('button', { name: "Undo today's eating tick" }).click()
+  await expect(card.getByTestId('eating-today')).toContainText('Healthy can be ticked from 21:00')
+
   // Progress counts the healthy days in all.
   await page.getByRole('link', { name: 'Progress', exact: true }).click()
   await expect(page.getByTestId('progress-healthy')).toHaveText('2')

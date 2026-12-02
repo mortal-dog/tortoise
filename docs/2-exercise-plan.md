@@ -606,6 +606,16 @@ The eating milestones count the days the daily eating check marked healthy, in a
 | Prickly Pear | 365 healthy eating days |
 | Evergreen | 1,000 healthy eating days |
 
+The sleep milestones count the nights the nightly sleep check marked in bed, lights out, by 22:00, in all (D-080).
+
+| Milestone | When it is earned |
+|---|---|
+| Burrow | 7 nights in bed by 22:00 |
+| Moonlit | 30 nights in bed by 22:00 |
+| Deep Sleeper | 100 nights in bed by 22:00 |
+| Hibernator | 365 nights in bed by 22:00 |
+| Sleeping Stone | 1,000 nights in bed by 22:00 |
+
 ### Ability milestones (from the levels reached, the split blocks and the runs)
 
 A level counts once it is reached, even after a step back (D-067).

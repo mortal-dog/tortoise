@@ -345,7 +345,8 @@ a picker.
 | Update | After a new deploy, opening the app (or bringing it back to the foreground) loads the new version by itself, with no banner: Settings › About shows the new number, at the latest after a second opening; during a session nothing reloads until the player closes (D-075) |
 | Sound | Cues with the ring/silent switch on and off; every countdown read out at its start, last three seconds and end (D-072); music from another app keeps playing |
 | Screen | In the installed app the screen never dims or locks while the app is open, after any first tap, and again after a return from the background; no notice about Auto-Lock anywhere (D-050, D-072) |
-| Eating | Before 21:00 only Unhealthy can be tapped; from 21:00 Healthy too, and the card says today is not ticked; the next morning yesterday's row shows until 12:00; a healthy tick reaches a second signed-in device (D-079) |
+| Eating | Before 21:00 only Unhealthy can be tapped; from 21:00 Healthy too, and the card says today is not ticked; the next morning yesterday's row shows until 12:00; a healthy tick reaches a second signed-in device; a mis-tapped Unhealthy is undone hours later (D-079, D-081) |
+| Sleep | Before 18:00 tonight is closed; 18:00–22:00 only "In bed by 22:00"; after 22:00 only Late; the next morning last night's row and its prompt show until 12:00, and a tick there can be undone (D-080, D-081) |
 | Continue | Start a session, finish a step, then close the app from the app switcher (and once by the ✕): reopened, Today's card shows Continue and Done as planned, and Continue opens the first unfinished step (D-078) |
 | Background | Timers catch up after locking the phone mid-interval |
 | Google Drive | Sign in from the installed app (Google's window opens and returns); a change syncs within a minute and the card's last sync time moves; after an hour, with a change waiting, tapping anything renews the sign-in with no other step (a window may flash and close by itself, at most once per opening of the app, D-074), and with nothing waiting no window flashes; on a second device or after Delete all data, signing in brings in everything: plan, days, levels, badges, settings, even after a plan was chosen there first; a session done on one device shows on the other after its next sync (open it, or wait 5 min); two devices with different plans and progress show the choice dialog, and REPLACE is asked when the replaced side holds more (D-054, D-055, D-071) |
@@ -401,7 +402,7 @@ the owner's choice (D-045): the official API answers browsers, but it would be t
 | A new address would strand the data | The address is fixed (D-010); the custom domain lets the host change without changing the address |
 | The data drifting from the plan | Phase 1 content tests; the rule that docs and data change in one commit |
 | Personal facts leaking into the public repo | The guard test, with its list kept as keyed hashes (D-034); the `CLAUDE.md` rule; ai/ files reviewed before each commit |
-| Scope creep (nutrition, social, sync) | Scope decisions D-001 and D-079 (one eating check, no food tracking) and the out-of-scope list ([design §14](1-app-design.md#14-out-of-scope-and-later)) |
+| Scope creep (nutrition, social, sync) | Scope decisions D-001, D-079 and D-080 (one eating and one sleep check, no food or sleep tracking) and the out-of-scope list ([design §14](1-app-design.md#14-out-of-scope-and-later)) |
 | DNS or Pages misconfiguration | The Phase 8 steps in their order; domain verification against takeover (D-035) |
 | Supply chain | Five runtime dependencies; a lockfile; the Content Security Policy blocks third-party requests other than Google's sign-in and Drive (D-054) and YouTube's privacy-enhanced player after a tap (D-060) |
 

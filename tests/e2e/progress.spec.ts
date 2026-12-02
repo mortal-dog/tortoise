@@ -41,7 +41,7 @@ test('the start questions set the run–walk step, and Progress shows the badges
   await expect(page.getByRole('button', { name: 'Trotter, earned' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Pacer, locked' })).toBeVisible()
   const labels = page.getByTestId('badge-label')
-  await expect(labels).toHaveCount(46)
+  await expect(labels).toHaveCount(51)
   const fits = await labels.evaluateAll((els) =>
     els.map((el) => {
       const h = Number.parseFloat(getComputedStyle(el).lineHeight)
