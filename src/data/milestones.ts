@@ -1,4 +1,4 @@
-// Milestones (plan §11). Every threshold is our rule. Habit milestones count days and logs; ability milestones read
+// Milestones (plan §11). Every threshold is our rule. Habit milestones count days, logs and healthy eating days; ability milestones read
 // the ladder levels reached, the split blocks done and the run logs (D-067: no test). A name is a name, never the
 // rule that earns it: the rule shows in the badge's card (D-070).
 import type { z } from 'zod'
@@ -90,6 +90,12 @@ export const milestones: MilestoneInput[] = [
   count('long-road-100', 'Wanderer', 'runKm', 100),
   count('long-road-500', 'Voyager', 'runKm', 500),
   count('long-road-1000', 'Odyssey', 'runKm', 1000),
+  // The daily eating check (D-079): days marked healthy, in all
+  count('greens-7', 'Clover', 'healthyDays', 7),
+  count('greens-30', 'Dandelion', 'healthyDays', 30),
+  count('greens-100', 'Hibiscus', 'healthyDays', 100),
+  count('greens-365', 'Prickly Pear', 'healthyDays', 365),
+  count('greens-1000', 'Evergreen', 'healthyDays', 1000),
   // Ability milestones: ladder levels reached, split blocks done, and runs from the logs (D-067)
   level('push-3', 'Floor Strong', 'push', 3),
   level('push-4', 'Slow Burn', 'push', 4),

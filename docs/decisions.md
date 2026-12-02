@@ -7,7 +7,7 @@ Every choice in the Tortoise plan, with who made it and why. New entries take th
 - *Builder's ruling* means the building session decided it as a construction choice (under the owner's delegation, where
   that is noted). The owner may overturn any builder's ruling.
 
-**Next number: D-079**
+**Next number: D-080**
 
 ---
 
@@ -16,6 +16,7 @@ Every choice in the Tortoise plan, with who made it and why. New entries take th
 | D | Decision | By | Date | Why |
 |---|---|---|---|---|
 | D-001 | **Exercise only.** The app tracks exercise; no nutrition, sleep or medicine | Owner ("this app only do exercise monitor, no nutrition monitor") | 2026-11-21 | A focused app; longevity nutrition is acknowledged but out of scope |
+| D-079 | **A daily eating check:** (1) Today's last card has two buttons, Unhealthy and Healthy; the user judges, the app defines no healthy food; (2) Unhealthy can be ticked at any time, Healthy only from 21:00 local time, when the day's eating is done; (3) a healthy day can turn unhealthy until the day closes, never the other way round, with an Undo for one minute after a tap; (4) yesterday stays open until 12:00 the next day, and a day closed with no tick is unknown; (5) no notification (a web app has none without a push server, D-013): from 21:00 the card says while today is not ticked; (6) badges for healthy days in all, not in a row: Clover 7, Dandelion 30, Hibiscus 100, Prickly Pear 365, Evergreen 1,000 (*our rule*), and Progress shows healthy days in all and this month; (7) the mark is a field of the day record (`eating`), so it syncs with the day; it has no part in the day's status or the streak. It narrows D-001: the app tracks exercise and this one check | Owner (his request: "Today just gets 2 buttons that say whether today's eating was healthy … unhealthy can be ticked any time … healthy only after 9 pm … a notification at 9:30 pm local time if the check mark is not ticked … if the user still ticks nothing, the day is unknown"; his pickers: no push, a Today prompt; yesterday until noon; total healthy days; healthy → unhealthy any time, all four recommended). Thresholds, the one-minute Undo and the badge names are builder's rulings | 2026-12-02 | The 21:30 notification he asked for needs a push server that would also have to learn each tick, against the offline, serverless design; noon for yesterday keeps a forgotten evening from becoming unknown; a total never takes progress away for one unknown day |
 | D-002 | **Goals:** at 99, a straight back and still able to jump and run. On the way: a handstand and both splits (side and front) | Owner | 2026-11-21 | The owner's goals; the handstand and the splits were added the same evening |
 | D-021 | **No code until the owner starts Phase 0.** Every plan document and all non-code groundwork comes first. The owner started Phase 0 on 2026-11-22 ("implement phase 0 to 3") | Owner ("don't write any code; write all the plan documents first; prepare everything except code") | 2026-11-21 | Plan before building |
 

@@ -1,8 +1,8 @@
 # 1 · App design
 
 Tortoise is a phone app (a PWA, installed from the browser) that runs the [exercise plan](2-exercise-plan.md). It shows the
-day's session, guides it with timers, records what was done, and keeps the levels and milestones for decades. Exercise
-only: nutrition, sleep and medicine are out of scope.
+day's session, guides it with timers, records what was done, and keeps the levels and milestones for decades. Exercise,
+plus one daily eating check (D-079): nutrition tracking, sleep and medicine are out of scope.
 
 **At a glance**
 
@@ -85,6 +85,10 @@ open full screen above the tabs.
 │ [ Start ]          [ Done as planned ] │
 ├────────────────────────────────────────┤
 │ Short on time? [ Make it a Shell day ] │
+├────────────────────────────────────────┤
+│ EATING                                 │  the daily eating check (D-079)
+│ Healthy can be ticked from 21:00, …    │
+│              [ Unhealthy ] [ Healthy ] │  Healthy disabled before 21:00
 └────────────────────────────────────────┘
 ```
 
@@ -104,6 +108,19 @@ open full screen above the tabs.
   the screen: the status still follows [§5.2](#52-day-status-and-the-tortoise-streak), and a tap unfolds the cards
   again.
 - No level suggestions on Today: the check-ins come after a session (§3.2, D-069).
+- **The eating check (D-079)**, the last card: was the day's eating healthy? The user judges; the app does not define
+  healthy food. Every time is the phone's local time, and each is *our rule*.
+  - **Unhealthy** can be ticked at any time: one unhealthy meal settles the day.
+  - **Healthy** can be ticked from 21:00, once the day's eating is done; before then its button is disabled and the
+    card says when it opens.
+  - A healthy day can still turn **Unhealthy after all** until the day closes; an unhealthy day never turns healthy.
+    For a mis-tap, **Undo** shows for one minute after a tap (an Undo of "Unhealthy after all" brings the healthy
+    mark back).
+  - **Yesterday** stays open until 12:00 the next day: while it is not ticked, the card shows a second row with its
+    own two buttons. A day closed with no tick is **unknown**; it counts for nothing.
+  - **The reminder:** from 21:00, while today is not ticked, the card says "Today's eating is not ticked yet." There is
+    no notification: a web app has none without a push server (§9).
+  - The check has no part in the day's status or the tortoise streak (§5.2).
 
 ### 3.2 Session player (full screen)
 
@@ -157,8 +174,8 @@ Since D-062 Progress holds only the numbers and the milestones with their badges
 outdoor-sessions count, the photos, the test trends and the level charts went (the owner's ask), and with the test
 the Tortoise Test button and the At-99 board (D-067).
 
-- **Numbers:** the tortoise streak and the longest one; full days this month; Shell days; minutes per pillar
-  (strength, aerobic, skills, mobility) this week against the plan.
+- **Numbers:** the tortoise streak and the longest one; full days this month; Shell days; healthy eating days in all
+  and this month (D-079); minutes per pillar (strength, aerobic, skills, mobility) this week against the plan.
 - **Milestones:** "next up" with progress bars, and **badges** (D-058): every milestone is a tortoise-shell hexagon
   medal, its metal (bronze, gold, jade, sapphire) set by its step, with an icon (no ribbon or mark since D-070). Earned medals shine (a
   glint sweeps across, two sparkles twinkle); locked ones are grey with a lock. A tap opens the badge's card (D-066):
@@ -167,7 +184,8 @@ the Tortoise Test button and the At-99 board (D-067).
   (Hatchling, Heron, Atlas), never the rule that earns it, which only the card shows (D-070). A "Next up" row opens
   the same card. A badge counts as
   earned when stored or when its goal is reached now, so a reached goal never shows locked. The ability badges are
-  ladder levels reached (the highest level ever, so a step back keeps them), split blocks done and runs (D-067).
+  ladder levels reached (the highest level ever, so a step back keeps them), split blocks done and runs (D-067). The
+  eating badges count the days ticked healthy, in all (D-079).
 
 ### 3.7 Settings
 
@@ -269,7 +287,7 @@ Settings ─ Profile / Units / Google Drive sync / About
 | Store | Key | Fields |
 |---|---|---|
 | `settings` | `"settings"` | startDate; profile {birthYear, sex, weightKg, heightCm} (all optional); units {mass, distance}; spokenCues (D-071). Records from before D-053 also held dumbbellKg, location, runDefault and reminders, and from before D-055 backup {lastAt, everyDays}; they are dropped when read |
-| `days` | `YYYY-MM-DD` | morning {doneAt, steps}; main {doneAt, sessionId, variant (outdoor or indoor), minutes, distanceKm, effort 1–10 and note (no longer written since D-069), asPlanned (a one-tap "Done as planned"), steps}; split {doneAt, kind (front, side, both or long), steps}; folded (the "Make it a Shell day" tap). `steps` lists the step ids the player finished; without it the whole part counts (D-057). Records from before D-057 may hold paused; it is dropped when read |
+| `days` | `YYYY-MM-DD` | morning {doneAt, steps}; main {doneAt, sessionId, variant (outdoor or indoor), minutes, distanceKm, effort 1–10 and note (no longer written since D-069), asPlanned (a one-tap "Done as planned"), steps}; split {doneAt, kind (front, side, both or long), steps}; folded (the "Make it a Shell day" tap); eating {mark (healthy or unhealthy), at, prev {mark, at} (the healthy mark an unhealthy tap replaced, for its Undo)}, null after an Undo of the only mark (D-079). `steps` lists the step ids the player finished; without it the whole part counts (D-057). Records from before D-057 may hold paused; it is dropped when read |
 | `logs` | a random id, unique across devices; indexes on date and on ladder | date, sessionId, exerciseId, ladderId, level, sets [{seconds}] (reps, kg and feedback no longer written since D-069) |
 | `levels` | ladderId | level, since, history [{level, date}], askedAt, eased (D-069) |
 | `tests` | date of Day 1 | (no screen since D-067; the store keeps any test records taken before) results {rockport {minutes, heartRate, weightKg}, jumpReachCm, farmerS, heightCm, wallCm, sitRise {sit, rise}, oneLeg {openL, openR, closedL, closedR}, pushups, squatHoldS, splits {frontL, frontR, side}, handstand {wallS, freeS}, restingHr}; start answer {runMin} (Week 0 only); computed {vo2max, sitRiseScore} |
@@ -322,8 +340,10 @@ One typed data module, validated by a schema in the tests and at start-up:
 
 ## 9. Reminders
 
-None since D-053: the owner removed the calendar-file reminders, and a web app has no push notifications without a push
-server (D-013). The Today cards say when in the day each part belongs (plan §4).
+No notifications since D-053: the owner removed the calendar-file reminders, and a web app has no push notifications
+without a push server (D-013). The Today cards say when in the day each part belongs (plan §4). The one reminder is on
+Today itself: from 21:00 the eating card says while today's eating is not ticked (D-079); it shows only when the app
+is open.
 
 ---
 
@@ -442,7 +462,7 @@ and the Today reminder went with D-055.
 
 | Not in the app | Why |
 |---|---|
-| Nutrition, sleep, medicine | The owner's scope: exercise only (D-001) |
+| Nutrition tracking (food, calories), sleep, medicine | The owner's scope: exercise, plus the one daily eating check (D-001, D-079) |
 | Accounts, cloud sync, sharing | Private, on-device design (D-012) |
 | Push notifications | Would need a server (D-013) |
 | Apple Health, GPS tracking | Not available to a web app (Health), or a battery drain with no background mode (GPS) |

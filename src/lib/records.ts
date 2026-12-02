@@ -60,6 +60,18 @@ export const DayRecord = z.object({
     .optional(),
   /** The "Make it a Shell day" tap: it only folds the open cards. */
   folded: z.boolean().optional(),
+  /**
+   * The daily eating check (D-079): the mark and when it was tapped; `prev` is the healthy mark an unhealthy tap
+   * replaced, so an Undo can bring it back. Null after an Undo of the only mark.
+   */
+  eating: z
+    .object({
+      mark: z.enum(['healthy', 'unhealthy']),
+      at: Instant,
+      prev: z.object({ mark: z.literal('healthy'), at: Instant }).optional(),
+    })
+    .nullable()
+    .optional(),
   updatedAt: Instant,
 })
 export type DayRecord = z.infer<typeof DayRecord>

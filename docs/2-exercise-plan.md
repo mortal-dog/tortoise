@@ -596,6 +596,16 @@ The tortoise streak counts the days done, full or Shell, with no two missed days
 | Voyager | 500 km run in all |
 | Odyssey | 1,000 km run in all |
 
+The eating milestones count the days the daily eating check marked healthy, in all; they need not be in a row (D-079).
+
+| Milestone | When it is earned |
+|---|---|
+| Clover | 7 healthy eating days |
+| Dandelion | 30 healthy eating days |
+| Hibiscus | 100 healthy eating days |
+| Prickly Pear | 365 healthy eating days |
+| Evergreen | 1,000 healthy eating days |
+
 ### Ability milestones (from the levels reached, the split blocks and the runs)
 
 A level counts once it is reached, even after a step back (D-067).

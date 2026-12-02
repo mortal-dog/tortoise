@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Check, Clock, Play, Undo2 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
+import { EatingCard } from '@/components/EatingCard'
 import { FirstRun } from '@/components/FirstRun'
 import { Banner, Button, Card } from '@/components/ui'
 import { plan } from '@/data/plan'
@@ -182,6 +183,8 @@ function TodayPlan({ startDate, history, t }: TodayProps) {
           </Card>
         )
       )}
+
+      <EatingCard days={history.days} week0={history.week0} />
 
       <p className="pt-1 text-center">
         <Link to="/day/$date" params={{ date: t }} className="text-sm font-semibold text-primary underline">

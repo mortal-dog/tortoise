@@ -17,6 +17,7 @@ import {
   Rabbit,
   Rainbow,
   Route,
+  Salad,
   Scale,
   Shield,
   Sun,
@@ -72,6 +73,11 @@ const STYLE: Record<Exclude<Metric, 'level'>, MetricStyle> = {
   splitBlocks: {
     icon: MoveHorizontal,
     how: (n) => `Finish ${n} split blocks. Sunday's Light session counts as one.`,
+  },
+  healthyDays: {
+    icon: Salad,
+    how: (n) =>
+      `Eat healthy on ${n} days in all. On Today, tick "Ate healthy" from 21:00, or by noon the next day; the days need not be in a row.`,
   },
 }
 

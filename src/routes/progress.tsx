@@ -8,6 +8,7 @@ import { type Badge, badges } from '@/lib/badges'
 import { dayTemplate } from '@/lib/calendar'
 import { cn } from '@/lib/cn'
 import { addDays, compareDates, type LocalDate, mondayOf } from '@/lib/dates'
+import { healthyDays } from '@/lib/eating'
 import { useLive } from '@/lib/live'
 import { awardMilestones, getEarnedMilestones, loadMetrics } from '@/lib/milestone-repo'
 import { type Metrics, progress } from '@/lib/milestones'
@@ -75,10 +76,12 @@ function Numbers({
   const month = t.slice(0, 7)
   let full = 0
   let shell = 0
+  let healthyMonth = 0
   for (let d = `${month}-01`; compareDates(d, t) <= 0; d = addDays(d, 1)) {
     const s = history.statusOf(d)
     if (s === 'full') full++
     if (s === 'shell') shell++
+    if (history.days.get(d)?.eating?.mark === 'healthy') healthyMonth++
   }
 
   // Minutes per pillar this week: planned from the week's sessions, done from the day records (design §8).
@@ -121,6 +124,13 @@ function Numbers({
         {tile('Longest streak', longest, 'text-primary', 'progress-longest')}
         {tile('Full days this month', full)}
         {tile('Shell days this month', shell, 'text-shell')}
+        {tile(
+          'Healthy eating days',
+          healthyDays([...history.days.values()]),
+          'text-primary',
+          'progress-healthy',
+        )}
+        {tile('Healthy days this month', healthyMonth, 'text-primary', 'progress-healthy-month')}
       </dl>
       <Card className="mt-3">
         <h3 className="font-semibold">Minutes this week, against the plan</h3>

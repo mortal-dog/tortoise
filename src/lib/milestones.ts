@@ -1,6 +1,7 @@
 // The milestone engine (plan §11): metrics computed from the history, and the milestones they reach. Since D-067 there
 // is no test: ability milestones read the highest ladder level ever reached, the split blocks done and the run logs.
 import type { Milestone, SessionKind } from '@/data/schema'
+import { healthyDays } from './eating'
 import type { DayRecord, LevelRecord } from './records'
 
 /** Metric values by key: a metric's name, or `level:<ladderId>` for a ladder's highest level. */
@@ -71,6 +72,7 @@ export function computeMetrics(h: HistoryInput): Metrics {
       h.days.filter((d) => d.main && h.kindOf(d.main.sessionId) === 'long').map((d) => d.main?.minutes),
     ),
     splitBlocks: h.days.filter((d) => d.split?.doneAt).length,
+    healthyDays: healthyDays(h.days),
   }
   // A level once reached counts, even after the ladder was moved back down.
   for (const l of h.levels) out[`level:${l.ladderId}`] = max([l.level, ...l.history.map((x) => x.level)])
