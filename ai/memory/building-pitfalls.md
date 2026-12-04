@@ -91,3 +91,8 @@ metadata:
 work).
 
 **How to apply:** check these first when a gate fails in the same place ([[guard-tests]]).
+- **Other AI tools commit here too (2026-12-04):** a Copilot session in VS Code pushed `396f5b8` (no D-number in the
+  subject, no compact-ai, gates green) and left its next change uncommitted and red in the shared tree. Before working,
+  read `git status` and `git log`; check such work against the gates and rule 10 before building on it.
+- **Two ladder levels can share their text** (push L3 and the H1 of `396f5b8` were both "Floor push-up", 3 x 12): a
+  scripted replace in `ladders.ts` anchors on the level's `code:` line.

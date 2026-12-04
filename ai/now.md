@@ -3,12 +3,62 @@
 <!-- Written only by the compact-ai skill. This repo is PUBLIC: project facts only, no personal facts (D-022), English
      only (the owner's words are quoted in English translation). -->
 
-## Open work and next steps (as of 2026-12-03, 19:02 ET)
+## Open work and next steps (as of 2026-12-04, 18:49 ET)
 
-- **Nothing in flight; the handoff sheet is empty.** Everything up to D-082 is built, pushed and live.
-- **Live is `a6df127`** (up to D-082), published by the manual run 47232551292 (2026-12-04 00:00 UTC, 19:00 ET), which
-  the owner asked for in his own words ("after the change, run CI/CD manually, I don't want to wait until tomorrow").
-  D-079 to D-081 (`faa4837`, `1926fca`) went out with the scheduled runs of 2026-12-03.
+- **Nothing in flight; the handoff sheet is empty.** Everything up to D-092 is built, pushed and live (`a866edb`).
+- **Live is `a866edb`** (up to D-092), published by the manual run 47449341214 (2026-12-04 23:46 UTC, 18:46 ET,
+  green) on the owner's picker "Run deploy now (Recommended)", after "i want to use new app immidiately". `396f5b8`
+  (D-083 to D-085) had gone live with the scheduled run of 21:27 UTC.
+- **Next for the owner (Phase 8):** on the phone, after the update: Strength ladders still at an untouched level 1 move
+  to level 2 on opening Today (D-091); Tuesday shows "Brisk walk · optional"; every timer Start shows 10 s of "Get
+  ready".
+- **2026-12-04: another AI (Copilot in VS Code) did part of the owner's asks; this session reviewed and finished it.**
+  The owner's asks, in his words: "1. increase internal switch or prepare duration from 3 or 5 seconds to 10 seconds.
+  and add 10 seconds prepared time after each start button. 2. some exercise items are too simple so make them harder.
+  3. do not show two items as a single item. always split all items. no alternative options. the only alternative
+  option is indoor vs outdoor. 4. review weely exercise make sure musles have at least one day to recover. do not work
+  on same muscle continuelsy unless it is really intended. 5. add purpose of exercise. this way i know i am using the
+  correct muscle. and i konw why i am doing this excercise. 6. add plank !!!! plank is very classic excercise add it to
+  somewhere. also consider other very classic excercise"; on sync: "new app could cause issues with google drive sync.
+  we should eleganty resolve conflicts issues. so users can continue use new app with new excercises without any crash
+  or noticieable status loss. some minor losses are acceptable"; then "make decisions for me".
+  - The other AI pushed `396f5b8` (no D-number in its subject, Copilot co-author): D-083 H1 floor push-ups 3 × 12,
+    D-084 READY_S 10 and a 10-s prep for the rope only, D-085 one exercise per item (pairs gone, `pairedWith` removed
+    from the schema) plus a hard-coded squat warm-up merge. It left D-086 to D-088 uncommitted and broken (`pnpm
+    check` and 10 tests red, the bridge ladder in no session, Tuesday `main: null`). Finished in `a866edb`.
+  - **D-086** fixed prescriptions, no week swaps (the `overrides` store stays, ignored; Week tab has no Swap button).
+  - **D-087 / D-092** every exercise has `purpose` (schema, required), shown on the day page, the player intro and the
+    unit; written as "Feel it in <muscles>: <why>" (35, in `src/data/exercises.ts` and plan Appendix A, kept equal by
+    `tests/content/plan.test.ts`); the interval step has `step.purpose`. `plan-view.ts` `purposeFor()` throws on a
+    missing one (content tests guarantee none).
+  - **D-088** leg training (strength, running, jumping; not balance or split mobility) a day apart: Mon Strength A,
+    Thu intervals, Sat long run. Strength B (Wed: pike push-up hold, row, farmer carry, forearm plank) and C (Fri:
+    push-up one level above Monday's, row, side plank) are upper body with an upper warm-up (wall angel 8, wrist 90 s);
+    Saturday has no rows or farmer holds; the easy run left (its sources lee2014, pedisic2020 moved to the long run's
+    why). A content test checks the leg days are 2+ days apart around the week.
+  - **D-089** (owner's pickers) H1 = high plank 3 × 45 s again (exercise `hand-plank`, NASM video `MDxfAuBbHHA`
+    restored: 35 exercises, 32 videos); forearm plank on Wednesday (step `d`, 3 × 45–60 s, rest 60); the bridge ends
+    Monday (step `c3`, 3 × 8–12, rest 60), so Drawbridge and Stone Arch stay earnable. Reason given to him: daily floor
+    push-ups worked chest and triceps 7 days running.
+  - **D-090** (owner's picker) Tuesday = optional brisk walk: session `brisk-walk`, new kind `walk` (no distance asked,
+    no running badges), outdoor/indoor 30–45 min; `DayTemplate.mainOptional` (Tuesday only): morning alone = Full, walk
+    alone = Shell (`status.ts` `mainRequired` arg, `plan-view.ts` `mainRequired(date)`); Today's fold button reads
+    "Skip the walk" there. Told him the week without it fell below the 150-min benchmark [bull2020] and the km badges
+    take about twice as long with one run a week.
+  - **D-091** (owner's picker "Strength starting levels") `Ladder.startLevel` 2 on squat, bridge, push, row,
+    back-extension: start rules floor (push 0–14 → 2), "trains" yes → 3/P3; `start-levels.ts` `levelOf()` reads the
+    floor when no level is stored (used by `currentLevel` and `checkInsDue`); `levelsToRaise()` + `repo.ts`
+    `raiseToStartLevels()` (called from Today) lift a stored level below the floor with one history entry to the floor,
+    once; a level a check-in set stays. Data-derived, no new synced field, so safe with Drive sync and older versions.
+  - **D-092** a 10-s "Get ready" after every Start that starts a timer (`runners.tsx` `usePrep()` + `PrepView`, in the
+    timed and stopwatch runners; timelines already lead in with READY_S), SWITCH_S 10 (was 5); the squat merge,
+    `Unit.stepIds` and `warmupReps` are gone (`Unit.exercise.stepId` is the step); the splits' holds and chair support
+    fixed, depth progresses to a 5–7 stretch; sync: no record schema changed, old `easy-run` day records still count as
+    runs (`kindOf` fallback), a session left half way under old unit ids starts over, and an old Tuesday run no longer
+    adds to this month's minutes per pillar (minor loss, accepted).
+  - Weekly hours now about 6½–7½ (Mon ~65, Tue 55–70, Wed ~55, Thu 55–65, Fri ~50, Sat 75–120, Sun ~45 + walk), in
+    plan §4–§5, `docs/plan.md`, D-009 and `src/data/week.ts` `expectedMinutes`.
+  - Gates on `a866edb`: `pnpm check`, 295 Vitest in 34 files, build, 19 e2e.
 - **D-082 (`a6df127`): the handstand strength track is pike push-up holds, easy to hard.** The owner (translated): "I
   can't do the pike push-up, it's too hard", then mid-turn "it could be changed to holding for a few minutes or so";
   his pickers: easier levels first, then "holds only, easy to hard (Recommended)" (told him minutes of bent-arm
@@ -158,8 +208,9 @@
     waits (autoSync skips while `conflict`);
   - replacing Drive gives a new generation; a device that synced under the old one compares again (and may ask) at its
     next sync instead of merging its old records back;
-  - spoken cues moved into the settings record (`spokenCues`; localStorage keeps a fast copy); an undone week swap
-    keeps its record with empty swaps (no deletions, since a deleted record would come back from another copy);
+  - spoken cues moved into the settings record (`spokenCues`; localStorage keeps a fast copy); week swaps are gone
+    since D-086 (stored `overrides` records stay in the copy, ignored; no deletions, since a deleted record would come
+    back from another copy);
   - autoSync now runs at every D-055 moment whether dirty or not (to read other devices); "Last sync" = last finished
     sync.
   Unverified with real Google: whether `fields=id,name,modifiedTime` on the resumable upload returns `modifiedTime`
@@ -178,7 +229,8 @@
   today); none in Week 0; no Harder at the top, no Easier at level 1. Five start questions on the first run (choice
   buttons preset to the lowest; `src/data/start-rules.ts`): floor push-ups 0–4/5–14/15–29/30+ → Push 1–4; easy run
   not yet/~10/30+ min → R1/R4/R8; one leg 30 s → Ba2; chest-to-wall handstand 30 s → H8; lifting twice a week 3+
-  months → Squat 2, Bridge 2, Row P2, Back extension 2. `startPlan` writes the levels **before** the start date (saving
+  months → Squat 2, Bridge 2, Row P2, Back extension 2 (since D-091: strength floors at 2, push 0–14 → 2, "trains" yes →
+  Squat 3, Bridge 3, Row P3, Back extension 3). `startPlan` writes the levels **before** the start date (saving
   the start date ends the first run; the e2e reloaded before later writes landed and saw R1). The run–walk ladder
   could never move before (endurance steps waited for a tap the app never offered).
 - **D-067 (`3c09296`): no fitness test** (owner: "what on earth is the Tortoise Test? Can we just delete all of it? If
@@ -275,8 +327,8 @@
 - **Gates before every code commit:** `pnpm check && pnpm test && pnpm build && pnpm e2e`, chained with `&&` (CLAUDE.md
   rule 3). `pnpm e2e` builds and serves `dist/` itself, on port 4173 or `TORTOISE_E2E_PORT` (one port per worktree;
   a running server is never reused), at the iPhone profile's 3x unless `TORTOISE_E2E_DPR` says otherwise (CI sets 1).
-  Last green: 275 Vitest tests in 32 files and 17 e2e tests on `d3a4295` (local); CI green last on `9a11afa` (run
-  46200454759, scheduled, deployed).
+  Last green: 295 Vitest tests in 34 files and 19 e2e tests on `a866edb` (local, 2026-12-04); CI green on `396f5b8`
+  (scheduled, 2026-12-04 21:27 UTC, deployed).
   The two heavy tests (`tests/db/db.test.ts` 60 years of days, `tests/guard/personal-terms.test.ts`) carry their own
   30-s limit since `4933a2a`: under vitest's 5-s default they failed twice while another repo's tests loaded the Mac.
   `tests/unit/dates.test.ts` (every day of 1900–2100) timed out once at 5.5 s on 2026-11-23 under load and passed on
@@ -309,7 +361,7 @@
   fetch: `ai/memory/reading-sources-raw.md`.
 - **Docs and data change together:** a plan change updates `docs/2-exercise-plan.md`, `src/data/` and (for a number)
   `docs/sources.md` in one commit; `tests/content/verbatim.test.ts` catches drift.
-- **Decisions** get a D-number in `docs/decisions.md`; **the next is D-083**. Entries sit in the section of their topic
+- **Decisions** get a D-number in `docs/decisions.md`; **the next is D-093**. Entries sit in the section of their topic
   (CI rulings under "Building and the repo"). The docs guard requires the numbers with no gap, so parallel sessions'
   entries are renumbered after main's at merge (done for D-042 and D-043; D-047 and D-048 were reserved up front).
 - **Settings saves:** `saveSettings` reads and writes the record in one transaction; a nested field (profile, units)
@@ -327,12 +379,18 @@
   mid-afternoon, 3–4 h after it; the split block straight after the main session in the same sitting (a drink and 2
   min of walking). The texts live in `src/data/week.ts` `dayTimes` (the "When" column of plan §4) and show on the Today
   cards.
-- **Handstand skill ladder (D-051):** 14 levels, H1–H6 on the floor or low on the wall (plank on the hands, pike hold,
-  pike hold feet on a chair, wall plank at knee, thigh, then hip height = the old L); the morning slot is the level's
+- **Handstand skill ladder (D-051, D-089):** 14 levels, H1–H6 on the floor or low on the wall (plank on the hands, 3 × 45 s since D-089; pike hold,
+  pike hold feet on a chair, wall plank at knee, thigh, then hip height = the old L; H14 the tuck hold, D-086); the morning slot is the level's
   holds with 30-s rests, 3–6 min, not a 6-minute timer; since D-069 no feedback question; the ladder
   moves by its check-in every 3 weeks. The owner: a beginner; "the difficulty must grow slowly, not start at an expert level".
 - **The weekly hours are stated in four places** that must change together: `docs/2-exercise-plan.md` §4–§5,
-  `docs/plan.md`, D-009 and this page.
+  `docs/plan.md`, D-009 and this page (plus `src/data/week.ts` `expectedMinutes`, which a content test holds to the
+  sessions' minutes).
+- **Recovery rule (D-088, the owner's ask 4):** no muscle group trained on consecutive days unless on purpose. Legs:
+  Mon, Thu, Sat. Push: Mon, Wed (pike hold), Fri; pull: Mon, Wed, Fri; trunk: Mon, Wed, Fri. The morning block's light
+  daily holds are on purpose. Check a plan change against it.
+- **No alternatives (D-086):** one prescribed exercise per item; the indoor/outdoor version is the only choice; no week
+  swaps; levels change only through check-ins.
 
 ## Pitfalls
 
@@ -380,8 +438,8 @@
   "Nothing was done this day." when so. `plan-view.ts` `dayItems()`: a part record with `steps` counts only those
   (the player's finished, not skipped, steps; `Player.tsx` `skipped`), one without (Done as planned) counts all.
   Read only: no fields, no switches, no "Sick or injured"; no `paused` in records or statuses.
-- **Player** (`/play/<date>/<morning|main|split>`, D-040; the ✕ leaves with no question and the session is kept for Continue, D-078): units from `src/lib/player.ts` `buildUnits()` (pairs
-  alternate and rest after each pair; level holds vs reps by the pass target; run–walk and rope levels as intervals;
+- **Player** (`/play/<date>/<morning|main|split>`, D-040; the ✕ leaves with no question and the session is kept for Continue, D-078): units from `src/lib/player.ts` `buildUnits()` (one unit per step, all its sets before the next, D-085/D-092; a 10-s
+  "Get ready" after every timer Start and 10-s side changes, D-084/D-092; level holds vs reps by the pass target; run–walk and rope levels as intervals;
   the interval stage by block; Week 0, ramp and light changes; Friday's push-up `levelOffset: 1`); each exercise's name
   opens its video, no cue or "How" text (D-056); timers from
   timestamps (`position()`); tones unlocked on Start (`src/lib/sound.ts`), spoken cues and spoken coaching (on by default since
@@ -390,8 +448,9 @@
   summary (time, sets, the outdoor run's distance, the due check-ins) saves logs (sets without reps), the finished
   step ids, the card and the check-ins' levels in one transaction (`repo.ts` `savePlayedSession`); the route
   `play.$date.$slot.tsx` computes `checkInsDue()` once, frozen with the units.
-- **Exercises and videos** (D-056, D-060, D-061): no Library page and no exercise text; an exercise is `{id, name,
-  area, unit, video?}` (`src/data/exercises.ts`, 35, well-known names); `videos.ts` holds 32 YouTube videos, each
+- **Exercises and videos** (D-056, D-060, D-061, D-087): no Library page; an exercise is `{id, name, area, purpose,
+  unit, video?}` (`src/data/exercises.ts`, 35, well-known names; the purpose names the muscles to feel, D-092);
+  `videos.ts` holds 32 YouTube videos, each
   chosen by its storyboard frames, title, channel and length (checked 2026-11-23; jump-and-reach 2026-11-27, D-073; forearm-plank 2026-11-30, D-077); `NO_VIDEO` = rope-basics, run, walk
   ("everyone knows them"); `src/components/ExerciseLink.tsx` turns a name into a button that opens the in-app video
   sheet (`videoId()`, `embedUrl()`); every exercise is used by a step or a ladder level (tested).
@@ -432,23 +491,23 @@
 - **Equipment (D-003–D-006, D-056, D-063):** a yoga mat, a jump rope and one fixed medium/heavy dumbbell pair (7–15 kg),
   listed in Settings › About from `src/data/equipment.ts`; **no bar at all**
   (the owner: "there is no bar; at home only dumbbells and a jump rope"); every pull is a one-arm dumbbell row.
-- **Outdoors (D-004, D-056):** outdoor running in good weather; indoors (rain, ice) a longer brisk walk around a room,
-  Tuesday 45–60 min, Saturday at most 60 min. Stairs were tried and dropped on the owner's picker after "do stairs hurt
+- **Outdoors (D-004, D-056):** outdoor running in good weather; indoors (rain, ice) a brisk walk around a room,
+  Saturday 45–60 min (at most 60), Tuesday's optional walk 30–45 min either way (D-090). Stairs were tried and dropped on the owner's picker after "do stairs hurt
   the knees?" (descending loads the knees most). The owner: "natural sun is important, so we can encourage outdoor
   running on a good weather".
 - **Exercise rules (D-056, D-061):** an exercise whose usual mistake injures is replaced, judged by injury risk, not
   complexity (the owner: "simple moves are not necessarily safe, complex ones not necessarily dangerous"); well-known
   names only (the owner: "use only well-known exercises with their own names, easy to judge"); everyday movements get
   no video; the handstand drills (freestanding included) and the split drills stay as they are, by his pickers.
-- **Shape of the days (D-007–D-009):** a 15-min morning block plus a main session of about 45 min (50–55 on run and
-  interval days); Saturday long outdoor + rows and farmer holds at home; Sunday light. **About 7½ h in a full week**, about 8 with the
-  longest Saturday run; Week 0 about 6 h (half volume all seven days since D-067; 5½ before), the ramp-up weeks about 6½ (set under the owner's delegation: "you arrange
-  the daily intensity" and "I have time"). It is 7½, not the 7 h of the first summary.
+- **Shape of the days (D-007–D-009, D-088–D-090):** a 15-min morning block plus a main session (Strength A 40 min,
+  B 30, C 25, Tuesday's optional walk 30–45, intervals 26–42, long 50–95, Light 30) and a 10-min split block;
+  Saturday long outdoor only (no rows since D-088); Sunday light. **About 6½–7½ h in a full week** (7½ before D-088).
 - **App (D-010–D-014, D-047):** the iPhone first and every platform since D-047; the address
   `https://tortoise.doctornova.net`, fixed forever; data on the phone with a Google Drive copy once signed in (D-054);
   the Drive sync the only backup since D-055; no reminders since D-053; a Shell day counts, and the streak breaks only
   on two missed days in a row.
-- **Day status and streak (D-029, D-057):** either part alone makes a Shell day; one missed day is bridged without
+- **Day status and streak (D-029, D-057, D-090):** either part alone makes a Shell day, except on Tuesday, where the
+  morning block alone is Full (the walk is optional); one missed day is bridged without
   counting; there is no pause (the owner: "the app does not care whether you are sick, injured or busy; only whether
   today's exercise is done, how much, and how far from the goal"); on a test day the test part stands in for the main
   session.
@@ -480,7 +539,8 @@
   (owner's picker: jump and reach), D-074 (owner: Google's window at most once per opening, only with changes waiting), D-075 (owner's picker: the app
   updates by itself, never during a session; no banner), D-076 (owner: one name, "Back extension"), D-077 (owner's picker:
   the forearm plank as Core L1), D-078 (owner's picker: a left session is kept, Today offers Continue, the ✕ asks
-  nothing).
+  nothing), D-079 to D-081 (eating and sleep checks, Undo while open), D-082 (strength track holds), D-083 to D-092
+  (2026-12-04, above).
 
 ## Where things are
 
@@ -510,7 +570,7 @@
   `a9153fc` Phase 9 offline parts, `bd7a9b8` D-045; afternoon: `7f2ef15` the settings race, `e64c8ed` CI side by side
   (D-046), `856d3d7` the install card (D-047), `af76e29` the glass (D-048), `5a32c8d` CI e2e at 1x (D-049), `3fa4a81`
   the Phase 8 glass check; Phases 0–3 earlier (`79befb7` … `f63c61d`). 2026-11-23: `a512c90` D-050, `9e7400e`
-  D-051/D-052, `bda0535` D-053, `4933a2a` the heavy tests' limits, `dcf1621` D-054, `687985c` D-055, `f9bdde3` D-056 to D-059, `ec23c75` D-060, `df84136` D-061/D-062, `4dad116` D-063/D-064, `6f049f2` D-065 (version from git), `447a5f6` D-066, `3c09296` D-067/D-068, `c8f6d07` D-069, `12b73a1` D-070 (badge names), `5d0bb73` D-071 (sync of all state, 2026-11-27), `07b0ed9` D-072 to D-074, `a8c56bd` D-075, `d3a4295` D-076 to D-078, `faa4837` D-079 (eating check), `1926fca` D-080/D-081 (sleep check, Undo while open), `a6df127` D-082 (strength track as holds), and the source counts in `docs/sources.md` (Part A 21, Part B 17).
+  D-051/D-052, `bda0535` D-053, `4933a2a` the heavy tests' limits, `dcf1621` D-054, `687985c` D-055, `f9bdde3` D-056 to D-059, `ec23c75` D-060, `df84136` D-061/D-062, `4dad116` D-063/D-064, `6f049f2` D-065 (version from git), `447a5f6` D-066, `3c09296` D-067/D-068, `c8f6d07` D-069, `12b73a1` D-070 (badge names), `5d0bb73` D-071 (sync of all state, 2026-11-27), `07b0ed9` D-072 to D-074, `a8c56bd` D-075, `d3a4295` D-076 to D-078, `faa4837` D-079 (eating check), `1926fca` D-080/D-081 (sleep check, Undo while open), `a6df127` D-082 (strength track as holds), `396f5b8` D-083 to D-085 (another AI), `a866edb` D-086 to D-092, and the source counts in `docs/sources.md` (Part A 21, Part B 17).
 
 ## Background
 

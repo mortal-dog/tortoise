@@ -1,6 +1,17 @@
 <!-- Finished handoff entries of this repo, newest first (protocol: ~/Repo/script/claude/resume.md).
      This repo is PUBLIC: no personal health or household facts in this file. -->
 
+## 2026-12-04: finish another AI's half-done asks (D-086 to D-092) — done 2026-12-04 18:49 ET
+
+- What: the owner's six asks (10-s preparation and side changes, harder items, one item each with no alternatives but
+  indoor/outdoor, a day of recovery per muscle group, purposes naming the muscles, the plank) were half done by
+  another AI (`396f5b8` pushed; D-086 to D-088 uncommitted, red). Reviewed, finished, made sync-safe; the owner's
+  pickers: bridge on Monday, Tuesday optional walk, H1 high plank 3 x 45 s, forearm plank Wednesday, strength ladders
+  start at level 2; then "make decisions for me".
+- Steps: [x] review  [x] data and code  [x] docs (D-086 to D-092, D-009 hours)  [x] gates (295 Vitest, build, 19 e2e)
+  [x] commit, push (`a866edb`)  [x] manual deploy run 47449341214 green (owner's picker)  [x] compact
+
+
 ## 2026-12-02: the nightly sleep check and Undo while open (D-080, D-081) — done 2026-12-02 12:58 ET
 
 - What: a Sleep card on Today, like the eating check (D-079). A night belongs to its evening's date. "In bed by 22:00"
