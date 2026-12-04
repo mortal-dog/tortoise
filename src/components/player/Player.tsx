@@ -213,7 +213,7 @@ function Intro({ units, onStart }: { units: Unit[]; onStart: () => void }) {
       <ol className="space-y-1">
         {units.map((u) => (
           <li key={u.id} className="flex justify-between gap-3 border-b border-line py-2 text-sm">
-            <span className="font-semibold">{u.exercises.map((e) => e.title).join(' + ')}</span>
+            <span className="font-semibold">{u.exercise.title}</span>
             <span className="shrink-0 text-primary-strong">{u.target}</span>
           </li>
         ))}
@@ -227,7 +227,7 @@ function Intro({ units, onStart }: { units: Unit[]; onStart: () => void }) {
 }
 
 function UnitView({ unit, children }: { unit: Unit; children: React.ReactNode }) {
-  const first = unit.exercises[0]
+  const { exercise } = unit
   return (
     <div className="space-y-4">
       <div>
@@ -239,20 +239,18 @@ function UnitView({ unit, children }: { unit: Unit; children: React.ReactNode })
               : unit.part === 'split'
                 ? 'Split'
                 : 'Main'}
-          {first?.label ? ` · ${unit.exercises.map((e) => e.label).join(' + ')}` : ''}
+          {exercise.label ? ` · ${exercise.label}` : ''}
         </p>
         <h2 className="mt-1 font-semibold text-2xl" data-testid="unit-title">
-          {unit.exercises.map((e) => e.title).join(' + ')}
+          {exercise.title}
         </h2>
-        {unit.exercises.map((e) => (
-          <p key={e.stepId} className="text-sm">
-            <ExerciseLink name={e.name} url={e.videoUrl} />
-          </p>
-        ))}
+        <p className="text-sm">
+          <ExerciseLink name={exercise.name} url={exercise.videoUrl} />
+        </p>
         <p className="mt-1 font-semibold text-lg text-primary" data-testid="unit-target">
           {unit.target}
         </p>
-        {first?.note && <p className="mt-1 text-sm text-primary-strong">{first.note}</p>}
+        {exercise.note && <p className="mt-1 text-sm text-primary-strong">{exercise.note}</p>}
       </div>
       <Card>{children}</Card>
     </div>
@@ -276,7 +274,7 @@ function Summary({
   const [distance, setDistance] = useState('')
   const answered = checkIns.every((c) => answers[c.ladder.id])
   const [saving, setSaving] = useState(false)
-  const sets = done.reduce((n, d) => n + d.result.reduce((m, s) => m + s.length, 0), 0)
+  const sets = done.reduce((n, d) => n + d.result.length, 0)
   const ms = endedAt - startedAt
 
   const save = async () => {
@@ -284,21 +282,17 @@ function Summary({
     const logs: PlayedSession['logs'] = []
     for (const d of done) {
       if (!d.unit.logged) continue
-      d.unit.exercises.forEach((e, i) => {
-        const s = d.result[i] ?? []
-        if (s.length === 0) return
-        logs.push({
-          exerciseId: e.exerciseId,
-          ...(e.ladderId ? { ladderId: e.ladderId } : {}),
-          ...(e.level ? { level: e.level } : {}),
-          sets: s,
-        })
+      if (d.result.length === 0) continue
+      const e = d.unit.exercise
+      logs.push({
+        exerciseId: e.exerciseId,
+        ...(e.ladderId ? { ladderId: e.ladderId } : {}),
+        ...(e.level ? { level: e.level } : {}),
+        sets: d.result,
       })
     }
-    // A step counts as done when one of its units was finished, not skipped (a step can span several units).
-    const steps = [
-      ...new Set(done.filter((d) => !d.skipped).flatMap((d) => d.unit.exercises.map((e) => e.stepId))),
-    ]
+    // A step counts as done when its unit was finished, not skipped.
+    const steps = [...new Set(done.filter((d) => !d.skipped).flatMap((d) => d.unit.stepIds))]
     const km = Number(distance.replace(',', '.'))
     await savePlayedSession({
       date,

@@ -88,7 +88,7 @@ The stack is React 19, TypeScript, Vite, Tailwind, TanStack Router, zod, Vitest,
   coaching, progress photos). CI/CD now runs twice a day and by hand, never on a push (D-039). Next is Phase 8: the
   domain, the first deployment and the checks on the phone.
 - **2026-11-23:** the owner's asks reshaped the app: the Drive sync as the only backup (D-054, D-055); safer and fewer
-  exercises, 35 under well-known names, no bar, no library, the videos played in the app on a tap (D-056, D-060,
+  exercises, 34 under well-known names, no bar, no library, the videos played in the app on a tap (D-056, D-060,
   D-061); day pages that show what was done and no pause (D-057); badges (D-058); a shorter Progress without the Shell,
   photos or charts (D-062); the equipment in About (D-063).
 - **2026-11-27:** the Drive sync keeps every signed-in device the same, both ways; a new phone where the plan was just
@@ -100,3 +100,4 @@ The stack is React 19, TypeScript, Vite, Tailwind, TanStack Router, zod, Vitest,
   (D-081).
 - **2026-12-03:** the handstand strength track became pike push-up holds, from hands on the sofa to feet on a chair
   (D-082): the pike push-up was too hard.
+- **2026-12-04:** handstand skill H1 became floor push-ups (D-083); preparation countdowns are 10 seconds, including the timed jump-rope warm-up (D-084); strength exercises now run one at a time (D-085).

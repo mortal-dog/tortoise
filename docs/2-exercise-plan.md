@@ -189,7 +189,7 @@ hours (half volume every day, D-067) and the ramp-up weeks about 6½.
 | 4 | Back extension, arms in a W | 5 × 3–5 s hold | The UK consensus dose for the back extensors [ros2022]. Eight years after a back-extension programme, fewer spine bones had fractured: 1.6% against 4.3% [sinaki2002] |
 | 5 | Half-kneeling hip-flexor stretch | 30 s per side | Undoes sitting; prepares the front split's back leg |
 | 6 | Wrist prep | 90 s | Readies the wrists to carry body weight |
-| 7 | Handstand practice at your level (§7.4) | Your level's holds, with rests: 3–6 min in all | A skill grows with frequency: little, often, and fresh (*our rule*) |
+| 7 | Handstand practice at your level (§7.4) | Your level's work, with rests: up to 6 min | A skill grows with frequency: little, often, and fresh (*our rule*) |
 | 8 | One-leg stance at your level (§7.12) | The level's time per leg (10–60 s) | At 51–75, people who could not stand 10 s on one leg died at a 1.84 times higher rate [araujo2022] |
 
 ### 6.2 Warm-up — before each strength session, 5 min
@@ -205,40 +205,40 @@ Sunday's walk warms up the flexibility session.
 
 ### 6.3 Strength A — Monday, about 30 min after the warm-up
 
-Exercises are done in pairs: alternate A1 and A2, and rest after each pair. The tables show each exercise's usual sets
-and reps; where it has a ladder, your level's own numbers are in §7.
+Complete all sets of one exercise before moving to the next. Rest after each set except the final one; where it has a
+ladder, your level's own numbers are in §7.
 
 | # | Exercise (ladder) | Sets × reps | Rest | Why |
 |---|---|---|---|---|
 | A0 | Jumps (§7.10): jump and reach, stick the landing | 3 × 5 | 60 s | Done first, while fresh. Power fades earliest [reid2012]; landings load bone [ros2022] |
-| A1 | Squat (§7.1): goblet squat, then split squat, then Bulgarian split squat | 3 × 8–12 | after A2 | Legs carry everything. Putting the whole body on one leg makes a fixed dumbbell heavy enough |
+| A1 | Squat (§7.1): goblet squat, then split squat, then Bulgarian split squat | 3 × 8–12 | 75 s | Legs carry everything. Putting the whole body on one leg makes a fixed dumbbell heavy enough |
 | A2 | Push-up (§7.3): incline, then floor, then feet on a chair | 3 × 6–15 | 75 s | In active men, those who could do more than 40 push-ups had far fewer heart events over 10 years than those who could do fewer than 10 [yang2019] |
-| B1 | Row (§7.5): one-arm dumbbell row, hand and knee on a chair | 3 × 8–12 per side | after B2 | The upper-back pull that holds the shoulders back |
+| B1 | Row (§7.5): one-arm dumbbell row, hand and knee on a chair | 3 × 8–12 per side | 60 s | The upper-back pull that holds the shoulders back |
 | B2 | Back extension (§7.6), 3-s hold at the top | 3 × 8 | 60 s | 3 sets of 8, the arms moving from the sides to a W to the ears [katzman2010] |
-| C1 | Core (§7.7): forearm plank, then hollow hold | 3 × 30–45 s | after C2 | Trunk stability; the hollow line is the handstand line |
+| C1 | Core (§7.7): forearm plank, then hollow hold | 3 × 30–45 s | 45 s | Trunk stability; the hollow line is the handstand line |
 | C2 | Single-leg calf raise on a step, 3 s down | 2 × 10–15 per leg | 45 s | Calves and Achilles tendons for rope and running |
 
 ### 6.4 Strength B — Wednesday
 
-About 30 min after the warm-up, in pairs as on Monday.
+About 30 min after the warm-up; complete one exercise at a time, resting after each set.
 
 | # | Exercise (ladder) | Sets × reps | Rest | Why |
 |---|---|---|---|---|
-| A1 | Bridge (§7.2): glute bridge, then single-leg, then hip thrust | 3 × 8–12 | after A2 | The hips and the back of the legs, lifting with no forward bend of the back under load [ros2022] |
+| A1 | Bridge (§7.2): glute bridge, then single-leg, then hip thrust | 3 × 8–12 | 75 s | The hips and the back of the legs, lifting with no forward bend of the back under load [ros2022] |
 | A2 | Vertical push (§7.4, strength track): pike push-up hold, hands on the sofa, then a stair, the floor, feet on a chair | 3 × 20–30 s | 75 s | The pressing strength a handstand stands on |
-| B1 | Squat (§7.1): the second leg day, at your level | 3 × 8–12 | after B2 | Legs twice a week: getting up, carrying and climbing stairs for life |
+| B1 | Squat (§7.1): the second leg day, at your level | 3 × 8–12 | 60 s | Legs twice a week: getting up, carrying and climbing stairs for life |
 | B2 | Row (§7.5): one-arm dumbbell row, hand and knee on a chair | 3 × 8–12 per side | 60 s | The second pulling day |
 | C | Farmer carry or hold, both dumbbells | 3 × 45–60 s | 60 s | Grip: each 5 kg less grip strength went with a 16% higher death rate [leong2015] |
 
 ### 6.5 Strength C — Friday
 
-About 30 min after the warm-up, in pairs as on Monday.
+About 30 min after the warm-up; complete one exercise at a time, resting after each set.
 
 | # | Exercise (ladder) | Sets × reps | Rest | Why |
 |---|---|---|---|---|
-| A1 | Wide goblet squat (sumo squat): feet wide, toes out, one dumbbell held at the chest | 3 × 8–12 | after A2 | Strength training improved range of motion as much as stretching did [afonso2021]; the wide stance works the inner thighs of the side split |
+| A1 | Squat: 10 bodyweight warm-up reps, then wide goblet squat (sumo squat), feet wide and toes out | 10 warm-up reps; 3 × 8–12 | 75 s | Strength training improved range of motion as much as stretching did [afonso2021]; the wide stance works the inner thighs of the side split |
 | A2 | Push-up, one variant harder than Monday's, or slower | 3 × 6–12 | 75 s | The second push day |
-| B1 | Row (§7.5): one-arm dumbbell row, hand and knee on a chair | 3 × 8–12 per side | after B2 | The third pulling day |
+| B1 | Row (§7.5): one-arm dumbbell row, hand and knee on a chair | 3 × 8–12 per side | 60 s | The third pulling day |
 | B2 | Side plank (§7.7) | 3 × 20–45 s per side | 60 s | The side of the trunk [octftf] |
 
 ### 6.6 Easy run — Tuesday
@@ -381,7 +381,7 @@ their usual mistakes, a rounded back under load and an uncontrolled fall forward
 
 | Level | Drill | Pass at |
 |---|---|---|
-| H1 | Plank on the hands: arms straight, body in one line, push the floor away | 3 × 20 s |
+| H1 | Floor push-up | 3 × 12 |
 | H2 | Pike hold: hips high, head between the arms | 3 × 30 s |
 | H3 | Pike hold, feet on a chair | 3 × 30 s |
 | H4 | Wall plank, feet on the wall at knee height | 3 × 20 s |
@@ -409,7 +409,7 @@ the arms, lower halfway with the elbows bent and hold. The higher the hands, the
 No wall handstand push-ups (D-061): lowering the head to the floor upside down loads the neck, and the pike push-up holds
 build pressing strength without it.
 
-**How long:** no trial has measured adults learning a handstand. Coaches commonly report many months to a couple of years from zero to a steady freestanding hold, with near-daily practice. That is why it gets a few minutes every morning instead of one long session a week. The first six levels stay on the floor or low on the wall, so a beginner starts where the shoulders and wrists can carry the weight. The time in the morning block is a limit, not a hold: a level asks for 3 holds of 20–60 s with 30 s of rest between them, 3–6 min in all. Move up only when all the holds are done with a straight body and the next morning feels fine. Wrists or shoulders that hurt mean going back a level.
+**How long:** no trial has measured adults learning a handstand. Coaches commonly report many months to a couple of years from zero to a steady freestanding hold, with near-daily practice. That is why it gets a few minutes every morning instead of one long session a week. H1 starts with floor push-ups; the next levels build the pike and wall positions gradually. The time in the morning block is a limit, not a hold: H1 asks for 3 sets of 8–12 push-ups with 30 s of rest; H2–H6 and H8–H9 use 3 holds of 20–60 s with 30 s of rest between sets; the other levels use their stated repetitions or balancing practice. Move up only with controlled form and when the next morning feels fine. Wrists or shoulders that hurt mean going back a level.
 
 ### 7.5 Row
 
@@ -712,7 +712,7 @@ A level counts once it is reached, even after a step back (D-067).
 
 Every exercise the sessions (§6) and the ladders (§7) name, by its well-known name, with one teaching video each
 (D-056). The app shows the name, and a tap plays the video inside the app (D-060); there are no written descriptions. A harder or easier
-variant is a level of its base exercise. Jump rope, running and walking have no video: everyone knows them. 35 exercises since D-061. Each
+variant is a level of its base exercise. Jump rope, running and walking have no video: everyone knows them. 34 exercises since D-083. Each
 video was chosen by looking at its frames (YouTube's storyboard, stills through the whole video) with its title,
 channel and length: the frames had to show the movement as the plan does it, with the plan's equipment. A health body
 or physiotherapist came first, then an established coach or professional body. The link text is the video's title and
@@ -734,7 +734,6 @@ channel as YouTube gives them; the list with its check date is in `src/data/vide
 | Exercise | Video |
 |---|---|
 | Wrist warm-up | [Daily Wrist Warm Up // Wrist Stretching Routine (Tom Morrison)](https://www.youtube.com/watch?v=TG6LePq5auc) |
-| High plank | [How to do a Straight-Arm Plank  / Proper Form & Technique / NASM (National Academy of Sports Medicine (NASM))](https://www.youtube.com/watch?v=MDxfAuBbHHA) |
 | Downward dog | [Handstand Prep - Pike Hold (Lance Goyke)](https://www.youtube.com/watch?v=exlk6d6BhKc) |
 | L-shape handstand | [Handstand Tutorial - L-Shape Exercise Using a Wall (Yoga with Kassandra)](https://www.youtube.com/watch?v=kShJnmKMaVc) |
 | Wall walk | [The Wall Walk (CrossFit)](https://www.youtube.com/watch?v=2TnX8j29tRY) |

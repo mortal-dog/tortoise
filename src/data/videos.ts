@@ -33,11 +33,6 @@ export const videos: Readonly<Record<string, VideoLink>> = {
   ),
   'one-leg-stance': yt('HTVVv4ESgms', 'Single Leg Stance (balance)', 'National Stroke Association'),
   'wrist-prep': yt('TG6LePq5auc', 'Daily Wrist Warm Up // Wrist Stretching Routine', 'Tom Morrison'),
-  'hand-plank': yt(
-    'MDxfAuBbHHA',
-    'How to do a Straight-Arm Plank  | Proper Form & Technique | NASM',
-    'National Academy of Sports Medicine (NASM)',
-  ),
   'pike-hold': yt('exlk6d6BhKc', 'Handstand Prep - Pike Hold', 'Lance Goyke'),
   'wall-plank': yt(
     'kShJnmKMaVc',

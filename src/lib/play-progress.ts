@@ -12,6 +12,14 @@ const SetResult = z.object({
   kg: z.number().optional(),
 })
 
+const UnitResult = z.union([
+  z.array(SetResult),
+  z
+    .array(z.array(SetResult))
+    .refine((results) => results.length <= 1)
+    .transform((results) => results[0] ?? []),
+])
+
 const PlayProgress = z.object({
   sessionId: z.string(),
   variant: z.enum(['outdoor', 'indoor']).optional(),
@@ -20,7 +28,7 @@ const PlayProgress = z.object({
   startedAt: z.number(),
   /** The last time it was written: the time away is left out of the session's time on return. */
   savedAt: z.number(),
-  done: z.array(z.object({ result: z.array(z.array(SetResult)), skipped: z.boolean().optional() })),
+  done: z.array(z.object({ result: UnitResult, skipped: z.boolean().optional() })),
 })
 export type PlayProgress = z.infer<typeof PlayProgress>
 

@@ -16,7 +16,8 @@ function unit(patch: Partial<Unit>): Unit {
     id: 'u',
     kind: 'reps',
     part: 'main',
-    exercises: [{ stepId: 's', exerciseId: 'goblet-squat', name: 'Goblet squat', title: 'Squat' }],
+    exercise: { stepId: 's', exerciseId: 'goblet-squat', name: 'Goblet squat', title: 'Squat' },
+    stepIds: ['s'],
     target: '2 × 8',
     sets: 2,
     restS: 10,
@@ -56,7 +57,7 @@ describe('the spoken countdowns (D-072)', () => {
       <UnitRunner unit={unit({ kind: 'hold', segments, restS: 10 })} spoken onComplete={() => undefined} />,
     )
     fireEvent.click(screen.getByRole('button', { name: /Start/ }))
-    await wait(3_000 + 5_000 + 250)
+    await wait(10_000 + 5_000 + 250)
     expect(said).toEqual([
       'Three',
       'Two',
@@ -74,6 +75,55 @@ describe('the spoken countdowns (D-072)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Set done' }))
     await wait(10_500)
     expect(said).toEqual([])
+  })
+
+  it('counts down for ten seconds before a timed rope step starts automatically', async () => {
+    render(
+      <UnitRunner
+        unit={unit({ kind: 'timed', readyS: 10, minutes: { min: 2, max: 2 }, target: '2 min', restS: 0 })}
+        spoken
+        onComplete={() => undefined}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(screen.getByTestId('preparing')).toBeTruthy()
+    expect(screen.getByRole('timer', { name: 'Preparation time left' })).toHaveTextContent('0:10')
+    await wait(9_750)
+    expect(screen.getByTestId('preparing')).toBeTruthy()
+    await wait(250)
+    expect(screen.queryByTestId('preparing')).toBeNull()
+    expect(screen.getByTestId('timed-target')).toHaveTextContent('Planned: 2 min')
+    expect(said).toEqual(['Three', 'Two', 'One', 'Go. 2 minutes'])
+  })
+
+  it('runs a merged squat warm-up before its working sets without logging it', () => {
+    const done = vi.fn()
+    render(
+      <UnitRunner
+        unit={unit({
+          kind: 'reps',
+          sets: 1,
+          restS: 10,
+          warmupReps: 10,
+          exercise: {
+            stepId: 'a1',
+            exerciseId: 'goblet-squat',
+            name: 'Goblet squat',
+            title: 'Goblet squat',
+            reps: { min: 8, max: 8 },
+            dose: '3 × 8',
+          },
+        })}
+        spoken={false}
+        onComplete={done}
+      />,
+    )
+    expect(screen.getByTestId('set-count')).toHaveTextContent('Warm-up · 10 reps')
+    fireEvent.click(screen.getByRole('button', { name: 'Warm-up done' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Skip the rest' }))
+    expect(screen.getByTestId('set-count')).toHaveTextContent('Set 1 of 1 · 8 reps')
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }))
+    expect(done).toHaveBeenCalledWith([{}])
   })
 })
 
@@ -95,6 +145,6 @@ describe('skipping in a timeline (D-072)', () => {
     expect(screen.getByTestId('segment')).toHaveTextContent('Hold')
     expect(screen.getByTestId('segment-count')).toHaveTextContent('Set 2 of 2')
     await wait(5_250)
-    expect(done).toHaveBeenCalledWith([[{ seconds: 5 }, { seconds: 5 }]])
+    expect(done).toHaveBeenCalledWith([{ seconds: 5 }, { seconds: 5 }])
   })
 })

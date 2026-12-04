@@ -66,7 +66,9 @@ async function playToSummary(page: Page) {
   throw new Error('the session did not reach its summary')
 }
 
-test('Strength A runs pair by pair with the rest timer, and saving marks the card done', async ({ page }) => {
+test('Strength A runs one exercise at a time with the rest timer, and saves the card done', async ({
+  page,
+}) => {
   // Monday of Week 5 (Block 2, a build week): 3 sets.
   await startPlanThenGoTo(page, '2026-12-28')
   await page.getByRole('link', { name: 'Start Strength A' }).click()
@@ -75,6 +77,14 @@ test('Strength A runs pair by pair with the rest timer, and saving marks the car
 
   // The warm-up: the timed rope, then the drills.
   await expect(page.getByTestId('unit-title')).toHaveText('Jump rope')
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await expect(page.getByTestId('preparing')).toBeVisible()
+  await expect(page.getByRole('timer', { name: 'Preparation time left' })).toHaveText('0:10')
+  await page.clock.runFor(10_500)
+  await expect(page.getByTestId('preparing')).toHaveCount(0)
+  await expect(page.getByRole('timer', { name: 'Elapsed' })).toBeVisible()
+  await page.clock.runFor(2 * 60_000)
+  await page.getByRole('button', { name: 'Finish' }).click()
   while (!(await page.getByTestId('unit-title').textContent())?.includes('Jumps')) {
     if (await visible(page, 'Start')) {
       await page.getByRole('button', { name: 'Start', exact: true }).click()
@@ -97,16 +107,28 @@ test('Strength A runs pair by pair with the rest timer, and saving marks the car
   }
   await expect(page.getByRole('button', { name: 'Too easy' })).toHaveCount(0)
 
-  // A1 + A2: alternate, and rest only after the pair.
-  await expect(page.getByTestId('unit-title')).toHaveText('Squat · L1 + Push · L1')
+  // A1 then A2: complete every set of one exercise before moving to the next.
+  await expect(page.getByTestId('unit-title')).toHaveText('Squat · L1')
   await expect(page.getByRole('button', { name: 'More reps' })).toHaveCount(0)
-  await page.getByRole('button', { name: 'Set done' }).click()
-  await expect(page.getByTestId('rest')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Set done' }).click()
-  await expect(page.getByTestId('rest')).toBeVisible()
-  // The rest timer runs out on its own.
-  await page.clock.runFor(76_000)
-  await expect(page.getByTestId('rest')).toHaveCount(0)
+  for (let set = 1; set <= 3; set++) {
+    await expect(page.getByTestId('set-count')).toContainText(`Set ${set} of 3`)
+    await page.getByRole('button', { name: 'Set done' }).click()
+    if (set < 3) {
+      await expect(page.getByTestId('rest')).toBeVisible()
+      await page.clock.runFor(76_000)
+      await expect(page.getByTestId('rest')).toHaveCount(0)
+    }
+  }
+  await expect(page.getByTestId('unit-title')).toHaveText('Push · L1')
+  for (let set = 1; set <= 3; set++) {
+    await expect(page.getByTestId('set-count')).toContainText(`Set ${set} of 3`)
+    await page.getByRole('button', { name: 'Set done' }).click()
+    if (set < 3) {
+      await expect(page.getByTestId('rest')).toBeVisible()
+      await page.clock.runFor(76_000)
+      await expect(page.getByTestId('rest')).toHaveCount(0)
+    }
+  }
 
   await playToSummary(page)
   await expect(page.getByTestId('summary-sets')).not.toHaveText('0')
@@ -164,7 +186,7 @@ test('the 4 × 4 runs from timestamps through work and rest, and catches up afte
   await expect(page.getByTestId('unit-target')).toHaveText('4 × (4 min hard, 3 min easy)')
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(page.getByTestId('segment')).toHaveText('Get ready')
-  await page.clock.runFor(3_500)
+  await page.clock.runFor(10_500)
   await expect(page.getByTestId('segment')).toHaveText('Hard')
   await expect(page.getByTestId('segment-count')).toHaveText('Round 1 of 4')
   await page.clock.runFor(240_000)

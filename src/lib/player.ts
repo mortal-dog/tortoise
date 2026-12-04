@@ -8,7 +8,7 @@ import type { LevelRecord, Variant } from './records'
 
 export type UnitKind = 'reps' | 'hold' | 'interval' | 'timed' | 'stretch'
 
-/** One exercise inside a unit; a pair (A1 with A2) has two. */
+/** The one exercise shown and done in a unit. */
 export interface UnitExercise {
   stepId: string
   label?: string
@@ -44,25 +44,31 @@ export interface Unit {
   id: string
   kind: UnitKind
   part: Step['part']
-  exercises: UnitExercise[]
+  exercise: UnitExercise
+  /** Steps represented by this unit, including a merged warm-up step if present. */
+  stepIds: string[]
   /** The target line: "3 × 8–12", "30 s per side", "8 × (1 min run, 2 min walk)". */
   target: string
   sets: number
   perSide: boolean
-  /** Rest after each set (after each pair for a pair), in seconds. */
+  /** Rest after each set, in seconds. */
   restS: number
+  /** A bodyweight warm-up set included before the working sets of the same exercise. */
+  warmupReps?: number
   /** A hold or stretch: seconds per set and side. Undefined for a hold to the maximum (a stopwatch). */
   holdS?: number
   /** A timed step: the planned minutes. */
   minutes?: Range
+  /** Preparation countdown before a timed step starts. */
+  readyS?: number
   /** The timeline of a hold, stretch or interval unit. */
   segments?: Segment[]
   /** Whether finishing it writes a log. */
   logged: boolean
 }
 
-/** The 3-2-1 lead-in before a timed set starts (design §3.2). */
-export const READY_S = 3
+/** The preparation countdown before timed sets and timeline work (D-084). */
+export const READY_S = 10
 /** The pause to change sides in a per-side hold (builder's ruling, D-040). */
 export const SWITCH_S = 5
 /** The rest between hold or stretch sets when the plan gives none (builder's ruling, D-040). */
@@ -79,38 +85,33 @@ export interface BuildInput {
 /** The units of a session, in order, with the week's changes applied. */
 export function buildUnits({ session, variant, day, levels, rules }: BuildInput): Unit[] {
   const steps = stepsFor(session, variant, day)
-  const byId = new Map(steps.map((s) => [s.id, s]))
-  const units: Unit[] = []
-  const used = new Set<string>()
-  for (const step of steps) {
-    if (used.has(step.id)) continue
-    used.add(step.id)
-    const partner = step.pairedWith ? byId.get(step.pairedWith) : undefined
-    const unit = unitFor(step, { session, variant, day, levels, rules })
-    if (partner && !used.has(partner.id) && unit.kind === 'reps') {
-      const other = unitFor(partner, { session, variant, day, levels, rules })
-      if (other.kind === 'reps') {
-        used.add(partner.id)
-        units.push(pairUnits(unit, other))
-        continue
+  const units = steps.map((step) => unitFor(step, { session, variant, day, levels, rules }))
+  const merged: Unit[] = []
+  for (const unit of units) {
+    const previous = merged.at(-1)
+    if (
+      previous?.part === 'warmup' &&
+      unit.part === 'main' &&
+      previous.kind === 'reps' &&
+      unit.kind === 'reps' &&
+      previous.stepIds.includes('warmup-squat') &&
+      (unit.exercise.ladderId === 'squat' || unit.exercise.exerciseId === 'goblet-squat') &&
+      previous.sets === 1 &&
+      previous.exercise.reps !== undefined &&
+      previous.exercise.reps?.min === previous.exercise.reps?.max
+    ) {
+      const warmupReps = previous.exercise.reps.max
+      merged[merged.length - 1] = {
+        ...unit,
+        stepIds: [...previous.stepIds, ...unit.stepIds],
+        target: `${warmupReps} bodyweight squat warm-up reps, then ${unit.target}`,
+        warmupReps,
       }
+    } else {
+      merged.push(unit)
     }
-    units.push(unit)
   }
-  return units
-}
-
-function pairUnits(a: Unit, b: Unit): Unit {
-  return {
-    ...a,
-    id: `${a.id}+${b.id}`,
-    exercises: [...a.exercises, ...b.exercises],
-    target: `${a.target} / ${b.target}`,
-    sets: Math.max(a.sets, b.sets),
-    // The plan: alternate A1 and A2, and rest after each pair. The rest is the pair's, whichever step carries it.
-    restS: Math.max(a.restS, b.restS),
-    logged: a.logged || b.logged,
-  }
+  return merged
 }
 
 function unitFor(step: Step, input: BuildInput): Unit {
@@ -125,7 +126,8 @@ function unitFor(step: Step, input: BuildInput): Unit {
   const base = {
     id: step.id,
     part: step.part,
-    exercises: [exercise],
+    exercise,
+    stepIds: [step.id],
     perSide: !!(step.perSide || level?.pass.perSide),
     logged: mainWork || step.part === 'split',
   }
@@ -175,7 +177,15 @@ function unitFor(step: Step, input: BuildInput): Unit {
   // A step measured in minutes: a walk, a warm-up, the handstand practice.
   if (step.minutes) {
     const minutes = dose.minutes ?? step.minutes
-    return { ...base, kind: 'timed', target: rangeText(minutes, 'min'), sets: 1, restS: 0, minutes }
+    return {
+      ...base,
+      kind: 'timed',
+      target: rangeText(minutes, 'min'),
+      sets: 1,
+      restS: 0,
+      minutes,
+      readyS: exercise.exerciseId === 'rope-basics' ? READY_S : undefined,
+    }
   }
 
   const sets = dose.sets ?? step.sets ?? level?.pass.sets ?? 1
@@ -275,7 +285,7 @@ export function repeatsText(r: Repeats): string {
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-/** Work/rest cycles after a 3-2-1 lead-in; no rest after the last one. */
+/** Work/rest cycles after a preparation countdown; no rest after the last one. */
 export function repeatSegments(r: Repeats): Segment[] {
   const out: Segment[] = [{ kind: 'ready', seconds: READY_S, label: 'Get ready' }]
   for (let i = 1; i <= r.repeats; i++) {
@@ -372,7 +382,7 @@ export function clockText(ms: number): string {
 
 /** What spoken coaching says at the start of a step: the exercise and the target in words. */
 export function coachingText(unit: Unit): string {
-  const names = unit.exercises.map((e) => e.title.replace(/ · /g, ', ')).join(', then ')
+  const names = unit.exercise.title.replace(/ · /g, ', ')
   const target = unit.target
     .replace(/×/g, 'times')
     .replace(/(\d)–(\d)/g, '$1 to $2')

@@ -63,9 +63,7 @@ function Play() {
   // biome-ignore lint/correctness/useExhaustiveDependencies: frozen on purpose once ready
   const checkIns = useMemo(() => {
     if (!units || !levels || !logs || !startDate) return []
-    const ids = [
-      ...new Set(units.flatMap((u) => u.exercises.map((e) => e.ladderId)).filter((x): x is string => !!x)),
-    ]
+    const ids = [...new Set(units.map((u) => u.exercise.ladderId).filter((x): x is string => !!x))]
     const lastDone = new Map<string, LocalDate>()
     for (const l of logs) {
       if (!l.ladderId || compareDates(l.date, date) >= 0) continue

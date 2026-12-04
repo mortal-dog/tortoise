@@ -18,7 +18,7 @@ const sample: PlayProgress = {
   unitIds: ['u1', 'u2', 'u3'],
   startedAt: 1_000,
   savedAt: 2_000,
-  done: [{ result: [[{}, {}, {}]] }, { result: [], skipped: true }],
+  done: [{ result: [{}, {}, {}] }, { result: [], skipped: true }],
 }
 
 describe('the kept session', () => {
@@ -42,6 +42,17 @@ describe('the kept session', () => {
     expect(loadProgress(d('2026-12-28'), 'main')).toBeNull()
     localStorage.setItem('tortoise.play.2026-12-28.main', JSON.stringify({ sessionId: 3 }))
     expect(loadProgress(d('2026-12-28'), 'main')).toBeNull()
+  })
+
+  it('flattens the saved result of an older single-exercise unit', () => {
+    localStorage.setItem(
+      'tortoise.play.2026-12-28.main',
+      JSON.stringify({
+        ...sample,
+        done: [{ result: [[{}, {}, {}]] }],
+      }),
+    )
+    expect(loadProgress(d('2026-12-28'), 'main')?.done[0]?.result).toEqual([{}, {}, {}])
   })
 
   it('is dropped when cleared, and on a later day', () => {

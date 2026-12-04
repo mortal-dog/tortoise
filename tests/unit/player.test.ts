@@ -39,42 +39,58 @@ function units(
 }
 
 function byStep(list: Unit[], stepId: string): Unit {
-  const u = list.find((x) => x.exercises.some((e) => e.stepId === stepId))
+  const u = list.find((x) => x.stepIds.includes(stepId))
   if (!u) throw new Error(`no unit for ${stepId}`)
   return u
 }
 
 describe('the step engine', () => {
-  it('pairs A1 with A2 and rests after each pair, as the plan says', () => {
+  it('runs each exercise on its own and rests between its sets', () => {
     // Week 5: Block 2, a build week.
     const list = units('strength-a', '2026-12-28', { squat: 3, push: 3 })
-    const pair = byStep(list, 'a1')
-    expect(pair.exercises.map((e) => e.stepId)).toEqual(['a1', 'a2'])
-    expect(pair.kind).toBe('reps')
-    expect(pair.sets).toBe(3)
-    expect(pair.restS).toBe(75)
+    const squatUnit = byStep(list, 'a1')
+    const pushUnit = byStep(list, 'a2')
+    expect(squatUnit.exercise.stepId).toBe('a1')
+    expect(squatUnit.exercise.title).toBe('Squat · L3')
+    expect(squatUnit.kind).toBe('reps')
+    expect(squatUnit.sets).toBe(3)
+    expect(squatUnit.restS).toBe(75)
+    expect(pushUnit.exercise.stepId).toBe('a2')
+    expect(pushUnit.restS).toBe(75)
     // The working range runs from about a third below the level's pass number up to it.
     const squat = sessionById.get('strength-a') && plan.ladders.find((l) => l.id === 'squat')
     const pass = squat?.levels.find((l) => l.level === 3)?.pass.reps ?? 0
-    expect(pair.exercises[0]?.reps).toEqual(workingRange(pass))
-    expect(pair.exercises[0]?.title).toBe('Squat · L3')
+    expect(squatUnit.exercise.reps).toEqual(workingRange(pass))
   })
 
   it('starts with the warm-up and logs only the main work', () => {
     const list = units('strength-a', '2026-12-28')
     expect(list[0]?.part).toBe('warmup')
     expect(list[0]?.kind).toBe('timed')
+    expect(byStep(list, 'warmup-rope').readyS).toBe(10)
     expect(list[0]?.logged).toBe(false)
     expect(byStep(list, 'a0').logged).toBe(true)
   })
 
-  it("runs the morning handstand as the level's holds", () => {
+  it('merges the adjacent no-weight squat warm-up into the same squat item', () => {
+    const list = units('strength-c', '2026-12-28', { squat: 1 })
+    const warmup = byStep(list, 'warmup-squat')
+    const squat = byStep(list, 'a1')
+    expect(warmup).toBe(squat)
+    expect(squat.stepIds).toEqual(['warmup-squat', 'a1'])
+    expect(squat.exercise.title).toBe('Goblet squat')
+    expect(squat.warmupReps).toBe(10)
+    expect(squat.target).toContain('10 bodyweight squat warm-up reps, then')
+  })
+
+  it('runs the morning handstand at H1 as floor push-ups', () => {
     const list = units('morning', '2026-12-28')
     const handstand = byStep(list, 'handstand')
-    expect(handstand.kind).toBe('hold')
-    expect(handstand.target).toBe('3 × 20 s')
+    expect(handstand.kind).toBe('reps')
+    expect(handstand.target).toBe('3 × 8–12')
     expect(handstand.restS).toBe(30)
-    expect(handstand.exercises[0]?.title).toBe('Handstand: skill track · H1')
+    expect(handstand.exercise.title).toBe('Handstand: skill track · H1')
+    expect(handstand.exercise.exerciseId).toBe('push-up')
     expect(byStep(units('morning', '2026-12-28', { 'handstand-skill': 7 }), 'handstand').kind).toBe('reps')
   })
 
@@ -87,14 +103,14 @@ describe('the step engine', () => {
 
   it('keeps every ladder at level 1 in Week 0', () => {
     const list = units('strength-a', '2026-11-23', { squat: 5 })
-    expect(byStep(list, 'a1').exercises[0]?.level).toBe(1)
+    expect(byStep(list, 'a1').exercise.level).toBe(1)
   })
 
   it('runs every core level as a hold: the forearm plank at level 1, the hollow hold at level 2 (D-077)', () => {
     const plank = byStep(units('strength-a', '2026-12-28', { core: 1 }), 'c1')
     expect(plank.kind).toBe('hold')
     expect(plank.holdS).toBe(45)
-    expect(plank.exercises.find((e) => e.stepId === 'c1')?.exerciseId).toBe('forearm-plank')
+    expect(plank.exercise.exerciseId).toBe('forearm-plank')
     const hold = byStep(units('strength-a', '2026-12-28', { core: 2 }), 'c1')
     expect(hold.kind).toBe('hold')
     expect(hold.holdS).toBe(30)
@@ -102,15 +118,9 @@ describe('the step engine', () => {
   })
 
   it("does Friday's push-up one level above Monday's, capped at the top", () => {
-    expect(
-      byStep(units('strength-c', '2027-01-01', { push: 2 }), 'a2').exercises.find((e) => e.stepId === 'a2')
-        ?.level,
-    ).toBe(3)
+    expect(byStep(units('strength-c', '2027-01-01', { push: 2 }), 'a2').exercise.level).toBe(3)
     const top = plan.ladders.find((l) => l.id === 'push')?.levels.length ?? 0
-    expect(
-      byStep(units('strength-c', '2027-01-01', { push: top }), 'a2').exercises.find((e) => e.stepId === 'a2')
-        ?.level,
-    ).toBe(top)
+    expect(byStep(units('strength-c', '2027-01-01', { push: top }), 'a2').exercise.level).toBe(top)
   })
 
   it('runs the 4 × 4 from Block 4 and halves it in a light week', () => {
@@ -140,10 +150,8 @@ describe('the step engine', () => {
 
   it('walks indoors instead of running (D-056)', () => {
     const list = units('easy-run', '2026-12-29', {}, 'indoor')
-    expect(
-      list.some((u) => u.exercises.some((e) => e.stepId === 'indoor-walk' && e.exerciseId === 'walk')),
-    ).toBe(true)
-    expect(list.some((u) => u.exercises.some((e) => e.ladderId === 'run'))).toBe(false)
+    expect(list.some((u) => u.stepIds.includes('indoor-walk') && u.exercise.exerciseId === 'walk')).toBe(true)
+    expect(list.some((u) => u.exercise.ladderId === 'run')).toBe(false)
   })
 
   it('makes split blocks stretches, per side where the plan says so', () => {
@@ -156,10 +164,11 @@ describe('the step engine', () => {
 
   it('gives every exercise its video link, except the everyday ones (D-056)', () => {
     const list = units('strength-a', '2026-12-28')
-    for (const u of list)
-      for (const e of u.exercises)
-        if (e.exerciseId === 'rope-basics') expect(e.videoUrl, e.stepId).toBeUndefined()
-        else expect(e.videoUrl, e.stepId).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/)
+    for (const u of list) {
+      if (u.exercise.exerciseId === 'rope-basics')
+        expect(u.exercise.videoUrl, u.exercise.stepId).toBeUndefined()
+      else expect(u.exercise.videoUrl, u.exercise.stepId).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/)
+    }
   })
 
   it('gives every session of the plan units with a target', () => {
@@ -176,15 +185,15 @@ describe('the step engine', () => {
 describe('timelines', () => {
   const segs = repeatSegments({ repeats: 2, workS: 60, restS: 30, workLabel: 'run', restLabel: 'walk' })
 
-  it('lead in with 3 s, then alternate work and rest, without a rest after the last', () => {
-    expect(segs.map((s) => `${s.kind}:${s.seconds}`)).toEqual(['ready:3', 'work:60', 'rest:30', 'work:60'])
+  it('lead in with 10 s, then alternate work and rest, without a rest after the last', () => {
+    expect(segs.map((s) => `${s.kind}:${s.seconds}`)).toEqual(['ready:10', 'work:60', 'rest:30', 'work:60'])
     expect(segs[1]?.label).toBe('Run')
-    expect(totalSeconds(segs)).toBe(153)
+    expect(totalSeconds(segs)).toBe(160)
   })
 
   it('find the position from elapsed time alone, so a phone back from the background lands right', () => {
     expect(position(segs, 0).index).toBe(0)
-    const p = position(segs, 3_000 + 70_000) // 70 s after the lead-in: 10 s into the walk
+    const p = position(segs, 10_000 + 70_000) // 70 s after the lead-in: 10 s into the walk
     expect(p.segment.kind).toBe('rest')
     expect(p.remainingMs).toBe(20_000)
     expect(p.workS).toBe(60)
@@ -228,9 +237,7 @@ describe('spoken coaching', () => {
     const { coachingText } = await import('@/lib/player')
     const list = units('strength-a', '2026-12-28', { squat: 3, push: 3 })
     const text = coachingText(byStep(list, 'a1'))
-    expect(text).toMatch(
-      /^Squat, L3, then Push, L3\. 3 times \d+ to \d+( per side)?, and 3 times \d+ to \d+\./,
-    )
+    expect(text).toBe('Squat, L3. 3 times 8 to 12 per side.')
     expect(coachingText(byStep(units('split-front', '2026-12-28'), 'front-1'))).toContain(
       '45 seconds per side',
     )

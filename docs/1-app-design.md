@@ -153,8 +153,12 @@ open full screen above the tabs.
   | Timed | A run or walk: elapsed time; run–walk steps cue each switch |
   | Stretch | A hold timer per position and side |
 
+- **One exercise per item (D-085):** finish all of its sets before the next exercise; adjacent squat warm-up reps and
+  squat work appear together as one exercise item.
 - **Every countdown is read out (D-072):** its start, its last three seconds ("Three, Two, One", with a tick) and its
   end ("Go", "Stop", "Done"), while spoken cues are on (the default).
+- **Preparation (D-084):** timeline lead-ins last 10 seconds. A timed jump-rope step shows a 10-second Get ready
+  countdown after Start, then begins automatically; preparation can be skipped.
 - **Every rest can be skipped (D-072):** "Skip the rest" between sets, and in a timeline a Skip button on every rest,
   walk, side change and lead-in.
 - **Fixed doses (D-069):** no questions after an exercise and no rep or weight steppers; the session is the plan's.
@@ -329,7 +333,7 @@ One typed data module, validated by a schema in the tests and at start-up:
 | sources | id, citation, url, finding: mirrors [sources.md](sources.md) |
 | exercises | id, name, area, how, cue, mistake, why (required), sources, video link (optional: url, title, channel, the day it was checked), unit (reps, seconds or minutes) |
 | ladders | id, name, levels [{level, exerciseId, target (sets × reps or seconds, per side), pass rule}] |
-| sessions | id, kind (morning, strength, run, intervals, long, light, split), minutes (in total and per pillar), steps [{ladderId or exerciseId, sets, reps / seconds / minutes, rest, paired with}], variants {outdoor, indoor}. A main session's steps begin with its warm-up |
+| sessions | id, kind (morning, strength, run, intervals, long, light, split), minutes (in total and per pillar), steps [{ladderId or exerciseId, sets, reps / seconds / minutes, rest}], variants {outdoor, indoor}. A main session's steps begin with its warm-up |
 | week template | Monday–Sunday → {morning, main, split (none on Sunday)} |
 | block rules | block length, light week, Week 0 and ramp changes, light-week changes, interval stages |
 | milestones | id, name, kind (streak, count, log or level), metric, ladder (for a level), threshold |

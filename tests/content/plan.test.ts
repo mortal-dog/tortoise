@@ -91,10 +91,6 @@ describe('references', () => {
       for (const st of s.steps) {
         if (st.ladderId && !ladderById.has(st.ladderId)) bad.push(`${s.id}.${st.id}: ${st.ladderId}`)
         if (st.exerciseId && !exerciseById.has(st.exerciseId)) bad.push(`${s.id}.${st.id}: ${st.exerciseId}`)
-        if (st.pairedWith) {
-          const other = s.steps.find((o) => o.id === st.pairedWith)
-          if (other?.pairedWith !== st.id) bad.push(`${s.id}.${st.id}: pairedWith ${st.pairedWith}`)
-        }
       }
     }
     expect(bad).toEqual([])
@@ -180,17 +176,7 @@ describe('sources', () => {
 
 describe('the evidence rule (D-018)', () => {
   // Keys that hold ids, labels and references, not claims.
-  const IGNORED = new Set([
-    'id',
-    'code',
-    'exerciseId',
-    'ladderId',
-    'pairedWith',
-    'label',
-    'url',
-    'version',
-    'section',
-  ])
+  const IGNORED = new Set(['id', 'code', 'exerciseId', 'ladderId', 'label', 'url', 'version', 'section'])
 
   it('gives every text with a digit a source or "our rule", on itself or an enclosing object', () => {
     const bad: string[] = []
@@ -273,6 +259,11 @@ describe('against the plan text', () => {
     expect(ladderCodes('bridge')).toHaveLength(5)
     expect(ladderCodes('push')).toHaveLength(6)
     expect(ladderCodes('handstand-skill')).toEqual(Array.from({ length: 14 }, (_, i) => `H${i + 1}`))
+    expect(ladderById.get('handstand-skill')?.levels[0]).toMatchObject({
+      exerciseId: 'push-up',
+      name: 'Floor push-up',
+      pass: { sets: 3, reps: 12 },
+    })
     expect(ladderCodes('handstand-strength')).toEqual(['S1', 'S2', 'S3', 'S4'])
     expect(ladderCodes('row')).toEqual(['P1', 'P2', 'P3'])
     expect(ladderCodes('back-extension')).toHaveLength(5)
@@ -340,7 +331,7 @@ describe('against the plan text', () => {
         .steps.map((s) => s.label)
         .slice(3),
     ).toEqual(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
-    expect(session('strength-a').steps.find((s) => s.id === 'a1')?.restS).toBeUndefined()
+    expect(session('strength-a').steps.find((s) => s.id === 'a1')?.restS).toBe(75)
     expect(session('strength-a').steps.find((s) => s.id === 'a2')?.restS).toBe(75)
     expect(session('easy-run').minutes).toEqual({ min: 38, max: 48 })
     expect(session('easy-run').steps.find((s) => s.id === 'indoor-walk')).toMatchObject({

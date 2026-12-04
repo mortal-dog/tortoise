@@ -165,9 +165,9 @@ export const ladders: LadderInput[] = [
       {
         level: 1,
         code: 'H1',
-        exerciseId: 'hand-plank',
-        name: 'Plank on the hands: arms straight, body in one line, push the floor away',
-        pass: { sets: 3, seconds: 20, text: '3 × 20 s' },
+        exerciseId: 'push-up',
+        name: 'Floor push-up',
+        pass: { sets: 3, reps: 12, text: '3 × 12' },
       },
       {
         level: 2,
@@ -261,7 +261,7 @@ export const ladders: LadderInput[] = [
         pass: { text: '—' },
       },
     ],
-    note: 'How long: no trial has measured adults learning a handstand. Coaches commonly report many months to a couple of years from zero to a steady freestanding hold, with near-daily practice. That is why it gets a few minutes every morning instead of one long session a week. The first six levels stay on the floor or low on the wall, so a beginner starts where the shoulders and wrists can carry the weight. The time in the morning block is a limit, not a hold: a level asks for 3 holds of 20–60 s with 30 s of rest between them, 3–6 min in all. Move up only when all the holds are done with a straight body and the next morning feels fine. Wrists or shoulders that hurt mean going back a level.',
+    note: 'How long: no trial has measured adults learning a handstand. Coaches commonly report many months to a couple of years from zero to a steady freestanding hold, with near-daily practice. That is why it gets a few minutes every morning instead of one long session a week. H1 starts with floor push-ups; the next levels build the pike and wall positions gradually. The time in the morning block is a limit, not a hold: H1 asks for 3 sets of 8–12 push-ups with 30 s of rest; H2–H6 and H8–H9 use 3 holds of 20–60 s with 30 s of rest between sets; the other levels use their stated repetitions or balancing practice. Move up only with controlled form and when the next morning feels fine. Wrists or shoulders that hurt mean going back a level.',
   },
   {
     id: 'handstand-strength',

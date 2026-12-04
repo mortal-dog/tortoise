@@ -36,12 +36,13 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.screenshot({ path: info.outputPath(`${scheme}-7-player-intro.png`), fullPage: true })
     await page.goto('/play/2026-11-30/main')
     await page.getByRole('button', { name: 'Start', exact: true }).click()
-    while (!(await page.getByTestId('unit-title').textContent())?.includes('+')) {
+    while (!(await page.getByTestId('unit-title').textContent())?.includes('Squat · L1')) {
       await page.getByRole('button', { name: 'Skip this' }).click()
     }
-    await page.screenshot({ path: info.outputPath(`${scheme}-8-player-pair.png`), fullPage: true })
+    await expect(page.getByTestId('unit-title')).toHaveText('Squat · L1')
+    await page.screenshot({ path: info.outputPath(`${scheme}-8-player-single-exercise.png`), fullPage: true })
     await page.getByRole('button', { name: 'Set done' }).click()
-    await page.getByRole('button', { name: 'Set done' }).click()
+    await expect(page.getByTestId('rest')).toBeVisible()
     await page.screenshot({ path: info.outputPath(`${scheme}-9-player-rest.png`), fullPage: true })
     await page.goto('/play/2026-11-30/split')
     await page.getByRole('button', { name: 'Start', exact: true }).click()

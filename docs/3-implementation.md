@@ -205,6 +205,7 @@ Phase 4; the Progress, Library and Settings tabs hold only what Phase 3 needs un
   stages applied.
 - Step kinds: reps, hold, interval, timed, stretch.
 - Timers based on timestamps, so they catch up after the app returns from the background.
+- Ten-second preparation countdowns for every timeline lead-in and timed jump-rope warm-up; the rope starts automatically.
 - Sound: audio unlocked on Start; tones; spoken cues, on until switched off, reading every countdown (D-072).
 - Screen: the wake lock, held by the root layout whenever the app is open (D-050), with a looping silent video as a
   fallback (D-072).
@@ -215,9 +216,9 @@ Phase 4; the Progress, Library and Settings tabs hold only what Phase 3 needs un
 iPhone, sound, wake lock and background catch-up have been checked by hand.
 
 **Done (2026-11-22), apart from the phone:** `src/lib/player.ts` builds the units and runs the timelines;
-`tests/unit/player.test.ts` covers pairs, Week 0, the ramp, the light week, the interval stages, run–walk levels, holds,
+`tests/unit/player.test.ts` covers single-exercise units, Week 0, the ramp, the light week, the interval stages, run–walk levels, holds,
 stretches, Friday's level offset and the timeline arithmetic. `tests/e2e/player.spec.ts` runs Strength A on a fake
-clock (the rest timer, the pair, saving the logs and the card) and the 4 × 4 (work and rest, a
+clock (the rest timer, sequential exercise sets, saving the logs and the card) and the 4 × 4 (work and rest, a
 10-minute jump standing in for the background, pause). Today's cards have **Start**; the player is full screen
 (`/play/<date>/<slot>`). Since D-078 a session left half way is kept (`src/lib/play-progress.ts`) and Today's card
 shows **Continue**; the e2e leaves by the ✕, continues, reloads and ends with Done as planned. Construction choices: D-040. Sound, speech, wake lock and background catch-up on the iPhone

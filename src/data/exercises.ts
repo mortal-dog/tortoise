@@ -21,7 +21,6 @@ const rows: Row[] = [
   { id: 'one-leg-stance', name: 'Single-leg balance', area: 'spine', unit: 'seconds' },
   // Wrists and handstand
   { id: 'wrist-prep', name: 'Wrist warm-up', area: 'handstand', unit: 'seconds' },
-  { id: 'hand-plank', name: 'High plank', area: 'handstand', unit: 'seconds' },
   { id: 'pike-hold', name: 'Downward dog', area: 'handstand', unit: 'seconds' },
   { id: 'wall-plank', name: 'L-shape handstand', area: 'handstand', unit: 'seconds' },
   { id: 'wall-walk', name: 'Wall walk', area: 'handstand', unit: 'reps' },

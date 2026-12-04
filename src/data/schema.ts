@@ -126,8 +126,6 @@ export const Step = z
     minutes: Range.optional(),
     perSide: z.boolean().optional(),
     restS: z.number().nonnegative().optional(),
-    /** The id of the step done alternately with this one (A1 with A2). */
-    pairedWith: z.string().optional(),
     /** Levels above the ladder's current level ("one variant harder than Monday's"), capped at the top level. */
     levelOffset: z.number().int().positive().optional(),
     /** A step for one variant only; steps without it are in both. */
