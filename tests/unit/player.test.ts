@@ -39,7 +39,7 @@ function units(
 }
 
 function byStep(list: Unit[], stepId: string): Unit {
-  const u = list.find((x) => x.stepIds.includes(stepId))
+  const u = list.find((x) => x.exercise.stepId === stepId)
   if (!u) throw new Error(`no unit for ${stepId}`)
   return u
 }
@@ -67,31 +67,24 @@ describe('the step engine', () => {
     const list = units('strength-a', '2026-12-28')
     expect(list[0]?.part).toBe('warmup')
     expect(list[0]?.kind).toBe('timed')
-    expect(byStep(list, 'warmup-rope').readyS).toBe(10)
     expect(list[0]?.logged).toBe(false)
     expect(byStep(list, 'a0').logged).toBe(true)
   })
 
-  it('merges the adjacent no-weight squat warm-up into the same squat item', () => {
-    const list = units('strength-c', '2026-12-28', { squat: 1 })
-    const warmup = byStep(list, 'warmup-squat')
-    const squat = byStep(list, 'a1')
-    expect(warmup).toBe(squat)
-    expect(squat.stepIds).toEqual(['warmup-squat', 'a1'])
-    expect(squat.exercise.title).toBe('Goblet squat')
-    expect(squat.warmupReps).toBe(10)
-    expect(squat.target).toContain('10 bodyweight squat warm-up reps, then')
+  it('shows every step as its own item, even a warm-up squat and a squat (D-085, D-092)', () => {
+    const list = units('strength-a', '2026-12-28')
+    expect(list).toHaveLength(plan.sessions.find((x) => x.id === 'strength-a')?.steps.length ?? 0)
+    expect(byStep(list, 'warmup-squat')).not.toBe(byStep(list, 'a1'))
   })
 
-  it('runs the morning handstand at H1 as floor push-ups', () => {
-    const list = units('morning', '2026-12-28')
-    const handstand = byStep(list, 'handstand')
-    expect(handstand.kind).toBe('reps')
-    expect(handstand.target).toBe('3 × 8–12')
+  it('runs the morning handstand at H1 as a 45-s high plank (D-089)', () => {
+    const handstand = byStep(units('morning', '2026-12-28', { 'handstand-skill': 1 }), 'handstand')
+    expect(handstand.kind).toBe('hold')
+    expect(handstand.holdS).toBe(45)
+    expect(handstand.sets).toBe(3)
     expect(handstand.restS).toBe(30)
     expect(handstand.exercise.title).toBe('Handstand: skill track · H1')
-    expect(handstand.exercise.exerciseId).toBe('push-up')
-    expect(byStep(units('morning', '2026-12-28', { 'handstand-skill': 7 }), 'handstand').kind).toBe('reps')
+    expect(handstand.exercise.exerciseId).toBe('hand-plank')
   })
 
   it('applies Week 0, the ramp and the light week to strength sets', () => {
@@ -118,9 +111,9 @@ describe('the step engine', () => {
   })
 
   it("does Friday's push-up one level above Monday's, capped at the top", () => {
-    expect(byStep(units('strength-c', '2027-01-01', { push: 2 }), 'a2').exercise.level).toBe(3)
+    expect(byStep(units('strength-c', '2027-01-01', { push: 2 }), 'a1').exercise.level).toBe(3)
     const top = plan.ladders.find((l) => l.id === 'push')?.levels.length ?? 0
-    expect(byStep(units('strength-c', '2027-01-01', { push: top }), 'a2').exercise.level).toBe(top)
+    expect(byStep(units('strength-c', '2027-01-01', { push: top }), 'a1').exercise.level).toBe(top)
   })
 
   it('runs the 4 × 4 from Block 4 and halves it in a light week', () => {
@@ -141,16 +134,18 @@ describe('the step engine', () => {
   })
 
   it('follows the run–walk level on run days, halved in Week 0', () => {
-    const run = byStep(units('easy-run', '2026-12-29', { run: 1 }), 'run')
+    const run = byStep(units('long', '2026-12-29', { run: 1 }), 'long-run')
     expect(run.kind).toBe('interval')
     expect(run.target).toBe('8 × (1 min run, 2 min walk)')
-    const week0 = byStep(units('easy-run', '2026-11-24'), 'run')
+    const week0 = byStep(units('long', '2026-11-24'), 'long-run')
     expect(week0.segments?.filter((s) => s.kind === 'work')).toHaveLength(4)
   })
 
   it('walks indoors instead of running (D-056)', () => {
-    const list = units('easy-run', '2026-12-29', {}, 'indoor')
-    expect(list.some((u) => u.stepIds.includes('indoor-walk') && u.exercise.exerciseId === 'walk')).toBe(true)
+    const list = units('long', '2026-12-29', {}, 'indoor')
+    expect(list.some((u) => u.exercise.stepId === 'indoor-walk' && u.exercise.exerciseId === 'walk')).toBe(
+      true,
+    )
     expect(list.some((u) => u.exercise.ladderId === 'run')).toBe(false)
   })
 

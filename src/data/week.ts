@@ -1,6 +1,5 @@
-// The week template (plan §5). `expectedMinutes` is the "Total" column: "~60 min" reads as 55–65, "~70 min" as
-// 65–75, "~55–65 min" as written, "~1.5–2 h" as 90–120, and Sunday's "~45 min + walk" as 45 (the walk has no length
-// in the plan and is left out, as in the Light session's minutes).
+// The week template (plan §5). `expectedMinutes` is the "Total" column; Sunday's walk has no length in the plan and is
+// left out, as in the Light session's minutes.
 import type { z } from 'zod'
 import type { WeekTemplate } from './schema'
 
@@ -18,22 +17,28 @@ export const week: WeekTemplateInput = {
     morning: 'morning',
     main: 'strength-a',
     split: 'split-front',
-    expectedMinutes: { min: 55, max: 65 },
+    expectedMinutes: { min: 60, max: 70 },
   },
-  tue: { morning: 'morning', main: 'easy-run', split: 'split-side', expectedMinutes: { min: 65, max: 75 } },
+  tue: {
+    morning: 'morning',
+    main: 'brisk-walk',
+    mainOptional: true,
+    split: 'split-side',
+    expectedMinutes: { min: 55, max: 70 },
+  },
   wed: {
     morning: 'morning',
     main: 'strength-b',
     split: 'split-front',
-    expectedMinutes: { min: 55, max: 65 },
+    expectedMinutes: { min: 50, max: 60 },
   },
   thu: { morning: 'morning', main: 'intervals', split: 'split-side', expectedMinutes: { min: 55, max: 65 } },
   fri: {
     morning: 'morning',
     main: 'strength-c',
     split: 'split-short',
-    expectedMinutes: { min: 55, max: 65 },
+    expectedMinutes: { min: 45, max: 55 },
   },
-  sat: { morning: 'morning', main: 'long', split: 'split-short', expectedMinutes: { min: 90, max: 120 } },
+  sat: { morning: 'morning', main: 'long', split: 'split-short', expectedMinutes: { min: 75, max: 120 } },
   sun: { morning: 'morning', main: 'light', split: null, expectedMinutes: { min: 45, max: 45 } },
 }

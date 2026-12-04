@@ -10,7 +10,7 @@ import { laddersById, sessionOf, splitKind } from '@/lib/plan-view'
 import { buildUnits } from '@/lib/player'
 import { checkInsDue } from '@/lib/progression'
 import type { Variant } from '@/lib/records'
-import { getAllLogs, getLevels, getOverride, type Slot } from '@/lib/repo'
+import { getAllLogs, getLevels, type Slot } from '@/lib/repo'
 import { planDayOf, useSettings } from '@/lib/use-app'
 
 export const Route = createFileRoute('/play/$date/$slot')({
@@ -27,15 +27,9 @@ function Play() {
   const settings = useSettings()
   const startDate = settings?.startDate
   const pd = startDate && isLocalDate(date) ? planDayOf(startDate, date) : null
-  // Boxed, so 'loading' (undefined) differs from 'no swaps this week'.
-  const overrideBox = useLive(
-    async () => ({ o: pd ? await getOverride(pd.monday) : undefined }),
-    [pd?.monday],
-  )
-  const override = overrideBox?.o
   const levels = useLive(getLevels, [])
   const logs = useLive(getAllLogs, [])
-  const tmpl = pd ? dayTemplate(pd, plan.week, override?.swaps ?? []) : null
+  const tmpl = pd ? dayTemplate(pd, plan.week) : null
   const validSlot = (SLOTS as readonly string[]).includes(slot) ? (slot as Slot) : null
   const sessionId =
     tmpl && validSlot
@@ -47,7 +41,7 @@ function Play() {
       : null
   const session = sessionId ? sessionOf(sessionId) : null
   const variant: Variant | undefined = session?.hasVariants ? (v ?? 'outdoor') : undefined
-  const ready = !!(settings && levels && logs && pd && overrideBox)
+  const ready = !!(settings && levels && logs && pd)
 
   // Built once the data is in, so a change elsewhere never reshuffles a session that is running.
   // biome-ignore lint/correctness/useExhaustiveDependencies: frozen on purpose once ready

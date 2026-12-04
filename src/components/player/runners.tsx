@@ -10,6 +10,7 @@ import {
   elapsedMs,
   pauseClock,
   position,
+  READY_S,
   resumeClock,
   type Segment,
   startClock,
@@ -73,6 +74,57 @@ function restStart(restS: number, spoken: boolean): Clock {
   return startClock(Date.now())
 }
 
+/**
+ * The preparation after every Start that starts a timer (D-084): READY_S seconds of "Get ready", its last three
+ * seconds read out, then `onGo` with the moment it ended, so a phone back from the background starts on time.
+ */
+function usePrep(spoken: boolean, onGo: (startedAt: number) => void) {
+  const [prep, setPrep] = useState<Clock | null>(null)
+  const now = useNow(prep !== null, 250)
+  const left = prep ? READY_S * 1000 - elapsedMs(prep, now) : 0
+  const cued = useRef(-1)
+  useEffect(() => {
+    if (!prep) {
+      cued.current = -1
+      return
+    }
+    const seconds = Math.ceil(left / 1000)
+    if (seconds <= LAST_S && seconds >= 1 && seconds !== cued.current) {
+      cued.current = seconds
+      countdownCue(seconds, spoken)
+    }
+    if (left <= 0) {
+      setPrep(null)
+      onGo(prep.startedAt + READY_S * 1000)
+    }
+  })
+  return {
+    preparing: prep !== null,
+    left,
+    begin: () => setPrep(startClock(Date.now())),
+    skip: () => {
+      setPrep(null)
+      onGo(Date.now())
+    },
+  }
+}
+
+/** The "Get ready" screen of a preparation, with its skip. */
+function PrepView({ left, onSkip, extra }: { left: number; onSkip: () => void; extra?: React.ReactNode }) {
+  return (
+    <div className="space-y-4" data-testid="preparing">
+      <p className="text-center font-semibold text-sky uppercase">Get ready</p>
+      <BigTime ms={left} label="Preparation time left" />
+      <div className="flex gap-2">
+        <Button variant="quiet" className="flex-1" onClick={onSkip}>
+          <SkipForward aria-hidden className="size-4" /> Skip preparation
+        </Button>
+        {extra}
+      </div>
+    </div>
+  )
+}
+
 interface RunnerProps {
   unit: Unit
   spoken: boolean
@@ -105,7 +157,6 @@ function BigTime({ ms, label }: { ms: number; label?: string }) {
  */
 function RepsRunner({ unit, spoken, onComplete }: RunnerProps) {
   const [done, setDone] = useState<SetResult[]>([])
-  const [warmupDone, setWarmupDone] = useState(unit.warmupReps === undefined)
   const [rest, setRest] = useState<Clock | null>(null)
   const now = useNow(rest !== null)
   const restLeft = rest ? unit.restS * 1000 - elapsedMs(rest, now) : 0
@@ -120,11 +171,6 @@ function RepsRunner({ unit, spoken, onComplete }: RunnerProps) {
       return
     }
     setDone(next)
-    if (unit.restS > 0) setRest(restStart(unit.restS, spoken))
-  }
-
-  const finishWarmup = () => {
-    setWarmupDone(true)
     if (unit.restS > 0) setRest(restStart(unit.restS, spoken))
   }
 
@@ -151,16 +197,14 @@ function RepsRunner({ unit, spoken, onComplete }: RunnerProps) {
   return (
     <div className="space-y-5">
       <p className="text-center font-semibold text-primary-strong" data-testid="set-count">
-        {unit.warmupReps !== undefined && !warmupDone
-          ? `Warm-up · ${unit.warmupReps} reps`
-          : `Set ${setNo} of ${unit.sets}`}
-        {warmupDone && ex.reps
+        Set {setNo} of {unit.sets}
+        {ex.reps
           ? ` · ${ex.reps.min === ex.reps.max ? ex.reps.max : `${ex.reps.min}–${ex.reps.max}`} reps`
           : ''}
         {unit.perSide ? ' per side' : ''}
       </p>
-      <Button className="min-h-14 w-full text-lg" onClick={warmupDone ? logSet : finishWarmup}>
-        {!warmupDone ? 'Warm-up done' : unit.sets > 1 ? 'Set done' : 'Done'}
+      <Button className="min-h-14 w-full text-lg" onClick={logSet}>
+        {unit.sets > 1 ? 'Set done' : 'Done'}
       </Button>
     </div>
   )
@@ -310,6 +354,11 @@ function StopwatchRunner({ unit, spoken, onComplete }: RunnerProps) {
   const now = useNow(clock !== null || rest !== null)
   const restLeft = rest ? unit.restS * 1000 - elapsedMs(rest, now) : 0
   useRestCues(rest ? restLeft : null, spoken, () => setRest(null))
+  const prep = usePrep(spoken, (startedAt) => {
+    playTone('start')
+    if (spoken) speak('Go')
+    setClock(startClock(startedAt))
+  })
 
   const stop = () => {
     if (!clock) return
@@ -323,6 +372,8 @@ function StopwatchRunner({ unit, spoken, onComplete }: RunnerProps) {
     } else if (unit.restS > 0) setRest(restStart(unit.restS, spoken))
     else if (spoken) speak('Stop')
   }
+
+  if (prep.preparing) return <PrepView left={prep.left} onSkip={prep.skip} />
 
   return (
     <div className="space-y-4">
@@ -352,14 +403,7 @@ function StopwatchRunner({ unit, spoken, onComplete }: RunnerProps) {
               Stop
             </Button>
           ) : (
-            <Button
-              className="min-h-14 w-full text-lg"
-              onClick={() => {
-                playTone('start')
-                if (spoken) speak('Go')
-                setClock(startClock(Date.now()))
-              }}
-            >
+            <Button className="min-h-14 w-full text-lg" onClick={prep.begin}>
               <Play aria-hidden className="size-5" /> Start
             </Button>
           )}
@@ -375,35 +419,16 @@ function StopwatchRunner({ unit, spoken, onComplete }: RunnerProps) {
 /** A run or walk: elapsed time, with tones when the planned minutes are reached. */
 function TimedRunner({ unit, spoken, onComplete }: RunnerProps) {
   const [clock, setClock] = useState<Clock | null>(null)
-  const [readyClock, setReadyClock] = useState<Clock | null>(null)
   const running = clock !== null && clock.pausedAt === null
-  const preparing = readyClock !== null && clock === null
-  const now = useNow(running || preparing, 250)
+  const now = useNow(running, 250)
   const ms = clock ? elapsedMs(clock, now) : 0
-  const readyLeft = readyClock && unit.readyS ? unit.readyS * 1000 - elapsedMs(readyClock, now) : 0
   const cued = useRef({ min: false, max: false })
-  const readyCued = useRef(-1)
   const minMs = (unit.minutes?.min ?? 0) * 60_000
   const maxMs = (unit.minutes?.max ?? 0) * 60_000
-
-  const startTimed = (startedAt: number) => {
-    setReadyClock(null)
+  const prep = usePrep(spoken, (startedAt) => {
     playTone('start')
     if (spoken) speak(unit.minutes ? `Go. ${unit.minutes.min} minutes` : 'Go')
     setClock(startClock(startedAt))
-  }
-
-  useEffect(() => {
-    if (!preparing || !readyClock || !unit.readyS) {
-      readyCued.current = -1
-      return
-    }
-    const seconds = Math.ceil(readyLeft / 1000)
-    if (seconds <= LAST_S && seconds >= 1 && seconds !== readyCued.current) {
-      readyCued.current = seconds
-      countdownCue(seconds, spoken)
-    }
-    if (readyLeft <= 0) startTimed(readyClock.startedAt + unit.readyS * 1000)
   })
 
   useEffect(() => {
@@ -422,20 +447,17 @@ function TimedRunner({ unit, spoken, onComplete }: RunnerProps) {
 
   const finish = () => onComplete([{ seconds: Math.round(ms / 1000) }])
 
-  if (preparing) {
+  if (prep.preparing) {
     return (
-      <div className="space-y-4" data-testid="preparing">
-        <p className="text-center font-semibold text-sky uppercase">Get ready</p>
-        <BigTime ms={readyLeft} label="Preparation time left" />
-        <div className="flex gap-2">
-          <Button variant="quiet" className="flex-1" onClick={() => startTimed(Date.now())}>
-            <SkipForward aria-hidden className="size-4" /> Skip preparation
-          </Button>
+      <PrepView
+        left={prep.left}
+        onSkip={prep.skip}
+        extra={
           <Button variant="quiet" className="flex-1" onClick={() => onComplete([])}>
             Skip
           </Button>
-        </div>
-      </div>
+        }
+      />
     )
   }
 
@@ -450,13 +472,7 @@ function TimedRunner({ unit, spoken, onComplete }: RunnerProps) {
       )}
       {!clock ? (
         <div className="flex gap-2">
-          <Button
-            className="min-h-14 flex-1 text-lg"
-            onClick={() => {
-              if (unit.readyS) setReadyClock(startClock(Date.now()))
-              else startTimed(Date.now())
-            }}
-          >
+          <Button className="min-h-14 flex-1 text-lg" onClick={prep.begin}>
             <Play aria-hidden className="size-5" /> Start
           </Button>
           <Button variant="quiet" className="min-h-14" onClick={() => onComplete([])}>

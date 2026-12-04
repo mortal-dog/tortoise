@@ -1,8 +1,6 @@
 // Reading and writing the app's records. Every write stamps updatedAt (D-032) and tells the UI to refresh.
 import { plan } from '@/data/plan'
-import type { Weekday } from '@/data/schema'
 import { type BackupFile, type ImportResult, importBackup, replaceAll, wipeAll } from './backup'
-import type { Swap } from './calendar'
 import { addDays, type LocalDate } from './dates'
 import { type Db, openDb, request, requestPersistentStorage, SCHEMA_VERSION } from './db'
 import { notifyChange } from './live'
@@ -12,12 +10,11 @@ import {
   type LogRecord,
   newId,
   nowIso,
-  type OverrideRecord,
   type SettingsRecord,
   SettingsRecord as SettingsSchema,
   type Variant,
 } from './records'
-import { type StartAnswers, startingLevels } from './start-levels'
+import { levelsToRaise, type StartAnswers, startingLevels } from './start-levels'
 
 let dbPromise: Promise<Db> | null = null
 
@@ -101,6 +98,13 @@ export async function startPlan(week0Monday: LocalDate, answers: StartAnswers = 
   await requestPersistentStorage().catch(() => null)
 }
 
+/** Raises, once, the strength levels a plan started before D-091 left below their new floor (start-levels.ts). */
+export async function raiseToStartLevels(date: LocalDate): Promise<void> {
+  if (!(await getSettings()).startDate) return
+  for (const [ladderId, level] of levelsToRaise(plan.ladders, await getLevels()))
+    await setLevel(ladderId, level, date)
+}
+
 export async function getDay(date: LocalDate): Promise<DayRecord | undefined> {
   return (await getDb()).get('days', date)
 }
@@ -138,17 +142,6 @@ export async function setLevel(ladderId: string, level: number, date: LocalDate)
   if (current?.level === level) return
   const history = [...(current?.history ?? []), { level, date }]
   await db.put('levels', { ladderId, level, since: date, history, updatedAt: nowIso() })
-  notifyChange()
-}
-
-export async function getOverride(monday: LocalDate): Promise<OverrideRecord | undefined> {
-  return (await getDb()).get('overrides', monday)
-}
-
-export async function saveSwaps(monday: LocalDate, swaps: Swap[]): Promise<void> {
-  const db = await getDb()
-  // An undo keeps the record with no swaps: a deleted record would come back from another device's copy (D-071).
-  await db.put('overrides', { monday, swaps: swaps as Array<[Weekday, Weekday]>, updatedAt: nowIso() })
   notifyChange()
 }
 

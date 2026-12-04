@@ -4,7 +4,7 @@ import { plan } from '@/data/plan'
 import { addDays, type LocalDate } from './dates'
 import { notifyChange } from './live'
 import { computeMetrics, type Metrics, newlyEarned } from './milestones'
-import { kindOf } from './plan-view'
+import { kindOf, mainRequired } from './plan-view'
 import { type MilestoneRecord, nowIso } from './records'
 import { getAllDays, getDb, getLevels, getSettings } from './repo'
 import { dayStatus, longestDoneRun, longestStreak } from './status'
@@ -20,7 +20,7 @@ export async function loadMetrics(today: LocalDate): Promise<Metrics | null> {
   if (!settings.startDate) return null
   const week0 = addDays(settings.startDate, -7)
   const [days, levels] = await Promise.all([getAllDays(), getLevels()])
-  const statusOf = (d: LocalDate) => dayStatus(days.get(d), d, today, week0)
+  const statusOf = (d: LocalDate) => dayStatus(days.get(d), d, today, week0, mainRequired(d))
   return computeMetrics({
     days: [...days.values()],
     levels: [...levels.values()],

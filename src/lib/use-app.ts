@@ -5,6 +5,7 @@ import { plan } from '@/data/plan'
 import { planDay } from './calendar'
 import { addDays, compareDates, type LocalDate, today } from './dates'
 import { useLive } from './live'
+import { mainRequired } from './plan-view'
 import type { DayRecord } from './records'
 import { getAllDays, getSettings } from './repo'
 import { currentStreak, type DayStatus, dayStatus } from './status'
@@ -45,7 +46,7 @@ export function useHistory(startDate: LocalDate | undefined, todayDate: LocalDat
   return useMemo(() => {
     if (!startDate || !days) return undefined
     const week0 = addDays(startDate, -7)
-    const statusOf = (d: LocalDate) => dayStatus(days.get(d), d, todayDate, week0)
+    const statusOf = (d: LocalDate) => dayStatus(days.get(d), d, todayDate, week0, mainRequired(d))
     const streak = compareDates(todayDate, week0) < 0 ? 0 : currentStreak(statusOf, todayDate, week0)
     return { week0, statusOf, streak, days }
   }, [startDate, days, todayDate])

@@ -1,32 +1,27 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowLeftRight, ChevronLeft, ChevronRight, TriangleAlert } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useState } from 'react'
 import { StatusMark, statusLabel } from '@/components/StatusMark'
-import { Banner, Button, Screen } from '@/components/ui'
+import { Screen } from '@/components/ui'
 import { plan } from '@/data/plan'
-import type { Weekday } from '@/data/schema'
-import { dayTemplate, type Swap, swapWarnings, weekWithSwaps } from '@/lib/calendar'
+import { dayTemplate } from '@/lib/calendar'
 import { cn } from '@/lib/cn'
 import { addDays, compareDates, dayName, formatShort, mondayOf } from '@/lib/dates'
-import { useLive } from '@/lib/live'
-import { kindOf, sessionOf } from '@/lib/plan-view'
-import { getOverride, saveSwaps } from '@/lib/repo'
+import { sessionOf } from '@/lib/plan-view'
 import { planDayOf, useHistory, useSettings, useToday } from '@/lib/use-app'
 
 export const Route = createFileRoute('/week')({
   component: Week,
 })
 
-const DAYS: Weekday[] = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
+const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const
 
 function Week() {
   const settings = useSettings()
   const t = useToday()
   const history = useHistory(settings?.startDate, t)
   const [offset, setOffset] = useState(0)
-  const [picking, setPicking] = useState<Weekday[] | null>(null)
   const monday = addDays(mondayOf(t), offset * 7)
-  const override = useLive(() => getOverride(monday), [monday])
 
   if (!settings || !history) return <Screen title="Week">{null}</Screen>
   if (!settings.startDate) {
@@ -38,23 +33,12 @@ function Week() {
   }
   const start = settings.startDate
   const pd = planDayOf(start, monday)
-  const swaps: Swap[] = override?.swaps ?? []
-  const pendingSwaps: Swap[] = picking?.length === 2 ? [...swaps, [picking[0], picking[1]] as Swap] : swaps
-  const week = weekWithSwaps(plan.week, pendingSwaps)
-  const warnings = pd.kind === 'before' ? [] : swapWarnings(week, kindOf)
   const label =
     pd.kind === 'before'
       ? 'Before Week 0'
       : pd.kind === 'week0'
         ? 'Week 0 · learn'
         : `Week ${pd.week} · Block ${pd.block} · ${pd.kind === 'light' ? 'light' : 'build'}`
-
-  const toggle = (d: Weekday) => {
-    if (!picking) return
-    setPicking(
-      picking.includes(d) ? picking.filter((x) => x !== d) : picking.length < 2 ? [...picking, d] : picking,
-    )
-  }
 
   return (
     <Screen
@@ -88,11 +72,11 @@ function Week() {
         {DAYS.map((wd, i) => {
           const date = addDays(monday, i)
           const dpd = planDayOf(start, date)
-          const tmpl = dayTemplate(dpd, plan.week, pendingSwaps)
+          const tmpl = dayTemplate(dpd, plan.week)
           const status = history.statusOf(date)
-          const isToday = date === t
-          const picked = picking?.includes(wd)
-          const mainName = tmpl ? sessionOf(tmpl.main).name : '—'
+          const mainName = tmpl
+            ? `${sessionOf(tmpl.main).name}${tmpl.mainOptional ? ' (optional)' : ''}`
+            : '—'
           const splitName = tmpl?.split ? sessionOf(tmpl.split).name : 'In the session'
           const body = (
             <div className="flex items-center gap-3">
@@ -110,16 +94,11 @@ function Week() {
           )
           const rowClass = cn(
             'glass block w-full rounded-2xl border p-3 text-left transition-transform duration-150 active:scale-[0.98]',
-            isToday ? 'border-primary' : 'border-edge',
-            picked && 'border-shell ring-2 ring-shell',
+            date === t ? 'border-primary' : 'border-edge',
           )
           return (
             <li key={wd} data-testid={`week-row-${wd}`} data-status={status}>
-              {picking ? (
-                <button type="button" aria-pressed={picked} onClick={() => toggle(wd)} className={rowClass}>
-                  {body}
-                </button>
-              ) : compareDates(date, history.week0) >= 0 ? (
+              {compareDates(date, history.week0) >= 0 ? (
                 <Link to="/day/$date" params={{ date }} className={rowClass}>
                   {body}
                 </Link>
@@ -131,53 +110,6 @@ function Week() {
         })}
       </ol>
 
-      {warnings.length > 0 && (
-        <div className="mt-3 space-y-2">
-          {warnings.map((w) => (
-            <Banner key={w.days.join('-')} tone="brick">
-              <span className="flex items-start gap-2">
-                <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-brick" />
-                {dayName(w.days[0])}–{dayName(w.days[1])}: {w.message}
-              </span>
-            </Banner>
-          ))}
-        </div>
-      )}
-
-      {pd.kind !== 'before' && (
-        <div className="mt-4 flex flex-wrap gap-2">
-          {picking ? (
-            <>
-              <Button
-                disabled={picking.length !== 2}
-                onClick={() => {
-                  void saveSwaps(monday, pendingSwaps)
-                  setPicking(null)
-                }}
-              >
-                Save the swap
-              </Button>
-              <Button variant="quiet" onClick={() => setPicking(null)}>
-                Cancel
-              </Button>
-              <p className="w-full text-sm">
-                Pick two days: their main sessions swap, each with its split block.
-              </p>
-            </>
-          ) : (
-            <>
-              <Button variant="quiet" onClick={() => setPicking([])}>
-                <ArrowLeftRight aria-hidden className="size-4" /> Swap days
-              </Button>
-              {swaps.length > 0 && (
-                <Button variant="danger" onClick={() => void saveSwaps(monday, [])}>
-                  Undo the swaps
-                </Button>
-              )}
-            </>
-          )}
-        </div>
-      )}
       <Legend />
     </Screen>
   )

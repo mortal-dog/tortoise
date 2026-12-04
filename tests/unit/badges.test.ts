@@ -123,11 +123,15 @@ describe('the day page items (D-057)', () => {
   it('name each step with its video, and the walk indoors on a run day', () => {
     const items = dayItems(strengthA, 'outdoor', levels, undefined, undefined, false)
     expect(items.find((i) => i.stepId === 'a1')).toMatchObject({
-      name: 'Squat L1',
-      exercise: 'Goblet squat (one dumbbell held at the chest)',
+      // No level stored: the squat reads its floor, level 2 (D-091).
+      name: 'Squat L2',
+      exercise: 'Goblet squat, 3 s down and a 1-s pause',
+      purpose:
+        'Feel it in the front of the thighs and the glutes: getting up from a chair and climbing stairs.',
     })
+    expect(items.every((i) => i.purpose.length > 0)).toBe(true)
     expect(items.find((i) => i.stepId === 'a1')?.videoUrl).toMatch(/youtube\.com/)
-    const run = sessionById.get('easy-run') as Session
+    const run = sessionById.get('long') as Session
     expect(dayItems(run, 'indoor', levels, undefined, undefined, false).map((i) => i.stepId)).toContain(
       'indoor-walk',
     )

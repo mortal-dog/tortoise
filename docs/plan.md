@@ -30,14 +30,14 @@ with two daily checks of one tap each: healthy eating (D-079) and in bed by 22:0
 
 - Equipment: one pair of fixed dumbbells and a jump rope; no bar. Nothing to buy.
 - Every day: a 15-minute **morning block** after waking (straight back, wrists, handstand practice, balance), then at
-  lunch to mid-afternoon a main session of about 45 minutes with a 10-minute split block straight after it, in one
-  sitting.
+  lunch to mid-afternoon the main session with a 10-minute split block straight after it, in one sitting. Leg training
+  (strength, running, jumping) has a day of rest between sessions (D-088); Tuesday's brisk walk is optional (D-090).
 
   | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
   |---|---|---|---|---|---|---|
-  | Strength A | Easy run | Strength B | Intervals | Strength C | Long outdoor run + rows at home | Light: walk + flexibility |
+  | Strength A | Brisk walk (optional) | Strength B (upper body) | Intervals | Strength C (upper body) | Long outdoor run | Light: walk + flexibility |
 
-- About 7½ hours in a full week. Every fourth week is light, and progression ladders carry every
+- About 6½–7½ hours in a full week, plus Sunday's walk. Every fourth week is light, and progression ladders carry every
   exercise forward for decades; there is no fitness test (D-067).
 - Every number taken from evidence names a source in [sources.md](sources.md); the plan's own choices are marked
   *our rule*.
@@ -101,3 +101,9 @@ The stack is React 19, TypeScript, Vite, Tailwind, TanStack Router, zod, Vitest,
 - **2026-12-03:** the handstand strength track became pike push-up holds, from hands on the sofa to feet on a chair
   (D-082): the pike push-up was too hard.
 - **2026-12-04:** handstand skill H1 became floor push-ups (D-083); preparation countdowns are 10 seconds, including the timed jump-rope warm-up (D-084); strength exercises now run one at a time (D-085).
+- **2026-12-04:** non-weather exercise alternatives and week swaps were removed; progression changes remain explicit
+  check-ins (D-086). Every exercise now explains its purpose and names the muscles to feel (D-087, D-092). Leg training
+  got a day of rest between sessions (D-088): Strength B and C became upper body, the bridge moved to Monday and the
+  forearm plank joined Wednesday (D-089), and Tuesday's run became an optional brisk walk (D-090). H1 became a 45-s high
+  plank instead of daily push-ups (D-089); the strength ladders start at level 2 (D-091); every timer's Start and side
+  change got 10 s (D-092).

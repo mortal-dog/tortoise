@@ -1,4 +1,4 @@
-// The plan calendar (design §5.1): week, block, light weeks, the interval stage, and the week's changes.
+// The plan calendar (design §5.1): the fixed week, blocks, light weeks, and interval stages.
 import type { BlockRules, DayTemplate, Session, Step, Weekday, WeekTemplate } from '@/data/schema'
 import { addDays, compareDates, daysBetween, type LocalDate, weekday } from './dates'
 
@@ -82,56 +82,10 @@ export function week0Monday(startDate: LocalDate): LocalDate {
   return addDays(startDate, -7)
 }
 
-export type Swap = [Weekday, Weekday]
-
-/** The week's template after its swaps: each swap exchanges two days' main sessions, each with its split block. */
-export function weekWithSwaps(template: WeekTemplate, swaps: readonly Swap[]): WeekTemplate {
-  const out = { ...template }
-  for (const [a, b] of swaps) {
-    const da = out[a]
-    const db = out[b]
-    out[a] = { ...da, main: db.main, split: db.split }
-    out[b] = { ...db, main: da.main, split: da.split }
-  }
-  return out
-}
-
-export interface SwapWarning {
-  days: [Weekday, Weekday]
-  message: string
-}
-
-const ORDER: readonly Weekday[] = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
-
-/** The rules a swap may break (design §3.3, plan §14): strength on two days in a row; intervals the day before the long run. */
-export function swapWarnings(
-  week: WeekTemplate,
-  kindOf: (sessionId: string) => Session['kind'] | undefined,
-): SwapWarning[] {
-  const out: SwapWarning[] = []
-  for (let i = 0; i + 1 < ORDER.length; i++) {
-    const a = ORDER[i] as Weekday
-    const b = ORDER[i + 1] as Weekday
-    const ka = kindOf(week[a].main)
-    const kb = kindOf(week[b].main)
-    if (ka === 'strength' && kb === 'strength') {
-      out.push({ days: [a, b], message: 'Two strength days in a row: keep a day between strength sessions.' })
-    }
-    if (ka === 'intervals' && kb === 'long') {
-      out.push({ days: [a, b], message: 'Intervals the day before the long run.' })
-    }
-  }
-  return out
-}
-
 /** The day's template, or null for a day before Week 0. */
-export function dayTemplate(
-  day: PlanDay,
-  template: WeekTemplate,
-  swaps: readonly Swap[] = [],
-): DayTemplate | null {
+export function dayTemplate(day: PlanDay, template: WeekTemplate): DayTemplate | null {
   if (day.kind === 'before') return null
-  return weekWithSwaps(template, swaps)[day.weekday]
+  return template[day.weekday]
 }
 
 export interface StepDose {

@@ -3,6 +3,7 @@
 import type { Ladder, LadderLevel } from '@/data/schema'
 import { compareDates, daysBetween, type LocalDate } from './dates'
 import type { LevelRecord } from './records'
+import { levelOf } from './start-levels'
 
 export type Answer = 'harder' | 'keep' | 'easier'
 
@@ -50,7 +51,7 @@ export function checkInsDue(
   const out: CheckIn[] = []
   for (const ladder of ladders) {
     const rec = levels.get(ladder.id)
-    const current = levelAt(ladder, rec?.level ?? 1)
+    const current = levelAt(ladder, levelOf(ladder, rec))
     if (!current) continue
     const harder = levelAt(ladder, current.level + 1)
     const easier = levelAt(ladder, current.level - 1)

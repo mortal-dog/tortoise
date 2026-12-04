@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { plan } from '@/data/plan'
 import type { Session, Step, WeekTemplate } from '@/data/schema'
-import { adjustDose, dayTemplate, planDay, swapWarnings, weekWithSwaps } from '@/lib/calendar'
+import { adjustDose, dayTemplate, planDay } from '@/lib/calendar'
 import { addDays } from '@/lib/dates'
 import { rules } from '../fixtures/rules'
 
@@ -57,66 +58,10 @@ describe('the plan calendar (design §5.1)', () => {
   })
 })
 
-const template: WeekTemplate = {
-  mon: {
-    morning: 'morning',
-    main: 'strength-a',
-    split: 'split-front',
-    expectedMinutes: { min: 55, max: 65 },
-  },
-  tue: { morning: 'morning', main: 'easy-run', split: 'split-side', expectedMinutes: { min: 65, max: 75 } },
-  wed: {
-    morning: 'morning',
-    main: 'strength-b',
-    split: 'split-front',
-    expectedMinutes: { min: 55, max: 65 },
-  },
-  thu: { morning: 'morning', main: 'intervals', split: 'split-side', expectedMinutes: { min: 55, max: 65 } },
-  fri: {
-    morning: 'morning',
-    main: 'strength-c',
-    split: 'split-short',
-    expectedMinutes: { min: 55, max: 65 },
-  },
-  sat: { morning: 'morning', main: 'long', split: 'split-short', expectedMinutes: { min: 90, max: 120 } },
-  sun: { morning: 'morning', main: 'light', split: null, expectedMinutes: { min: 45, max: 45 } },
-}
-const kinds: Record<string, Session['kind']> = {
-  'strength-a': 'strength',
-  'strength-b': 'strength',
-  'strength-c': 'strength',
-  'easy-run': 'run',
-  intervals: 'intervals',
-  long: 'long',
-  light: 'light',
-}
+const template: WeekTemplate = plan.week
 
-describe('swaps and their warnings', () => {
-  it('swap main sessions with their split blocks, never the template', () => {
-    const w = weekWithSwaps(template, [['mon', 'tue']])
-    expect(w.mon.main).toBe('easy-run')
-    expect(w.mon.split).toBe('split-side')
-    expect(w.tue.main).toBe('strength-a')
-    expect(template.mon.main).toBe('strength-a')
-  })
-
-  it('warn on two strength days in a row and on intervals before the long run', () => {
-    expect(swapWarnings(template, (id) => kinds[id])).toEqual([])
-    const w1 = weekWithSwaps(template, [['tue', 'wed']])
-    expect(swapWarnings(w1, (id) => kinds[id]).map((x) => x.days)).toContainEqual(['mon', 'tue'])
-    const w2 = weekWithSwaps(template, [['thu', 'fri']])
-    expect(swapWarnings(w2, (id) => kinds[id]).map((x) => x.message)).toContain(
-      'Two strength days in a row: keep a day between strength sessions.',
-    )
-    const w3 = weekWithSwaps(template, [
-      ['fri', 'sun'],
-      ['thu', 'fri'],
-    ])
-    expect(w3.fri.main).toBe('intervals')
-    expect(swapWarnings(w3, (id) => kinds[id]).some((x) => x.message.startsWith('Intervals'))).toBe(true)
-  })
-
-  it('give every day of Week 0 and after its template, the weekend too (D-067: no test days)', () => {
+describe('the fixed weekly template', () => {
+  it('gives every day of Week 0 and after its fixed session, weekends included (D-067)', () => {
     expect(dayTemplate(week(12, 5), template)).toEqual(template.sat)
     expect(dayTemplate(week(0, 6), template)).toEqual(template.sun)
     expect(dayTemplate(planDay(START, '2026-11-01', rules), template)).toBeNull()

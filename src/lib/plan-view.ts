@@ -2,11 +2,24 @@
 import { plan } from '@/data/plan'
 import type { Exercise, Ladder, LadderLevel, Session, Step } from '@/data/schema'
 import type { PlanDay } from './calendar'
+import { type LocalDate, weekday } from './dates'
 import type { LevelRecord, Variant } from './records'
+import { levelOf } from './start-levels'
 
 export const sessionsById: ReadonlyMap<string, Session> = new Map(plan.sessions.map((s) => [s.id, s]))
 export const laddersById: ReadonlyMap<string, Ladder> = new Map(plan.ladders.map((l) => [l.id, l]))
 export const exercisesById: ReadonlyMap<string, Exercise> = new Map(plan.exercises.map((e) => [e.id, e]))
+
+/** Whether the day's main session counts toward its status: not on Tuesday's optional walk (D-090). */
+export function mainRequired(date: LocalDate): boolean {
+  return !plan.week[weekday(date)].mainOptional
+}
+
+export function purposeFor(step: Step, exerciseId: string): string {
+  const purpose = exercisesById.get(exerciseId)?.purpose ?? step.purpose
+  if (!purpose) throw new Error(`missing exercise purpose for ${exerciseId} in step ${step.id}`)
+  return purpose
+}
 
 export function sessionOf(id: string): Session {
   const s = sessionsById.get(id)
@@ -15,16 +28,17 @@ export function sessionOf(id: string): Session {
 }
 
 export function kindOf(id: string): Session['kind'] | undefined {
-  return sessionsById.get(id)?.kind
+  // Keep old run records in running milestones after the Tuesday session was removed.
+  return sessionsById.get(id)?.kind ?? (id === 'easy-run' ? 'run' : undefined)
 }
 
-/** The current level of a ladder: level 1 in Week 0 (plan §8) or when nothing is stored yet. */
+/** The current level of a ladder: level 1 in Week 0 (plan §8), its floor when nothing is stored yet (D-091). */
 export function currentLevel(
   ladder: Ladder,
   levels: ReadonlyMap<string, LevelRecord>,
   day?: PlanDay,
 ): LadderLevel {
-  const n = day?.kind === 'week0' ? 1 : (levels.get(ladder.id)?.level ?? 1)
+  const n = day?.kind === 'week0' ? 1 : levelOf(ladder, levels.get(ladder.id))
   return ladder.levels.find((l) => l.level === n) ?? (ladder.levels[0] as LadderLevel)
 }
 
@@ -107,6 +121,7 @@ export interface DayItem {
   name: string
   /** The variant or exercise the video shows, with its link. */
   exercise: string
+  purpose: string
   videoUrl?: string
   dose: string
   /** Past days and today: whether the step was done. Undefined for a day still to come. */
@@ -135,6 +150,7 @@ export function dayItems(
       ...(step.label ? { label: step.label } : {}),
       name: stepName(step, levels, day),
       exercise: level?.name ?? ex?.name ?? 'Intervals',
+      purpose: purposeFor(step, level?.exerciseId ?? step.exerciseId ?? 'intervals'),
       ...(ex?.video ? { videoUrl: ex.video.url } : {}),
       dose: step.dose,
       ...(marked ? { done } : {}),

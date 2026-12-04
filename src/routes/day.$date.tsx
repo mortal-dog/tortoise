@@ -11,7 +11,7 @@ import { compareDates, formatShort, isLocalDate } from '@/lib/dates'
 import { useLive } from '@/lib/live'
 import { type DayItem, dayItems, sessionOf, stepsFor } from '@/lib/plan-view'
 import type { LevelRecord, Variant } from '@/lib/records'
-import { getLevels, getOverride } from '@/lib/repo'
+import { getLevels } from '@/lib/repo'
 import { planDayOf, useHistory, useSettings, useToday } from '@/lib/use-app'
 
 export const Route = createFileRoute('/day/$date')({
@@ -29,11 +29,10 @@ function DayDetail() {
   const history = useHistory(settings?.startDate, t)
   const start = settings?.startDate
   const pd = start && isLocalDate(date) ? planDayOf(start, date) : null
-  const override = useLive(() => (pd ? getOverride(pd.monday) : Promise.resolve(undefined)), [pd?.monday])
   const levels = useLive(getLevels, []) ?? new Map<string, LevelRecord>()
 
   if (!settings || !history) return <Screen title="Day">{null}</Screen>
-  const tmpl = pd ? dayTemplate(pd, plan.week, override?.swaps ?? []) : null
+  const tmpl = pd ? dayTemplate(pd, plan.week) : null
   if (!start || !pd || !tmpl || !isLocalDate(date) || compareDates(date, history.week0) < 0) {
     return (
       <Screen title="Day">
@@ -69,16 +68,15 @@ function DayDetail() {
           done={!!day?.morning?.doneAt}
           items={dayItems(sessionOf(tmpl.morning), 'outdoor', levels, pd, day?.morning, mark(day?.morning))}
         />
-        {main && (
-          <MainPart
-            session={main}
-            variant={variant}
-            levels={levels}
-            pd={pd}
-            record={day?.main}
-            marked={mark(day?.main)}
-          />
-        )}
+        <MainPart
+          session={main}
+          optional={tmpl.mainOptional}
+          variant={variant}
+          levels={levels}
+          pd={pd}
+          record={day?.main}
+          marked={mark(day?.main)}
+        />
         {split && (
           <Part
             title={split.name}
@@ -95,6 +93,7 @@ function DayDetail() {
 /** The main session; a run day that is not done yet also lists its indoor version (the indoor walk). */
 function MainPart({
   session,
+  optional,
   variant,
   levels,
   pd,
@@ -102,6 +101,7 @@ function MainPart({
   marked,
 }: {
   session: Session
+  optional: boolean
   variant: Variant
   levels: ReadonlyMap<string, LevelRecord>
   pd: PlanDay
@@ -116,7 +116,7 @@ function MainPart({
       : []
   return (
     <Part
-      title={`${session.name}${record?.doneAt && session.hasVariants ? ` · ${variant === 'indoor' ? 'Indoor' : 'Outdoor'}` : ''}`}
+      title={`${session.name}${optional ? ' · optional' : ''}${record?.doneAt && session.hasVariants ? ` · ${variant === 'indoor' ? 'Indoor' : 'Outdoor'}` : ''}`}
       marked={marked}
       done={!!record?.doneAt}
       items={items}
@@ -176,6 +176,9 @@ function ItemList({ items }: { items: DayItem[] }) {
             <p className="font-semibold">
               {item.label ? `${item.label} · ` : ''}
               {item.name}
+            </p>
+            <p className="text-sm text-primary-strong" data-testid="exercise-purpose">
+              {item.purpose}
             </p>
             <p className="text-sm">
               <ExerciseLink name={item.exercise} url={item.videoUrl} /> <span>{item.dose}</span>

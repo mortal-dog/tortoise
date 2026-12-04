@@ -4,8 +4,8 @@
 > **On the way:** a freestanding handstand, a front split and a side split.
 
 This is the training plan the Tortoise app runs. It needs three things: a yoga mat, a jump rope and one pair of fixed
-dumbbells, 7–15 kg each (D-063). The rest is already at home: a wall, a chair, a sofa, a few thick books (supports in
-the splits), a stair or a thick book (calf raises). There is no bar. Running happens outdoors whenever the weather
+dumbbells, 7–15 kg each (D-063). The rest is already at home: a wall, a chair, a sofa, and a stair (calf raises).
+There is no bar. Running happens outdoors whenever the weather
 allows; a longer brisk walk around a room replaces it indoors.
 
 **Safe before clever** (*our rule*, D-056): every exercise is one that is hard to get wrong in a way that hurts. A drill
@@ -51,7 +51,7 @@ ramp; there is no fitness test (D-067).
 |---|---|---|
 | **A straight back** | Strong back extensors, a mobile upper back, strong bones (a crushed spine bone tips the back forward) | Morning block every day; loaded back extension Monday; bone loading from lifts, jumps, rope and running |
 | **Jump** | Leg power, springy tendons, strong bones, confident landings | Jump and reach Monday and Thursday; rope in the strength and interval warm-ups |
-| **Run** | An aerobic base and peak aerobic power; feet, calves and tendons used to running | Easy run Tuesday, intervals Thursday, long run Saturday; calf work |
+| **Run** | An aerobic base and peak aerobic power; feet, calves and tendons used to running | Intervals Thursday and long run Saturday; calf work Monday |
 | **Get up off the floor, carry, climb stairs, not fall** | Leg strength, grip, balance | Strength A–C, carries, daily balance |
 | **Handstand** | Wrists that carry body weight, shoulder strength, full overhead range, a hollow body line, the balance skill | 6 minutes every morning; pike push-up holds, hollow holds |
 | **Front split** | Long hamstrings (front leg) and hip flexors (back leg), and strength at that length | Front-split block 5 days a week; bridges and hip thrusts |
@@ -112,6 +112,9 @@ this is an injury or quitting, not a slow start. So the plan ramps up over 3 wee
 7. **Outdoors when the weather allows.** Runs and the long Saturday session are outside in daylight; a longer brisk walk
    indoors is the indoor version (§12).
 8. **Respect the pain rules** (§13). Muscle burn is fine; joint or tendon pain means going back a level.
+9. **Fixed exercises (D-086).** Each session has one prescribed exercise at each item; there are no exercise
+   substitutions or week swaps. The indoor/outdoor mode is the only alternative. Levels change only after a check-in
+   asks and the user answers (§7).
 
 ---
 
@@ -134,16 +137,17 @@ A heart-rate monitor is optional; the talk test works everywhere.
 | Part | When | Time | What |
 |---|---|---|---|
 | **Morning block** | After waking | 15 min | Straight-back routine, wrist prep, handstand practice, balance |
-| **Main session** | Lunch to mid-afternoon, 3–4 h after the morning block | About 45 min (50–55 on run and interval days, longer on Saturday) | Warm-up, then the day's main work |
+| **Main session** | Lunch to mid-afternoon, 3–4 h after the morning block | About 25–40 min; on Tuesday an optional 30–45 min brisk walk; longer on Thursday and Saturday | Warm-up, then the day's main work |
 | **Split block** | Right after the main session, in the same sitting | 10 min | Front split, side split, or both in the short form (§6.9) |
 
 - **Shell day:** the morning block alone (15 min). It counts toward the streak. The app colours it amber and a full day
-  green.
+  green. On Tuesday the brisk walk is optional (D-090): the morning block alone makes the day full.
 - **Two sittings a day** (*our rule*): the morning block alone, and later the main session with the split block straight
-  after it. Between the main session and the split block there is only a drink and 2 minutes of easy walking, so the
-  muscles are still warm for the stretch; a longer break means warming up again first.
+  after it. Between the main session and the split block there is only a drink and 2 minutes of easy
+  walking, so the muscles are still warm for the stretch; a longer break means warming up again first.
 - **Why lunch to mid-afternoon** (*our rule*): the 3–4 hours after the morning block rest the wrists and shoulders
-  before the day's pressing work, the runs happen in daylight even in winter, and hard work stays well away from bed.
+  before the day's pressing work, intervals and the long run happen in daylight even in winter, and hard work stays
+  well away from bed.
 - **Winter run days:** start early in the window, so a long Saturday run ends in daylight.
 
 ---
@@ -152,25 +156,32 @@ A heart-rate monitor is optional; the talk test works everywhere.
 
 | Day | Morning (15 min) | Main session | Split block | Total |
 |---|---|---|---|---|
-| **Mon** | Morning block | **Strength A:** jumps, squat, push-up, row, back extension, core, calves | Front (10 min) | ~60 min |
-| **Tue** | Morning block | **Easy run** 30–40 min outdoors (a 45–60 min brisk walk indoors when needed) | Side (10 min) | ~70 min |
-| **Wed** | Morning block | **Strength B:** bridge, pike push-up hold, squat, row, carry | Front (10 min) | ~60 min |
+| **Mon** | Morning block | **Strength A:** jumps, squat, push-up, row, back extension, core, calves, bridge | Front (10 min) | ~65 min |
+| **Tue** | Morning block | **Brisk walk, optional:** 30–45 min outdoors (indoors when needed); no leg training | Side (10 min) | ~55–70 min |
+| **Wed** | Morning block | **Strength B (upper body):** pike push-up hold, row, farmer carry, forearm plank | Front (10 min) | ~55 min |
 | **Thu** | Morning block | **Intervals:** jump and reach, then rope intervals (outdoor running in good weather) | Side (10 min) | ~55–65 min |
-| **Fri** | Morning block | **Strength C:** wide goblet squat, push-up, row, side plank | Both, short form (10 min) | ~60 min |
-| **Sat** | Morning block | **Long outdoor:** long easy run 45–90 min (a brisk walk indoors, at most 60 min), then rows and farmer holds at home | Both, short form (10 min) | ~1.5–2 h |
+| **Fri** | Morning block | **Strength C (upper body):** push-up, row, side plank | Both, short form (10 min) | ~50 min |
+| **Sat** | Morning block | **Long outdoor:** long easy run 45–90 min (a brisk walk indoors, at most 60 min) | Both, short form (10 min) | ~75–120 min |
 | **Sun** | Morning block | **Light:** an easy walk, then the flexibility session (30 min) | In the session | ~45 min + walk |
 
-A full week is about 7½ hours, and about 8 with the longest Saturday run, plus the Sunday walk. Week 0 is about 6
-hours (half volume every day, D-067) and the ramp-up weeks about 6½.
+A full week is about 6½–7½ hours, plus the Sunday walk. Week 0 is shorter because the main sessions are at half volume
+(D-067); the ramp-up weeks shorten strength work.
+
+**Recovery audit:** the main lower-body training sessions are Monday (Strength A), Thursday (intervals and jumps), and
+Saturday (long run or its indoor walk), with at least one full day between them. Strength B and C are upper-body
+focused, and their warm-ups do not use the legs. Tuesday has only an optional brisk walk. The split blocks and easy
+walking are low-intensity mobility and recovery work, not strength or running sessions. The upper body follows the
+same rule: pushing on Monday, Wednesday (the pike hold) and Friday; pulling on Monday, Wednesday and Friday; the trunk
+on Monday, Wednesday and Friday. The morning block's holds are light daily skill practice, on purpose.
 
 **The week against the evidence**
 
 | Pillar | This plan in a full week | The benchmark |
 |---|---|---|
-| Moderate aerobic | Easy run 30–40 min + long run 45–90 min + the walks ≈ 120–170 min, before the daily steps | 150–300 min a week of moderate activity, or 75–150 min of vigorous, or a mix [bull2020] |
+| Moderate aerobic | Brisk walk 30–45 min + long run 45–90 min ≈ 75–135 min, plus Sunday's walk and the daily steps; the intervals add vigorous minutes | 150–300 min a week of moderate activity, or 75–150 min of vigorous, or a mix [bull2020] |
 | Vigorous aerobic | 16 min hard in the 4 × 4, plus rope bursts | 4 × 4 min at 90–95% HRmax raised VO2max 7.2% in 8 weeks (done 3 times a week in the trial) [helgerud2007] |
-| Strength | 3 sessions of about 30 min | Mortality risk was lowest at about 30–60 min a week; above that the effect was unclear [momma2022]. The extra minutes here serve bone, the skills and the goals |
-| Impact | Rope in the strength and interval warm-ups, jumps, running | About 50 moderate impacts on most days [ros2022] |
+| Strength | One full-body session and two upper-body sessions, about 80 min of work in total | Mortality risk was lowest at about 30–60 min a week; above that the effect was unclear [momma2022]. The extra minutes here serve bone, the skills and the goals |
+| Impact | Rope in Strength A and the interval warm-up, jumps, running | About 50 moderate impacts on most days [ros2022] |
 | Back extension | Light every morning, loaded on Monday | 3–5 reps held 3–5 s, at least twice a week [ros2022] |
 | Balance | Every day | Balance and functional exercise cut the rate of falls by 24% [sherrington2019] |
 | Stretching | Each split 5 days a week | Static stretching at least 5 days a week [thomas2018] |
@@ -189,21 +200,29 @@ hours (half volume every day, D-067) and the ramp-up weeks about 6½.
 | 4 | Back extension, arms in a W | 5 × 3–5 s hold | The UK consensus dose for the back extensors [ros2022]. Eight years after a back-extension programme, fewer spine bones had fractured: 1.6% against 4.3% [sinaki2002] |
 | 5 | Half-kneeling hip-flexor stretch | 30 s per side | Undoes sitting; prepares the front split's back leg |
 | 6 | Wrist prep | 90 s | Readies the wrists to carry body weight |
-| 7 | Handstand practice at your level (§7.4) | Your level's work, with rests: up to 6 min | A skill grows with frequency: little, often, and fresh (*our rule*) |
+| 7 | Handstand practice at your level (§7.4) | Your level's holds, with rests: 3–6 min in all | A skill grows with frequency: little, often, and fresh (*our rule*) |
 | 8 | One-leg stance at your level (§7.12) | The level's time per leg (10–60 s) | At 51–75, people who could not stand 10 s on one leg died at a 1.84 times higher rate [araujo2022] |
 
-### 6.2 Warm-up — before each strength session, 5 min
+### 6.2 Warm-ups
 
-The run days start with a brisk walk instead (§6.6, §6.8), the interval day has its own longer warm-up (§6.7), and
+Strength A has a 5-min warm-up with light leg movement. Strength B and C use the upper-body warm-up below, without
+rope or squats. The interval day has its own longer warm-up (§6.7), the long run starts with a brisk walk (§6.8), and
 Sunday's walk warms up the flexibility session.
 
 | Exercise | Dose | Why |
 |---|---|---|
-| Easy rope (or jumping jacks) | 2 min | Raises body temperature; a couple of hundred easy impacts covers the "about 50 moderate impacts on most days" [ros2022] |
+| Easy jump rope | 2 min | Raises body temperature; a couple of hundred easy impacts covers the "about 50 moderate impacts on most days" [ros2022] |
 | World's greatest stretch | 3 per side | Hips, hamstrings and upper back in one movement |
 | Squats with no weight | 10 | Knees and hips through their full range |
 
-### 6.3 Strength A — Monday, about 30 min after the warm-up
+**Strength B and C warm-up**
+
+| Exercise | Dose | Why |
+|---|---|---|
+| Wall angel | 8 slow | Shoulder blades down and back, arms overhead with the ribs down: the handstand shoulder position |
+| Wrist warm-up | 90 s | Readies the wrists to carry body weight |
+
+### 6.3 Strength A — Monday, about 35 min after the warm-up
 
 Complete all sets of one exercise before moving to the next. Rest after each set except the final one; where it has a
 ladder, your level's own numbers are in §7.
@@ -217,40 +236,39 @@ ladder, your level's own numbers are in §7.
 | B2 | Back extension (§7.6), 3-s hold at the top | 3 × 8 | 60 s | 3 sets of 8, the arms moving from the sides to a W to the ears [katzman2010] |
 | C1 | Core (§7.7): forearm plank, then hollow hold | 3 × 30–45 s | 45 s | Trunk stability; the hollow line is the handstand line |
 | C2 | Single-leg calf raise on a step, 3 s down | 2 × 10–15 per leg | 45 s | Calves and Achilles tendons for rope and running |
+| C3 | Bridge (§7.2): glute bridge, then single-leg, then hip thrust | 3 × 8–12 | 60 s | The hips and the back of the legs, lifting with no forward bend of the back under load [ros2022] |
 
 ### 6.4 Strength B — Wednesday
 
-About 30 min after the warm-up; complete one exercise at a time, resting after each set.
+About 25 min after the upper-body warm-up; complete one exercise at a time, resting after each set.
 
 | # | Exercise (ladder) | Sets × reps | Rest | Why |
 |---|---|---|---|---|
-| A1 | Bridge (§7.2): glute bridge, then single-leg, then hip thrust | 3 × 8–12 | 75 s | The hips and the back of the legs, lifting with no forward bend of the back under load [ros2022] |
-| A2 | Vertical push (§7.4, strength track): pike push-up hold, hands on the sofa, then a stair, the floor, feet on a chair | 3 × 20–30 s | 75 s | The pressing strength a handstand stands on |
-| B1 | Squat (§7.1): the second leg day, at your level | 3 × 8–12 | 60 s | Legs twice a week: getting up, carrying and climbing stairs for life |
-| B2 | Row (§7.5): one-arm dumbbell row, hand and knee on a chair | 3 × 8–12 per side | 60 s | The second pulling day |
-| C | Farmer carry or hold, both dumbbells | 3 × 45–60 s | 60 s | Grip: each 5 kg less grip strength went with a 16% higher death rate [leong2015] |
+| A1 | Vertical push (§7.4, strength track): pike push-up hold, hands on the sofa, then a stair, the floor, feet on a chair | 3 × 20–30 s | 75 s | The pressing strength a handstand stands on |
+| B1 | Row (§7.5): one-arm dumbbell row, hand and knee on a chair | 3 × 8–12 per side | 60 s | The second pulling day |
+| C | Farmer carry, both dumbbells | 3 × 45–60 s | 60 s | Grip: each 5 kg less grip strength went with a 16% higher death rate [leong2015] |
+| D | Forearm plank | 3 × 45–60 s | 60 s | The classic trunk hold: core work on Monday, Wednesday and Friday, a day apart (our rule) |
 
 ### 6.5 Strength C — Friday
 
-About 30 min after the warm-up; complete one exercise at a time, resting after each set.
+About 20 min after the upper-body warm-up; complete one exercise at a time, resting after each set.
 
 | # | Exercise (ladder) | Sets × reps | Rest | Why |
 |---|---|---|---|---|
-| A1 | Squat: 10 bodyweight warm-up reps, then wide goblet squat (sumo squat), feet wide and toes out | 10 warm-up reps; 3 × 8–12 | 75 s | Strength training improved range of motion as much as stretching did [afonso2021]; the wide stance works the inner thighs of the side split |
-| A2 | Push-up, one variant harder than Monday's, or slower | 3 × 6–12 | 75 s | The second push day |
+| A1 | Push-up, one level harder than Monday's | 3 × 6–12 | 75 s | The second push day |
 | B1 | Row (§7.5): one-arm dumbbell row, hand and knee on a chair | 3 × 8–12 per side | 60 s | The third pulling day |
-| B2 | Side plank (§7.7) | 3 × 20–45 s per side | 60 s | The side of the trunk [octftf] |
+| C | Side plank (§7.7) | 3 × 20–45 s per side | 60 s | The side of the trunk [octftf] |
 
-### 6.6 Easy run — Tuesday
+### 6.6 Brisk walk — Tuesday, optional
 
-- **Session:** 5 min brisk walk, then 30–40 min easy running (talk test), then 3 min of walking.
-- **Not yet able to run 30 min comfortably:** use the run–walk ladder (§7.8) instead.
-- **Why:** runners had a 30% lower risk of death and about 3 years more life expectancy, and 5–10 slow minutes a day was
-  enough [lee2014]. Any running, even once a week, went with 27% lower risk [pedisic2020]. Easy running builds the base
-  without the cost of hard running.
-- **Indoor version** (rain, ice, storm, dangerous footing): 45–60 min of brisk walking indoors (talk test): walk briskly
-  in circles around a room, longer than the run because walking is easier (*our rule*). Stairs were considered and
-  left out: walking down many flights is where the knees take the most load (D-056).
+- **Session:** 30–45 min of brisk walking (talk test), outdoors when the weather allows. No leg training: the legs rest
+  between Monday's strength session and Thursday's intervals.
+- **Optional (D-090):** the morning block alone makes Tuesday a full day; the walk adds aerobic minutes. Keep the
+  side-split block. Do not move a missed session onto this day.
+- **Why:** An easy aerobic day between the leg days: with the long run, it brings the week toward the 150–300 min of
+  moderate activity a week [bull2020].
+- **Indoor version** (rain, ice, storm, dangerous footing): 30–45 min of brisk walking indoors (talk test): walk briskly
+  in circles around a room.
 
 ### 6.7 Intervals — Thursday
 
@@ -265,8 +283,8 @@ About 30 min after the warm-up; complete one exercise at a time, resting after e
   | 3 | 5 × (2 min hard, 2 min easy) |
   | 4 onward | 4 × (4 min hard, 3 min easy): the 4 × 4 of [helgerud2007] |
 
-- **Where:** indoors on the rope, using the alternate-foot running step and high knees. Outdoors in good weather, run the
-  same intervals, uphill if possible. The easy parts are an easy bounce or a walk.
+- **Where:** indoors on the rope, using the alternate-foot running step; outdoors in good weather, run the same intervals,
+  uphill if possible. Bounce easily between indoor efforts; walk between outdoor efforts.
 - **Cool-down:** 3 min easy.
 - **Why:** with total work matched, the interval groups raised VO2max more than steady running did; the 4 × 4 gave
   +7.2% in 8 weeks [helgerud2007]. Low aerobic fitness carried as much risk of death as smoking, diabetes or coronary
@@ -275,11 +293,13 @@ About 30 min after the warm-up; complete one exercise at a time, resting after e
 
 ### 6.8 Long outdoor — Saturday
 
-- **Long easy run** (or run–walk, or a hike) in daylight, after 5 min of brisk walking. It starts at 30–45 min in
-  Block 1 and grows by at most 10% a week (*our rule*), to 60–75 min in year 1 and up to 90 min later.
-- **At home, 10 min after the run (or the walk):** 3 × 10 one-arm dumbbell rows per side and 2 × 60 s farmer holds.
-- **Indoor version** (rain, ice, storm, dangerous footing): 45–60 min of brisk walking indoors, as on Tuesday (§6.6), then
-  the rows and farmer holds. At most 60 min; the long run waits for the next safe Saturday (*our rule*).
+- **Long easy run** in daylight, after 5 min of brisk walking. Follow the run–walk ladder until continuous running is
+  comfortable. It starts at 30–45 min in Block 1 and grows by at most 10% a week (*our rule*), to 60–75 min in year 1
+  and up to 90 min later.
+- **Why:** Runners had a 30% lower risk of death and about 3 years more life expectancy, and 5–10 slow minutes a day was
+  enough [lee2014]. Any running, even once a week, went with 27% lower risk [pedisic2020].
+- **Indoor version** (rain, ice, storm, dangerous footing): 45–60 min of brisk walking indoors (talk test). At most 60 min; the long
+  run waits for the next safe Saturday (*our rule*).
 - **Split block:** both splits in the short form (§6.9), 10 min, while warm from the run.
 
 ### 6.9 Split blocks — after the main session, 10 min
@@ -293,7 +313,7 @@ slowly and sink a little on each breath out. Stretch at 5–7 out of 10, never s
 |---|---|---|
 | 1 | Half-kneeling hip-flexor stretch, pelvis tucked | 45 s per side |
 | 2 | Half split: front leg straight, hips over the back knee | 90 s per side |
-| 3 | Supported front split: hands on chairs or stacked books, slide down until the stretch is 5–7 | 90 s per side |
+| 3 | Supported front split: hands on chairs, slide down until the stretch is 5–7 | 90 s per side |
 
 **Side-split block** (Tuesday and Thursday; in the short form on Friday and Saturday; in the long form on Sunday)
 
@@ -369,7 +389,7 @@ their usual mistakes, a rounded back under load and an uncontrolled fall forward
 | Level | Variant | Pass at |
 |---|---|---|
 | 1 | Push-up, hands on a table | 3 × 15 |
-| 2 | Push-up, hands on a chair or sofa seat | 3 × 15 |
+| 2 | Push-up, hands on a chair | 3 × 15 |
 | 3 | Floor push-up | 3 × 12 |
 | 4 | Floor push-up, 3 s down | 3 × 15 |
 | 5 | Feet-on-chair push-up | 3 × 12 |
@@ -381,7 +401,7 @@ their usual mistakes, a rounded back under load and an uncontrolled fall forward
 
 | Level | Drill | Pass at |
 |---|---|---|
-| H1 | Floor push-up | 3 × 12 |
+| H1 | Plank on the hands: arms straight, body in one line, push the floor away | 3 × 45 s |
 | H2 | Pike hold: hips high, head between the arms | 3 × 30 s |
 | H3 | Pike hold, feet on a chair | 3 × 30 s |
 | H4 | Wall plank, feet on the wall at knee height | 3 × 20 s |
@@ -394,7 +414,7 @@ their usual mistakes, a rounded back under load and an uncontrolled fall forward
 | H11 | Heel pulls: from the back-to-wall handstand, ease the heels off and balance | 10 × 5 s balanced |
 | H12 | Freestanding kick-ups in open space | 3 holds of 10 s in one session |
 | H13 | Freestanding hold | 30 s, then 60 s |
-| H14 | Variations: tuck, straddle, and later a press to handstand (it needs the pancake, so the splits help) | — |
+| H14 | Tuck handstand hold | Tuck hold practice |
 
 **Strength track.** Wednesday A2; hollow holds on Monday support it. Holds, not reps (D-082): hips high, head between
 the arms, lower halfway with the elbows bent and hold. The higher the hands, the less weight on the shoulders.
@@ -409,7 +429,7 @@ the arms, lower halfway with the elbows bent and hold. The higher the hands, the
 No wall handstand push-ups (D-061): lowering the head to the floor upside down loads the neck, and the pike push-up holds
 build pressing strength without it.
 
-**How long:** no trial has measured adults learning a handstand. Coaches commonly report many months to a couple of years from zero to a steady freestanding hold, with near-daily practice. That is why it gets a few minutes every morning instead of one long session a week. H1 starts with floor push-ups; the next levels build the pike and wall positions gradually. The time in the morning block is a limit, not a hold: H1 asks for 3 sets of 8–12 push-ups with 30 s of rest; H2–H6 and H8–H9 use 3 holds of 20–60 s with 30 s of rest between sets; the other levels use their stated repetitions or balancing practice. Move up only with controlled form and when the next morning feels fine. Wrists or shoulders that hurt mean going back a level.
+**How long:** no trial has measured adults learning a handstand. Coaches commonly report many months to a couple of years from zero to a steady freestanding hold, with near-daily practice. That is why it gets a few minutes every morning instead of one long session a week. The first six levels stay on the floor or low on the wall, so a beginner starts where the shoulders and wrists can carry the weight. The time in the morning block is a limit, not a hold: a level asks for 3 holds of 20–60 s with 30 s of rest between them, 3–6 min in all. Move up only when all the holds are done with a straight body and the next morning feels fine. Wrists or shoulders that hurt mean going back a level.
 
 ### 7.5 Row
 
@@ -502,8 +522,8 @@ shins and strains the calves, and a criss-cross trips (D-056).
 
 ### 7.13 Splits
 
-The splits have no levels. Progress in the supported split itself: hold it for 60 s, later 2 × 60 s, and lower the supports (thick books, then thinner,
-then none).
+The splits have no levels. The hold times and the chair support are fixed (D-086); progress comes by itself, as each
+hold slides a little lower until the stretch is 5–7 out of 10.
 
 ---
 
@@ -513,7 +533,7 @@ then none).
 
 - **Monday to Sunday:** the morning block, and each main session at half volume, to learn the movements. Half volume
   means half the sets (rounded up), half the run or rope minutes and half the interval repeats, all at an easy effort,
-  with every ladder at level 1 (*our rule*). If running is new, walk briskly instead of running.
+  with every ladder at level 1 (*our rule*). Running starts at the run–walk ladder's first level, R1.
 
 **Starting levels from the start questions**
 
@@ -521,12 +541,12 @@ Five questions are asked when the plan starts (D-069); each answer starts a ladd
 
 | Question | Rule |
 |---|---|
-| Floor push-ups in a row | 0–4 → Push 1; 5–14 → 2; 15–29 → 3; 30 or more → 4 |
+| Floor push-ups in a row | 0–14 → Push 2; 15–29 → 3; 30 or more → 4 |
 | An easy run without stopping | Not yet → R1; about 10 min → R4; 30 min or more → R8 |
 | One leg for 30 s, eyes open, each leg | Yes → Ba2 |
 | A chest-to-wall handstand for 30 s | Yes → H8 |
-| Lifting weights at least twice a week for 3 months or more | Yes → Squat 2, Bridge 2, Row P2, Back extension 2 |
-| Everything else | Level 1, to learn the form; the check-ins move it (§7) |
+| Lifting weights at least twice a week for 3 months or more | Yes → Squat 3, Bridge 3, Row P3, Back extension 3 |
+| Everything else | Squat, Bridge, Push, Row and Back extension at level 2 (their level 1 was too easy, D-091); every other ladder at level 1, to learn the form; the check-ins move it (§7) |
 
 ### Block 1 (Weeks 1–4): ramp
 
@@ -698,21 +718,22 @@ A level counts once it is reached, even after a step back (D-067).
 | Situation | What to do (*our rule*) |
 |---|---|
 | A busy day | A Shell day: the morning block only |
-| Travel without dumbbells | Squat and bridge ladders use one leg and slow tempo; rows use a filled backpack; run outside; the rope travels |
+| Travel without dumbbells | Do not substitute other exercises. Skip a strength session when its prescribed equipment is unavailable, then continue with the next fixed day |
 | A missed week | Resume at the same levels, starting each range at its bottom |
-| Two or more weeks off | One level down for a week |
-| Swapping days | Keep a day between strength sessions; no intervals the day before the long run |
-| The full week is too much | Cut in this order: Saturday's run to 45 min; Tuesday's run to a brisk walk; Strength C; split blocks to 3 days each. Never cut the morning block |
-| The dumbbells get too light | One-leg and tempo levels first; then a loaded backpack (1 litre of water = 1 kg); adjustable dumbbells are a later option, not needed now |
+| Two or more weeks off | The next check-in asks whether to use one level easier; the level changes only after the answer |
+| Week schedule | Keep the fixed weekdays; strength sessions are separated by a day, while running and jumping also load the legs |
+| The full week is too much | Keep the prescribed schedule; use the exercise-level check-ins to request an easier level, and follow the safety rules for pain |
+| The dumbbells get too light | Follow the strength ladders; their harder levels use one-leg work, tempo and then a loaded backpack (1 litre of water = 1 kg). No adjustable dumbbells are prescribed |
 | Weather | §12 |
 
 ---
 
 ## Appendix A. Exercises and their videos
 
-Every exercise the sessions (§6) and the ladders (§7) name, by its well-known name, with one teaching video each
-(D-056). The app shows the name, and a tap plays the video inside the app (D-060); there are no written descriptions. A harder or easier
-variant is a level of its base exercise. Jump rope, running and walking have no video: everyone knows them. 34 exercises since D-083. Each
+Every exercise the sessions (§6) and the ladders (§7) name has one plain-language purpose and, where needed, one
+teaching video (D-087; D-056). The app shows the purpose; a tap on the name plays the video inside the app (D-060).
+A harder or easier variant is a level of its base exercise. Jump rope, running and walking have no video: everyone knows
+them. 35 exercises since D-089. Each
 video was chosen by looking at its frames (YouTube's storyboard, stills through the whole video) with its title,
 channel and length: the frames had to show the movement as the plan does it, with the plan's equipment. A health body
 or physiotherapist came first, then an established coach or professional body. The link text is the video's title and
@@ -720,59 +741,60 @@ channel as YouTube gives them; the list with its check date is in `src/data/vide
 
 ### Spine and posture
 
-| Exercise | Video |
-|---|---|
-| Cat–camel | [Cat & Camel (Royal Free London NHS Foundation Trust)](https://www.youtube.com/watch?v=JJkjIKlimW8) |
-| Chin tuck | [NUH Physiotherapy - Chin Tucks (National University Hospital (NUH) Singapore)](https://www.youtube.com/watch?v=LkLed6m3twY) |
-| Wall angel | [Wall Angels (Harris Health)](https://www.youtube.com/watch?v=VdMRN6iTgR8) |
-| Back extension | [How To Do Prone Thoracic Extension - Posture Exercises - Wellen (Wellen)](https://www.youtube.com/watch?v=WJkydq1RVvk) |
-| Half-kneeling hip-flexor stretch | [Back Exercises to Strengthen and Stretch (Half-Kneeling Hip Flexor Stretch) / HSS (Hospital for Special Surgery)](https://www.youtube.com/watch?v=mzPvzMivukw) |
-| Single-leg balance | [Single Leg Stance (balance) (National Stroke Association)](https://www.youtube.com/watch?v=HTVVv4ESgms) |
+| Exercise | Purpose | Video |
+|---|---|---|
+| Cat–camel | Feel it along the whole spine, moving gently: it loosens the back for the day. | [Cat & Camel (Royal Free London NHS Foundation Trust)](https://www.youtube.com/watch?v=JJkjIKlimW8) |
+| Chin tuck | Feel it in the deep muscles at the front of the neck: they hold the head back over the shoulders. | [NUH Physiotherapy - Chin Tucks (National University Hospital (NUH) Singapore)](https://www.youtube.com/watch?v=LkLed6m3twY) |
+| Wall angel | Feel it between the shoulder blades and in the upper back: it opens the chest for an upright posture. | [Wall Angels (Harris Health)](https://www.youtube.com/watch?v=VdMRN6iTgR8) |
+| Back extension | Feel it in the muscles along the spine, the upper back most: they hold the back straight. | [How To Do Prone Thoracic Extension - Posture Exercises - Wellen (Wellen)](https://www.youtube.com/watch?v=WJkydq1RVvk) |
+| Half-kneeling hip-flexor stretch | Feel the stretch at the front of the back leg's hip: it undoes sitting and opens the front split. | [Back Exercises to Strengthen and Stretch (Half-Kneeling Hip Flexor Stretch) / HSS (Hospital for Special Surgery)](https://www.youtube.com/watch?v=mzPvzMivukw) |
+| Single-leg balance | Feel it in the foot, the ankle and the side of the hip of the standing leg: balance that prevents falls. | [Single Leg Stance (balance) (National Stroke Association)](https://www.youtube.com/watch?v=HTVVv4ESgms) |
 
 ### Wrists and handstand
 
-| Exercise | Video |
-|---|---|
-| Wrist warm-up | [Daily Wrist Warm Up // Wrist Stretching Routine (Tom Morrison)](https://www.youtube.com/watch?v=TG6LePq5auc) |
-| Downward dog | [Handstand Prep - Pike Hold (Lance Goyke)](https://www.youtube.com/watch?v=exlk6d6BhKc) |
-| L-shape handstand | [Handstand Tutorial - L-Shape Exercise Using a Wall (Yoga with Kassandra)](https://www.youtube.com/watch?v=kShJnmKMaVc) |
-| Wall walk | [The Wall Walk (CrossFit)](https://www.youtube.com/watch?v=2TnX8j29tRY) |
-| Chest-to-wall handstand | [3 Ways to get into a Chest-To-Wall Handstand (Yuri Marmerstein)](https://www.youtube.com/watch?v=fj6lKSg5bSM) |
-| Handstand kick-up | [HANDSTAND KICK UP TUTORIAL All the Levels! Wall to Freestanding (Paul Twyman)](https://www.youtube.com/watch?v=Z1BEEzg5L6Q) |
-| Freestanding handstand | [Handstand Progression for Perfect Freestanding Handstands (GMB Fitness (Praxis))](https://www.youtube.com/watch?v=d6_lcWtQDxw) |
-| Pike push-up hold | [How to do a Pike Push-Up (National Academy of Sports Medicine (NASM))](https://www.youtube.com/watch?v=XckEEwa1BPI) |
+| Exercise | Purpose | Video |
+|---|---|---|
+| Wrist warm-up | Feel it in the wrists and forearms: it readies them to carry body weight. | [Daily Wrist Warm Up // Wrist Stretching Routine (Tom Morrison)](https://www.youtube.com/watch?v=TG6LePq5auc) |
+| High plank | Feel it in the shoulders, chest and abdominals, arms straight: the straight body line a handstand stands on. | [How to do a Straight-Arm Plank  / Proper Form & Technique / NASM (National Academy of Sports Medicine (NASM))](https://www.youtube.com/watch?v=MDxfAuBbHHA) |
+| Downward dog | Feel it in the shoulders and the backs of the legs: the arms-overhead pike line of the handstand. | [Handstand Prep - Pike Hold (Lance Goyke)](https://www.youtube.com/watch?v=exlk6d6BhKc) |
+| L-shape handstand | Feel it in the shoulders and triceps, hips over the hands: carrying body weight upside down. | [Handstand Tutorial - L-Shape Exercise Using a Wall (Yoga with Kassandra)](https://www.youtube.com/watch?v=kShJnmKMaVc) |
+| Wall walk | Feel it in the shoulders, triceps and abdominals: moving toward a handstand under control. | [The Wall Walk (CrossFit)](https://www.youtube.com/watch?v=2TnX8j29tRY) |
+| Chest-to-wall handstand | Feel it in the shoulders, abdominals and glutes: the straight handstand line. | [3 Ways to get into a Chest-To-Wall Handstand (Yuri Marmerstein)](https://www.youtube.com/watch?v=fj6lKSg5bSM) |
+| Handstand kick-up | Feel it in the shoulders and the kicking leg's hip: getting into a handstand, and safely out of it. | [HANDSTAND KICK UP TUTORIAL All the Levels! Wall to Freestanding (Paul Twyman)](https://www.youtube.com/watch?v=Z1BEEzg5L6Q) |
+| Freestanding handstand | Feel it in the fingers, wrists and shoulders: balancing without the wall. | [Handstand Progression for Perfect Freestanding Handstands (GMB Fitness (Praxis))](https://www.youtube.com/watch?v=d6_lcWtQDxw) |
+| Pike push-up hold | Feel it in the shoulders and triceps: the overhead pressing strength a handstand stands on. | [How to do a Pike Push-Up (National Academy of Sports Medicine (NASM))](https://www.youtube.com/watch?v=XckEEwa1BPI) |
 
 ### Strength
 
-| Exercise | Video |
-|---|---|
-| Goblet squat | [How to do a Goblet Squat  / Proper Form & Technique / NASM (National Academy of Sports Medicine (NASM))](https://www.youtube.com/watch?v=nfX7IFK9UNI) |
-| Split squat | [U.S. Marine Corps Fitness - Dumbbell Split Squat (U.S. Forces Fitness)](https://www.youtube.com/watch?v=SX7BtPh_pL0) |
-| Push-up | [How to work up to a full pushup progression (WeShape)](https://www.youtube.com/watch?v=tf3VNkmzHq0) |
-| One-arm dumbbell row | [How to do a Supported Bent-Over Dumbbell Row (National Academy of Sports Medicine (NASM))](https://www.youtube.com/watch?v=DmUX88nWClo) |
-| Glute bridge | [How to Do a Glute Bridge Exercise: A Guide from Physical Therapists (Hinge Health)](https://www.youtube.com/watch?v=PhTDzR0TpZs) |
-| Farmer's carry | [The Dumbbell Farmers Carry (CrossFit)](https://www.youtube.com/watch?v=p5MNNosenJc) |
-| Side plank | [Complete Physio – 16: Simple Side Plank with Progressions (Complete Physio)](https://www.youtube.com/watch?v=FwbhtRs8uj4) |
-| Single-leg calf raise | [Single Leg Calf Raise Off Step (John Kahl PT DPT SCS CSCS)](https://www.youtube.com/watch?v=NVMrM-e8eoY) |
-| Forearm plank | [Core Exercise: Plank (Children's Hospital Colorado)](https://www.youtube.com/watch?v=pvIjsG5Svck) |
-| Hollow body hold | [Hollow Body Hold Progression - Gymnastic Core Stability Exercise (GMB Fitness (Praxis))](https://www.youtube.com/watch?v=LlDNef_Ztsc) |
+| Exercise | Purpose | Video |
+|---|---|---|
+| Goblet squat | Feel it in the front of the thighs and the glutes: getting up from a chair and climbing stairs. | [How to do a Goblet Squat  / Proper Form & Technique / NASM (National Academy of Sports Medicine (NASM))](https://www.youtube.com/watch?v=nfX7IFK9UNI) |
+| Split squat | Feel it in the front leg's thigh and glute: one leg at a time, as in climbing and getting up off the floor. | [U.S. Marine Corps Fitness - Dumbbell Split Squat (U.S. Forces Fitness)](https://www.youtube.com/watch?v=SX7BtPh_pL0) |
+| Push-up | Feel it in the chest, the front of the shoulders and the triceps, the body in one line: pushing strength. | [How to work up to a full pushup progression (WeShape)](https://www.youtube.com/watch?v=tf3VNkmzHq0) |
+| One-arm dumbbell row | Feel it between the shoulder blades and along the side of the back: it pulls the shoulders back. | [How to do a Supported Bent-Over Dumbbell Row (National Academy of Sports Medicine (NASM))](https://www.youtube.com/watch?v=DmUX88nWClo) |
+| Glute bridge | Feel it in the glutes and the backs of the thighs, not the lower back: hip strength for walking and lifting. | [How to Do a Glute Bridge Exercise: A Guide from Physical Therapists (Hinge Health)](https://www.youtube.com/watch?v=PhTDzR0TpZs) |
+| Farmer's carry | Feel it in the grip, forearms, shoulders and trunk, standing tall: carrying heavy things. | [The Dumbbell Farmers Carry (CrossFit)](https://www.youtube.com/watch?v=p5MNNosenJc) |
+| Side plank | Feel it along the side of the trunk and the outer hip: it keeps the body steady sideways. | [Complete Physio – 16: Simple Side Plank with Progressions (Complete Physio)](https://www.youtube.com/watch?v=FwbhtRs8uj4) |
+| Single-leg calf raise | Feel it in the calf and the Achilles tendon: the spring in running and jumping. | [Single Leg Calf Raise Off Step (John Kahl PT DPT SCS CSCS)](https://www.youtube.com/watch?v=NVMrM-e8eoY) |
+| Forearm plank | Feel it in the abdominals, the body straight from head to heels: a trunk that holds the back steady. | [Core Exercise: Plank (Children's Hospital Colorado)](https://www.youtube.com/watch?v=pvIjsG5Svck) |
+| Hollow body hold | Feel it in the abdominals, the lower back flat on the floor: the body tension a handstand needs. | [Hollow Body Hold Progression - Gymnastic Core Stability Exercise (GMB Fitness (Praxis))](https://www.youtube.com/watch?v=LlDNef_Ztsc) |
 
 ### Jumps, rope, running and walking
 
-| Exercise | Video |
-|---|---|
-| Jump and reach | [Reach Jumps - HASfit Plyometric Exercises - Jumping Exercises - Plyometric Training (HASfit)](https://www.youtube.com/watch?v=iq-YN1MFkfo) |
-| Jump rope | None: everyone knows it |
-| Run | None: everyone knows it |
-| Walk | None: everyone knows it |
+| Exercise | Purpose | Video |
+|---|---|---|
+| Jump and reach | Feel it in the thighs, glutes and calves, landing softly: leg power, and landings that load the bones. | [Reach Jumps - HASfit Plyometric Exercises - Jumping Exercises - Plyometric Training (HASfit)](https://www.youtube.com/watch?v=iq-YN1MFkfo) |
+| Jump rope | Feel it in the calves and ankles, light on the balls of the feet: rhythm, light impacts and the heart. | None: everyone knows it |
+| Run | Feel it in the heart and lungs, at a pace you can still talk at: aerobic endurance. | None: everyone knows it |
+| Walk | Feel it in the heart and lungs, at a pace that warms you: easy aerobic work. | None: everyone knows it |
 
 ### Splits and flexibility
 
-| Exercise | Video |
-|---|---|
-| World's greatest stretch | [The World's Greatest Stretch (Mobility Exercise) by Squat University (Squat University)](https://www.youtube.com/watch?v=-CiWQ2IvY34) |
-| Half split | [Half Split (Ardha Hanumansana) For Hamstring Stretch with Dr. Jenn of Root To Rise PT (Jenn Gelfand ~ Root To Rise PT)](https://www.youtube.com/watch?v=gTjRgU8M_B0) |
-| Front split (on blocks) | [How to get your Front Splits / Blocks & Slider edition (Hip Pilates Method)](https://www.youtube.com/watch?v=qWN7irIeWSc) |
-| Pancake stretch | [Pancake Straddle Stretch (Tom Morrison)](https://www.youtube.com/watch?v=mVisirHzJqk) |
-| Middle split (on blocks) | [Begin Your Middle Split Journey! (FOLLOW ALONG) #BIG5FLEX (Tom Merrick)](https://www.youtube.com/watch?v=GSwx0yGxtPk) |
-| Deep squat | [How to Do a Deep Squat According to Physical Therapists (Hinge Health)](https://www.youtube.com/watch?v=IHApHfNA2Ag) |
+| Exercise | Purpose | Video |
+|---|---|---|
+| World's greatest stretch | Feel it in the front of the hip, the backs of the legs and the upper back: one movement warms them all. | [The World's Greatest Stretch (Mobility Exercise) by Squat University (Squat University)](https://www.youtube.com/watch?v=-CiWQ2IvY34) |
+| Half split | Feel the stretch in the back of the front leg's thigh: the hamstring length of the front split. | [Half Split (Ardha Hanumansana) For Hamstring Stretch with Dr. Jenn of Root To Rise PT (Jenn Gelfand ~ Root To Rise PT)](https://www.youtube.com/watch?v=gTjRgU8M_B0) |
+| Supported front split | Feel the stretch in the front leg's hamstring and the back leg's hip: the front split itself, supported. | [How to get your Front Splits / Blocks & Slider edition (Hip Pilates Method)](https://www.youtube.com/watch?v=qWN7irIeWSc) |
+| Pancake stretch | Feel the stretch in the inner thighs and the backs of the legs: the range of the side split. | [Pancake Straddle Stretch (Tom Morrison)](https://www.youtube.com/watch?v=mVisirHzJqk) |
+| Supported side split | Feel the stretch in the inner thighs: the side split itself, supported. | [Begin Your Middle Split Journey! (FOLLOW ALONG) #BIG5FLEX (Tom Merrick)](https://www.youtube.com/watch?v=GSwx0yGxtPk) |
+| Deep squat | Feel the stretch in the hips, groin and ankles: a deep squat held with ease. | [How to Do a Deep Squat According to Physical Therapists (Hinge Health)](https://www.youtube.com/watch?v=IHApHfNA2Ag) |

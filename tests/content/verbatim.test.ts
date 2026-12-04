@@ -13,8 +13,6 @@ const doc = readRepoFile('docs/2-exercise-plan.md')
 /** Texts the data writes itself, each with its reason. */
 const COMPOSED: Record<string, string> = {
   // The first letter is capitalised where the data starts a sentence the plan starts after a colon.
-  'Runners had a 30% lower risk of death and about 3 years more life expectancy, and 5–10 slow minutes a day was enough [lee2014]. Any running, even once a week, went with 27% lower risk [pedisic2020]. Easy running builds the base without the cost of hard running.':
-    'capitalised',
   'With total work matched, the interval groups raised VO2max more than steady running did; the 4 × 4 gave +7.2% in 8 weeks [helgerud2007]. Low aerobic fitness carried as much risk of death as smoking, diabetes or coronary disease, or more [mandsager2018]. Older adults doing intervals twice a week for five years showed a trend to lower mortality, not a proven effect [stensvold2020].':
     'capitalised',
   'Winter sun at southern Canadian latitudes makes none. On cloudless days, skin made no previtamin D3 from November through February at 42° N, and from October through March at 52° N [webb1988]. In the rest of the year the sun does make it. Vitamin D intake is nutrition, which is outside this app; that is a question for a doctor.':
@@ -24,8 +22,6 @@ const COMPOSED: Record<string, string> = {
   'Keep the upper back straight; avoid deep forward bending under load [ros2022]. The plan has no lift that bends forward under load.':
     'capitalised',
   'After a spine fracture, impact only up to brisk walking [ros2022].': 'capitalised',
-  'Long easy run (or run–walk, or a hike) in daylight. It starts at 30–45 min in Block 1 and grows by at most 10% a week (our rule), to 60–75 min in year 1 and up to 90 min later.':
-    'drops ", after 5 min of brisk walking": the walk is its own step',
   // Doses the plan gives in running text, not in a table cell.
   '30–45 min in Block 1, growing by at most 10% a week': 'from §6.8 running text',
   'An easy walk': 'capitalised from §5',
@@ -36,13 +32,13 @@ const COMPOSED: Record<string, string> = {
     'joins §6.9 running text',
   // Notes of ladder tables that join the lines under a table.
   // D-056: notes the data writes for the new indoor walk, plyometrics and handstand track.
-  'Indoor version (rain, ice, storm, dangerous footing): walk briskly in circles around a room, longer than the run because walking is easier (our rule).':
-    'the §6.6 bullet without its dose',
   'Indoor version (rain, ice, storm, dangerous footing): walk briskly in circles around a room. At most 60 min; the long run waits for the next safe Saturday (our rule).':
     'the §6.8 bullet without its dose and its order',
+  'Indoors on the rope, using the alternate-foot running step. Outdoors in good weather, run the same intervals, uphill if possible. Bounce easily between indoor efforts; walk between outdoor efforts.':
+    'the §6.7 where and recovery instructions',
+  'Indoor version (rain, ice, storm, dangerous footing): walk briskly in circles around a room.':
+    'the §6.6 bullet without its dose',
   'Plyometrics, while fresh: jump and reach, landing softly on both feet': 'the §6.7 bullet without its dose',
-  'Indoors on the rope, using the alternate-foot running step and high knees. Outdoors in good weather, run the same intervals, uphill if possible. The easy parts are an easy bounce or a walk.':
-    'capitalised',
   'Static stretching at least 5 days a week was the pattern that improved range of motion. Weekly time and frequency mattered, not the length of one session [thomas2018]. Strength training improved range of motion as much as stretching did [afonso2021], which is why the wide goblet squats, bridges and hip thrusts are in the strength days.':
     'capitalised',
 }

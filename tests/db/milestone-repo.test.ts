@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { awardMilestones, getEarnedMilestones } from '@/lib/milestone-repo'
-import { getLevels, resetDbForTests, setLevel, startPlan, updateDay } from '@/lib/repo'
+import { getLevels, raiseToStartLevels, resetDbForTests, setLevel, startPlan, updateDay } from '@/lib/repo'
 
 // Week 0 begins on Monday 23 November 2026; Week 1 on 30 November.
 const WEEK0 = '2026-11-23'
@@ -28,6 +28,33 @@ describe('starting the plan (D-067: no test)', () => {
     expect((await getLevels()).size).toBe(0)
     await startPlan(WEEK0, { runMin: 5 })
     expect((await getLevels()).get('run')?.level).toBe(1)
+  })
+})
+
+describe('the strength floor for a plan started before it (D-091)', () => {
+  it('raises an untouched level-1 strength ladder to level 2 once, and leaves a check-in answer alone', async () => {
+    await startPlan(WEEK0)
+    // A plan from before D-091: the start wrote push at level 1, and a check-in eased the row back to P1.
+    await setLevel('push', 1, '2026-11-30')
+    await setLevel('row', 2, '2026-11-30')
+    await setLevel('row', 1, '2026-12-14')
+    await raiseToStartLevels('2026-12-05')
+    let levels = await getLevels()
+    expect(levels.get('push')).toMatchObject({ level: 2, since: '2026-12-05' })
+    expect(levels.get('row')?.level).toBe(1)
+    // A ladder with no record reads its floor without a write.
+    expect(levels.has('squat')).toBe(false)
+    // Idempotent: a second run, or the same records synced back, changes nothing.
+    const before = levels.get('push')?.updatedAt
+    await raiseToStartLevels('2026-12-06')
+    levels = await getLevels()
+    expect(levels.get('push')?.updatedAt).toBe(before)
+    expect(levels.get('push')?.history).toHaveLength(2)
+  })
+
+  it('does nothing before a plan starts', async () => {
+    await raiseToStartLevels('2026-12-05')
+    expect((await getLevels()).size).toBe(0)
   })
 })
 

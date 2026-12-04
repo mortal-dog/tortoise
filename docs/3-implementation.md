@@ -159,7 +159,7 @@ encoding choices where the plan left a gap are D-038.
 - Edge-case tests:
   - dates: daylight-saving changes, year ends, 29 February, Week 0;
   - local calendar dates rather than UTC instants;
-  - the streak: one missed day, two in a row, paused days between two missed days, the days before Week 0;
+  - the streak: one missed day, two in a row, an optional main session (Tuesday's walk), paused days between two missed days, the days before Week 0;
   - performance with a 22,000-day history.
 
 **Done when:** all logic tests pass; the database tests pass on fake-indexeddb, including a migration fixture; and the
@@ -183,7 +183,7 @@ migration and keeps its records; 22,000 days are written and read in one test.
   - the outdoor/indoor switch;
   - banners: light or test week, yesterday, level-up;
   - the day ring and the daylight strip.
-- Week: statuses, swaps with rule warnings, and day detail with editing.
+- Week: fixed session assignments and day detail.
 
 *Since D-057 there is no sick day, no Paused status and no day ring; the day page only shows what was done.*
 
@@ -193,8 +193,8 @@ profile have been reviewed.
 
 **Done (2026-11-22):** `tests/e2e/daily-loop.spec.ts` runs a week of Week 0 with the network off and a fixed clock: a
 full day, a Shell day, a sick day bridged as paused, one missed day bridged, then two missed days ending the run; the
-Week tab's marks and the longest streak match. A second test edits a past day and swaps two days with the rule
-warning. `tests/e2e/screens.spec.ts` takes the screenshots, light and dark. The player's **Start** buttons come with
+Week tab's marks and the longest streak match. The e2e verifies the weekday schedule is fixed and exercises show their
+purpose. `tests/e2e/screens.spec.ts` takes the screenshots, light and dark. The player's **Start** buttons come with
 Phase 4; the Progress, Library and Settings tabs hold only what Phase 3 needs until their phases (D-037).
 
 ### Phase 4 — Session player (L)
@@ -205,7 +205,7 @@ Phase 4; the Progress, Library and Settings tabs hold only what Phase 3 needs un
   stages applied.
 - Step kinds: reps, hold, interval, timed, stretch.
 - Timers based on timestamps, so they catch up after the app returns from the background.
-- Ten-second preparation countdowns for every timeline lead-in and timed jump-rope warm-up; the rope starts automatically.
+- Ten-second preparation after every Start that starts a timer, then the timer runs by itself; 10-s side changes (D-084, D-092).
 - Sound: audio unlocked on Start; tones; spoken cues, on until switched off, reading every countdown (D-072).
 - Screen: the wake lock, held by the root layout whenever the app is open (D-050), with a looping silent video as a
   fallback (D-072).

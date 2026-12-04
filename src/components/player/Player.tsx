@@ -212,9 +212,14 @@ function Intro({ units, onStart }: { units: Unit[]; onStart: () => void }) {
     <div className="space-y-3">
       <ol className="space-y-1">
         {units.map((u) => (
-          <li key={u.id} className="flex justify-between gap-3 border-b border-line py-2 text-sm">
-            <span className="font-semibold">{u.exercise.title}</span>
-            <span className="shrink-0 text-primary-strong">{u.target}</span>
+          <li key={u.id} className="border-b border-line py-2 text-sm">
+            <div className="flex justify-between gap-3">
+              <span className="font-semibold">{u.exercise.title}</span>
+              <span className="shrink-0 text-primary-strong">{u.target}</span>
+            </div>
+            <p className="mt-1 text-primary-strong" data-testid="exercise-purpose">
+              {u.exercise.purpose}
+            </p>
           </li>
         ))}
       </ol>
@@ -246,6 +251,9 @@ function UnitView({ unit, children }: { unit: Unit; children: React.ReactNode })
         </h2>
         <p className="text-sm">
           <ExerciseLink name={exercise.name} url={exercise.videoUrl} />
+        </p>
+        <p className="mt-1 text-sm text-primary-strong" data-testid="exercise-purpose">
+          {exercise.purpose}
         </p>
         <p className="mt-1 font-semibold text-lg text-primary" data-testid="unit-target">
           {unit.target}
@@ -292,7 +300,7 @@ function Summary({
       })
     }
     // A step counts as done when its unit was finished, not skipped.
-    const steps = [...new Set(done.filter((d) => !d.skipped).flatMap((d) => d.unit.stepIds))]
+    const steps = [...new Set(done.filter((d) => !d.skipped).map((d) => d.unit.exercise.stepId))]
     const km = Number(distance.replace(',', '.'))
     await savePlayedSession({
       date,

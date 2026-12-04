@@ -29,6 +29,12 @@ describe('day status (design §5.2)', () => {
   it('has no status before Week 0', () => {
     expect(dayStatus(full, '2026-11-22', '2026-11-30', W0)).toBe('none')
   })
+
+  it('counts the morning block as the full requirement on a planned rest day', () => {
+    expect(dayStatus(shell, '2026-11-24', '2026-11-30', W0, false)).toBe('full')
+    expect(dayStatus(undefined, '2026-11-24', '2026-11-30', W0, false)).toBe('missed')
+    expect(dayStatus(mainOnly, '2026-11-24', '2026-11-30', W0, false)).toBe('shell')
+  })
 })
 
 /** Builds a status function from a string, one character a day from Week 0: F full, S shell, M missed. */

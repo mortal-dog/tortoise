@@ -108,7 +108,10 @@ test('Strength A runs one exercise at a time with the rest timer, and saves the 
   await expect(page.getByRole('button', { name: 'Too easy' })).toHaveCount(0)
 
   // A1 then A2: complete every set of one exercise before moving to the next.
-  await expect(page.getByTestId('unit-title')).toHaveText('Squat · L1')
+  await expect(page.getByTestId('unit-title')).toHaveText('Squat · L2')
+  await expect(page.getByTestId('exercise-purpose')).toHaveText(
+    'Feel it in the front of the thighs and the glutes: getting up from a chair and climbing stairs.',
+  )
   await expect(page.getByRole('button', { name: 'More reps' })).toHaveCount(0)
   for (let set = 1; set <= 3; set++) {
     await expect(page.getByTestId('set-count')).toContainText(`Set ${set} of 3`)
@@ -119,7 +122,7 @@ test('Strength A runs one exercise at a time with the rest timer, and saves the 
       await expect(page.getByTestId('rest')).toHaveCount(0)
     }
   }
-  await expect(page.getByTestId('unit-title')).toHaveText('Push · L1')
+  await expect(page.getByTestId('unit-title')).toHaveText('Push · L2')
   for (let set = 1; set <= 3; set++) {
     await expect(page.getByTestId('set-count')).toContainText(`Set ${set} of 3`)
     await page.getByRole('button', { name: 'Set done' }).click()
@@ -165,9 +168,9 @@ test('Strength A runs one exercise at a time with the rest timer, and saves the 
         }
       }),
   )
-  expect(level).toMatchObject({ level: 2, askedAt: '2026-12-28' })
+  expect(level).toMatchObject({ level: 3, askedAt: '2026-12-28' })
   await page.reload()
-  await expect(page.getByTestId('card-main')).toContainText('Push L2')
+  await expect(page.getByTestId('card-main')).toContainText('Push L3')
 })
 
 test('the 4 × 4 runs from timestamps through work and rest, and catches up after a jump', async ({

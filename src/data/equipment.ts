@@ -9,10 +9,4 @@ export const EQUIPMENT: readonly string[] = [
 ]
 
 /** Already at home: no need to buy. */
-export const HOUSEHOLD: readonly string[] = [
-  'a wall',
-  'a chair',
-  'a sofa',
-  'a few thick books (supports in the splits)',
-  'a stair or a thick book (calf raises)',
-]
+export const HOUSEHOLD: readonly string[] = ['a wall', 'a chair', 'a sofa', 'a stair (calf raises)']

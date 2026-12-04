@@ -15,7 +15,7 @@ import { useLive } from '@/lib/live'
 import { minutesText, sessionOf, sessionSummary, splitKind, stepsFor } from '@/lib/plan-view'
 import { clearProgress, progressFor, pruneProgress } from '@/lib/play-progress'
 import { type DayRecord, type LevelRecord, nowIso, type Variant } from '@/lib/records'
-import { getLevels, getOverride, type Slot, updateDay } from '@/lib/repo'
+import { getLevels, raiseToStartLevels, type Slot, updateDay } from '@/lib/repo'
 import { type History, planDayOf, useHistory, useSettings, useToday } from '@/lib/use-app'
 
 export const Route = createFileRoute('/')({
@@ -69,13 +69,14 @@ interface TodayProps {
 
 function TodayPlan({ startDate, history, t }: TodayProps) {
   const pd = planDayOf(startDate, t)
-  const override = useLive(() => getOverride(pd.monday), [pd.monday])
   const levels = useLive(getLevels, []) ?? new Map<string, LevelRecord>()
-  const tmpl = dayTemplate(pd, plan.week, override?.swaps ?? [])
+  const tmpl = dayTemplate(pd, plan.week)
   const day = history.days.get(t)
   const [variantChoice, setVariantChoice] = useState<Variant | null>(null)
   // Sessions left on earlier days are no longer offered (D-078).
   useEffect(() => pruneProgress(t), [t])
+  // A plan started before D-091 moves its untouched level-1 strength ladders up to level 2, once.
+  useEffect(() => void raiseToStartLevels(t), [t])
   if (!tmpl) return null
 
   const morning = sessionOf(tmpl.morning)
@@ -132,7 +133,7 @@ function TodayPlan({ startDate, history, t }: TodayProps) {
       {!(folded && !mainDone) && (
         <PlanCard
           testId="card-main"
-          title={main.name}
+          title={tmpl.mainOptional ? `${main.name} · optional` : main.name}
           when={dayTimes.main}
           minutes={minutesText(sessionMinutes(main, pd, variant))}
           lines={[sessionSummary(main, variant, levels, pd).join(' · ')]}
@@ -165,7 +166,7 @@ function TodayPlan({ startDate, history, t }: TodayProps) {
 
       {folded && (!mainDone || (split && !splitDone)) ? (
         <Card>
-          <p>Shell day: the open cards are folded.</p>
+          <p>{tmpl.mainOptional ? 'Walk skipped' : 'Shell day'}: the open cards are folded.</p>
           <Button
             variant="quiet"
             className="mt-2"
@@ -179,7 +180,7 @@ function TodayPlan({ startDate, history, t }: TodayProps) {
           <Card className="flex items-center justify-between gap-3">
             <span className="text-sm">Short on time?</span>
             <Button variant="quiet" onClick={() => void updateDay(t, (d) => ({ ...d, folded: true }))}>
-              Make it a Shell day
+              {tmpl.mainOptional ? 'Skip the walk' : 'Make it a Shell day'}
             </Button>
           </Card>
         )

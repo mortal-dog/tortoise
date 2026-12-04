@@ -14,7 +14,7 @@ import { startRules } from './start-rules'
 import { week } from './week'
 
 export const planInput: PlanInput = {
-  version: '2026-11-21',
+  version: '2026-12-04',
   sources,
   exercises,
   ladders,

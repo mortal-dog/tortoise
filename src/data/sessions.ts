@@ -4,12 +4,13 @@
 // so every session carries `ourRule`.
 //
 // `minutes` is the session's total as a range, warm-up included (design §7):
-// - strength days: the 5-min warm-up and about 30 min of work;
-// - Tuesday: 5 min of walking, 30–40 min of running and 3 min of walking;
+// - Strength A: the 5-min warm-up and about 35 min of work; Strength B: an upper-body warm-up and
+//   about 25 min of work; Strength C: the same warm-up and about 20 min;
+// - Tuesday: 30–45 min of brisk walking, optional for the day's status (D-090);
 // - Thursday: the 8-min warm-up, about 3 min of jump-and-reach (our rule: the plan gives no time for them), the main set
 //   of the shortest stage (Block 2, 6 × 2 min = 12 min) to the longest (Block 4 on, 4 × 7 min = 28 min) and the 3-min
 //   cool-down;
-// - Saturday: 5 min of walking, the week table's 45–90 min run and 10 min of rows and farmer holds at home;
+// - Saturday: 5 min of walking and the week table's 45–90 min run;
 // - Sunday: the 30-min flexibility session; the walk before it has no length in the plan and is left out.
 // `pillars` share the middle of `minutes` among the four pillars (design §8); the shares are our rule.
 import type { z } from 'zod'
@@ -20,7 +21,7 @@ type StepInput = z.input<typeof Step>
 
 const range = (min: number, max: number = min) => ({ min, max })
 
-/** §6.2: the warm-up before each strength session, 5 min. */
+/** §6.2: Strength A's warm-up, 5 min. */
 const strengthWarmup: StepInput[] = [
   {
     id: 'warmup-rope',
@@ -28,7 +29,7 @@ const strengthWarmup: StepInput[] = [
     exerciseId: 'rope-basics',
     minutes: range(2),
     dose: '2 min',
-    note: 'Easy rope (or jumping jacks)',
+    note: 'Easy jump rope',
     why: 'Raises body temperature; a couple of hundred easy impacts covers the "about 50 moderate impacts on most days" [ros2022]',
     sources: ['ros2022'],
   },
@@ -49,6 +50,26 @@ const strengthWarmup: StepInput[] = [
     dose: '10',
     note: 'Squats with no weight',
     why: 'Knees and hips through their full range',
+  },
+]
+
+/** §6.2: an upper-body warm-up without leg loading, for Strength B and C. */
+const upperWarmup: StepInput[] = [
+  {
+    id: 'warmup-wall-angel',
+    part: 'warmup',
+    exerciseId: 'wall-angel',
+    reps: range(8),
+    dose: '8 slow',
+    why: 'Shoulder blades down and back, arms overhead with the ribs down: the handstand shoulder position',
+  },
+  {
+    id: 'warmup-wrist',
+    part: 'warmup',
+    exerciseId: 'wrist-prep',
+    seconds: range(90),
+    dose: '90 s',
+    why: 'Readies the wrists to carry body weight',
   },
 ]
 
@@ -82,7 +103,7 @@ const frontBlock: StepInput[] = [
     seconds: range(90),
     perSide: true,
     dose: '90 s per side',
-    note: 'Supported front split: hands on chairs or stacked books, slide down until the stretch is 5–7',
+    note: 'Supported front split: hands on chairs, slide down until the stretch is 5–7',
   },
 ]
 
@@ -190,7 +211,7 @@ export const sessions: SessionInput[] = [
         part: 'main',
         ladderId: 'handstand-skill',
         restS: 30,
-        dose: "Your level's work, with rests: up to 6 min",
+        dose: "Your level's holds, with rests: 3–6 min in all",
         note: 'Handstand practice at your level (§7.4)',
         why: 'A skill grows with frequency: little, often, and fresh (our rule)',
         ourRule: true,
@@ -214,8 +235,8 @@ export const sessions: SessionInput[] = [
     name: 'Strength A',
     kind: 'strength',
     section: '6.3',
-    minutes: range(35),
-    pillars: { strength: 30, aerobic: 0, skills: 0, mobility: 5 },
+    minutes: range(40),
+    pillars: { strength: 35, aerobic: 0, skills: 0, mobility: 5 },
     ourRule: true,
     steps: [
       ...strengthWarmup,
@@ -307,6 +328,19 @@ export const sessions: SessionInput[] = [
         note: 'Single-leg calf raise on a step, 3 s down',
         why: 'Calves and Achilles tendons for rope and running',
       },
+      {
+        id: 'c3',
+        label: 'C3',
+        part: 'main',
+        ladderId: 'bridge',
+        sets: 3,
+        reps: range(8, 12),
+        restS: 60,
+        dose: '3 × 8–12',
+        note: 'Bridge (§7.2): glute bridge, then single-leg, then hip thrust',
+        why: 'The hips and the back of the legs, lifting with no forward bend of the back under load [ros2022]',
+        sources: ['ros2022'],
+      },
     ],
   },
   {
@@ -314,27 +348,14 @@ export const sessions: SessionInput[] = [
     name: 'Strength B',
     kind: 'strength',
     section: '6.4',
-    minutes: range(35),
-    pillars: { strength: 30, aerobic: 0, skills: 0, mobility: 5 },
+    minutes: range(30),
+    pillars: { strength: 25, aerobic: 0, skills: 0, mobility: 5 },
     ourRule: true,
     steps: [
-      ...strengthWarmup,
+      ...upperWarmup,
       {
         id: 'a1',
         label: 'A1',
-        part: 'main',
-        ladderId: 'bridge',
-        sets: 3,
-        reps: range(8, 12),
-        restS: 75,
-        dose: '3 × 8–12',
-        note: 'Bridge (§7.2): glute bridge, then single-leg, then hip thrust',
-        why: 'The hips and the back of the legs, lifting with no forward bend of the back under load [ros2022]',
-        sources: ['ros2022'],
-      },
-      {
-        id: 'a2',
-        label: 'A2',
         part: 'main',
         ladderId: 'handstand-strength',
         sets: 3,
@@ -347,23 +368,11 @@ export const sessions: SessionInput[] = [
         id: 'b1',
         label: 'B1',
         part: 'main',
-        ladderId: 'squat',
-        sets: 3,
-        reps: range(8, 12),
-        restS: 60,
-        dose: '3 × 8–12',
-        note: 'Squat (§7.1): the second leg day, at your level',
-        why: 'Legs twice a week: getting up, carrying and climbing stairs for life',
-      },
-      {
-        id: 'b2',
-        label: 'B2',
-        part: 'main',
         ladderId: 'row',
         sets: 3,
         reps: range(8, 12),
-        perSide: true,
         restS: 60,
+        perSide: true,
         dose: '3 × 8–12 per side',
         note: 'Row (§7.5): one-arm dumbbell row, hand and knee on a chair',
         why: 'The second pulling day',
@@ -377,9 +386,22 @@ export const sessions: SessionInput[] = [
         seconds: range(45, 60),
         restS: 60,
         dose: '3 × 45–60 s',
-        note: 'Farmer carry or hold, both dumbbells',
+        note: 'Farmer carry, both dumbbells',
         why: 'Grip: each 5 kg less grip strength went with a 16% higher death rate [leong2015]',
         sources: ['leong2015'],
+      },
+      {
+        id: 'd',
+        label: 'D',
+        part: 'main',
+        exerciseId: 'forearm-plank',
+        sets: 3,
+        seconds: range(45, 60),
+        restS: 60,
+        dose: '3 × 45–60 s',
+        note: 'Forearm plank',
+        why: 'The classic trunk hold: core work on Monday, Wednesday and Friday, a day apart (our rule)',
+        ourRule: true,
       },
     ],
   },
@@ -388,27 +410,14 @@ export const sessions: SessionInput[] = [
     name: 'Strength C',
     kind: 'strength',
     section: '6.5',
-    minutes: range(35),
-    pillars: { strength: 30, aerobic: 0, skills: 0, mobility: 5 },
+    minutes: range(25),
+    pillars: { strength: 20, aerobic: 0, skills: 0, mobility: 5 },
     ourRule: true,
     steps: [
-      ...strengthWarmup,
+      ...upperWarmup,
       {
         id: 'a1',
         label: 'A1',
-        part: 'main',
-        exerciseId: 'goblet-squat',
-        sets: 3,
-        reps: range(8, 12),
-        restS: 75,
-        dose: '3 × 8–12',
-        note: 'Squat: 10 bodyweight warm-up reps, then wide goblet squat (sumo squat), feet wide and toes out',
-        why: 'Strength training improved range of motion as much as stretching did [afonso2021]; the wide stance works the inner thighs of the side split',
-        sources: ['afonso2021'],
-      },
-      {
-        id: 'a2',
-        label: 'A2',
         part: 'main',
         ladderId: 'push',
         sets: 3,
@@ -416,7 +425,7 @@ export const sessions: SessionInput[] = [
         restS: 75,
         levelOffset: 1,
         dose: '3 × 6–12',
-        note: "Push-up, one variant harder than Monday's, or slower",
+        note: "Push-up, one level harder than Monday's",
         why: 'The second push day',
       },
       {
@@ -433,8 +442,8 @@ export const sessions: SessionInput[] = [
         why: 'The third pulling day',
       },
       {
-        id: 'b2',
-        label: 'B2',
+        id: 'c',
+        label: 'C',
         part: 'main',
         exerciseId: 'side-plank',
         sets: 3,
@@ -449,51 +458,33 @@ export const sessions: SessionInput[] = [
     ],
   },
   {
-    id: 'easy-run',
-    name: 'Easy run',
-    kind: 'run',
+    id: 'brisk-walk',
+    name: 'Brisk walk',
+    kind: 'walk',
     section: '6.6',
-    minutes: range(38, 48),
-    pillars: { strength: 0, aerobic: 43, skills: 0, mobility: 0 },
+    minutes: range(30, 45),
+    pillars: { strength: 0, aerobic: 37.5, skills: 0, mobility: 0 },
     hasVariants: true,
     ourRule: true,
     steps: [
       {
-        id: 'walk-in',
-        part: 'warmup',
-        variant: 'outdoor',
-        exerciseId: 'walk',
-        minutes: range(5),
-        dose: '5 min brisk walk',
-      },
-      {
-        id: 'run',
+        id: 'walk-outdoor',
         part: 'main',
         variant: 'outdoor',
-        ladderId: 'run',
-        minutes: range(30, 40),
-        dose: '30–40 min easy running (talk test)',
-        note: 'Not yet able to run 30 min comfortably: use the run–walk ladder (§7.8) instead.',
-        why: 'Runners had a 30% lower risk of death and about 3 years more life expectancy, and 5–10 slow minutes a day was enough [lee2014]. Any running, even once a week, went with 27% lower risk [pedisic2020]. Easy running builds the base without the cost of hard running.',
-        sources: ['lee2014', 'pedisic2020'],
-      },
-      {
-        id: 'walk-out',
-        part: 'cooldown',
-        variant: 'outdoor',
         exerciseId: 'walk',
-        minutes: range(3),
-        dose: '3 min of walking',
+        minutes: range(30, 45),
+        dose: '30–45 min of brisk walking (talk test)',
+        why: 'An easy aerobic day between the leg days: with the long run, it brings the week toward the 150–300 min of moderate activity a week [bull2020]',
+        sources: ['bull2020'],
       },
       {
-        id: 'indoor-walk',
+        id: 'walk-indoor',
         part: 'main',
         variant: 'indoor',
         exerciseId: 'walk',
-        minutes: range(45, 60),
-        dose: '45–60 min of brisk walking indoors (talk test)',
-        note: 'Indoor version (rain, ice, storm, dangerous footing): walk briskly in circles around a room, longer than the run because walking is easier (our rule).',
-        ourRule: true,
+        minutes: range(30, 45),
+        dose: '30–45 min of brisk walking indoors (talk test)',
+        note: 'Indoor version (rain, ice, storm, dangerous footing): walk briskly in circles around a room.',
       },
     ],
   },
@@ -529,7 +520,8 @@ export const sessions: SessionInput[] = [
         part: 'main',
         intervalStage: true,
         dose: 'The main set, by block (§8)',
-        note: 'Indoors on the rope, using the alternate-foot running step and high knees. Outdoors in good weather, run the same intervals, uphill if possible. The easy parts are an easy bounce or a walk.',
+        purpose: 'Feel it in the heart and lungs, breathing hard in each effort: it raises aerobic fitness.',
+        note: 'Indoors on the rope, using the alternate-foot running step. Outdoors in good weather, run the same intervals, uphill if possible. Bounce easily between indoor efforts; walk between outdoor efforts.',
         why: 'With total work matched, the interval groups raised VO2max more than steady running did; the 4 × 4 gave +7.2% in 8 weeks [helgerud2007]. Low aerobic fitness carried as much risk of death as smoking, diabetes or coronary disease, or more [mandsager2018]. Older adults doing intervals twice a week for five years showed a trend to lower mortality, not a proven effect [stensvold2020].',
         sources: ['helgerud2007', 'mandsager2018', 'stensvold2020'],
       },
@@ -547,8 +539,8 @@ export const sessions: SessionInput[] = [
     name: 'Long outdoor',
     kind: 'long',
     section: '6.8',
-    minutes: range(60, 105),
-    pillars: { strength: 10, aerobic: 72.5, skills: 0, mobility: 0 },
+    minutes: range(50, 95),
+    pillars: { strength: 0, aerobic: 72.5, skills: 0, mobility: 0 },
     hasVariants: true,
     ourRule: true,
     steps: [
@@ -567,7 +559,9 @@ export const sessions: SessionInput[] = [
         ladderId: 'run',
         minutes: range(30, 45),
         dose: '30–45 min in Block 1, growing by at most 10% a week',
-        note: 'Long easy run (or run–walk, or a hike) in daylight. It starts at 30–45 min in Block 1 and grows by at most 10% a week (our rule), to 60–75 min in year 1 and up to 90 min later.',
+        note: 'Long easy run in daylight, after 5 min of brisk walking. Follow the run–walk ladder until continuous running is comfortable.',
+        why: 'Runners had a 30% lower risk of death and about 3 years more life expectancy, and 5–10 slow minutes a day was enough [lee2014]. Any running, even once a week, went with 27% lower risk [pedisic2020].',
+        sources: ['lee2014', 'pedisic2020'],
         ourRule: true,
       },
       {
@@ -579,24 +573,6 @@ export const sessions: SessionInput[] = [
         dose: '45–60 min of brisk walking indoors (talk test)',
         note: 'Indoor version (rain, ice, storm, dangerous footing): walk briskly in circles around a room. At most 60 min; the long run waits for the next safe Saturday (our rule).',
         ourRule: true,
-      },
-      {
-        id: 'home-row',
-        part: 'main',
-        exerciseId: 'one-arm-row',
-        sets: 3,
-        reps: range(10),
-        perSide: true,
-        dose: '3 × 10 one-arm dumbbell rows per side',
-        note: 'At home, 10 min after the run (or the walk)',
-      },
-      {
-        id: 'home-farmer',
-        part: 'main',
-        exerciseId: 'farmer-carry',
-        sets: 2,
-        seconds: range(60),
-        dose: '2 × 60 s farmer holds',
       },
     ],
   },

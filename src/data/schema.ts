@@ -49,6 +49,7 @@ export const Exercise = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
   area: Area,
+  purpose: z.string().min(1),
   unit: z.enum(['reps', 'seconds', 'minutes']),
   /** None only for the everyday movements (exercises.ts NO_VIDEO). */
   video: VideoLink.optional(),
@@ -98,6 +99,8 @@ export const Ladder = z.object({
   kind: z.enum(['reps', 'hold', 'endurance', 'skill']),
   /** Days between two check-ins on this ladder ("one level harder, keep, or one level easier?", D-069). */
   askEveryDays: z.number().int().positive(),
+  /** The lowest level a plan starts at, and the level read while none is stored (D-091: 2 on the strength ladders). */
+  startLevel: z.number().int().positive().default(1),
   /** The plan section, e.g. "7.1". */
   section: z.string(),
   levels: z.array(LadderLevel).min(1),
@@ -130,6 +133,8 @@ export const Step = z
     levelOffset: z.number().int().positive().optional(),
     /** A step for one variant only; steps without it are in both. */
     variant: z.enum(['outdoor', 'indoor']).optional(),
+    /** A purpose for a step that is not represented by a named exercise, such as intervals. */
+    purpose: z.string().min(1).optional(),
     /** A step that starts in a later block (strides from Block 2). */
     fromBlock: z.number().int().positive().optional(),
     /** The dose as the plan's table writes it: "3 × 8–12", "30 s per side". */
@@ -145,7 +150,16 @@ export const Step = z
   )
 export type Step = z.infer<typeof Step>
 
-export const SessionKind = z.enum(['morning', 'strength', 'run', 'intervals', 'long', 'light', 'split'])
+export const SessionKind = z.enum([
+  'morning',
+  'strength',
+  'run',
+  'walk',
+  'intervals',
+  'long',
+  'light',
+  'split',
+])
 export type SessionKind = z.infer<typeof SessionKind>
 
 export const Session = z.object({
@@ -158,7 +172,7 @@ export const Session = z.object({
   minutes: Range,
   /** Planned minutes per pillar for "Done as planned" (design §8); they add up to the middle of `minutes`. */
   pillars: z.record(Pillar, z.number().nonnegative()),
-  /** Run days have an outdoor and an indoor variant. */
+  /** Run and walk days have an outdoor and an indoor variant. */
   hasVariants: z.boolean().default(false),
   steps: z.array(Step).min(1),
   ...evidence,
@@ -168,6 +182,8 @@ export type Session = z.infer<typeof Session>
 export const DayTemplate = z.object({
   morning: z.string(),
   main: z.string(),
+  /** The main session does not count toward the day's status (Tuesday's walk, D-090): the morning block alone is Full. */
+  mainOptional: z.boolean().default(false),
   /** The split block session; null on Sunday, where the split work is inside the Light session. */
   split: z.string().nullable(),
   /** The day's total in the plan's week table (§5), as a range of minutes. */

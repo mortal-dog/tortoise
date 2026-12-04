@@ -29,8 +29,8 @@ are out of scope.
    pause: the app counts what was done, not why not (D-057). ([§5.2](#52-day-status-and-the-tortoise-streak))
 5. **The plan is data.** Sessions, ladders and milestones live in one typed data file built from
    [2-exercise-plan.md](2-exercise-plan.md). Changing the plan means changing data, not screens.
-6. **Show the why.** Every exercise shows one line of why. A tap opens the detail and its sources, and every number names
-   a source in [sources.md](sources.md).
+6. **Show the purpose.** Every exercise shows one plain-language line explaining its purpose. Tapping the exercise name
+   plays its teaching video; any number in the plan names a source in [sources.md](sources.md).
 7. **iPhone first.** Designed within what Safari allows a home-screen web app ([§2](#2-the-iphone-as-a-platform)).
 8. **No grey.** Titles, labels, captions and icons use the text colour or a theme colour; hierarchy comes from size, weight
    and colour. Grey is kept only for a disabled control (the owner's standing rule).
@@ -99,7 +99,8 @@ open full screen above the tabs.
 └────────────────────────────────────────┘
 ```
 
-- **Cards in the order of the day:** morning block, main session, split block. Each card shows when in the day
+- **Cards in the order of the day:** morning block, main session, split block. Tuesday's main card is the brisk walk,
+  titled "optional" (D-090). Each card shows when in the day
   it belongs (plan §4: after waking; lunch to mid-afternoon; right after the main session, in the same sitting, D-052),
   its time, its exercises with their current ladder levels, **Start** (opens the player) and **Done as planned** (one tap). The main
   card includes the session's warm-up.
@@ -153,12 +154,13 @@ open full screen above the tabs.
   | Timed | A run or walk: elapsed time; run–walk steps cue each switch |
   | Stretch | A hold timer per position and side |
 
-- **One exercise per item (D-085):** finish all of its sets before the next exercise; adjacent squat warm-up reps and
-  squat work appear together as one exercise item.
+- **One exercise per item (D-085, D-092):** every step is its own item, and all of its sets are done before the next
+  exercise; two items are never shown as one.
 - **Every countdown is read out (D-072):** its start, its last three seconds ("Three, Two, One", with a tick) and its
   end ("Go", "Stop", "Done"), while spoken cues are on (the default).
-- **Preparation (D-084):** timeline lead-ins last 10 seconds. A timed jump-rope step shows a 10-second Get ready
-  countdown after Start, then begins automatically; preparation can be skipped.
+- **Preparation (D-084, D-092):** every Start that starts a timer is followed by 10 seconds of "Get ready" (timeline
+  lead-ins, timed steps such as the rope, walks and runs, and holds to the maximum); the timer then begins by itself,
+  and the preparation can be skipped. The pause to change sides in a per-side hold is 10 seconds too.
 - **Every rest can be skipped (D-072):** "Skip the rest" between sets, and in a timeline a Skip button on every rest,
   walk, side change and lead-in.
 - **Fixed doses (D-069):** no questions after an exercise and no rep or weight steppers; the session is the plan's.
@@ -167,7 +169,7 @@ open full screen above the tabs.
   the session, the variant, the units' ids and the finished units' results, the start time; never synced). Continue
   comes back to the first unfinished step (a step left half way starts again), leaves the time away out of the
   session's time, and shows the summary again if it was left unsaved. Saving drops it; so does a session rebuilt
-  differently (other levels, a week swap), which starts over.
+  differently (other levels), which starts over.
 - **No lock layer (D-050).** The screen stays on for as long as the app is open, and only the phone's side button locks
   it. There is no pocket lock: on an outdoor run a stray touch in a pocket can tap a button, which the owner accepted.
 - **Summary at the end:** total time and sets; the distance on an outdoor run (for the running badges); and the
@@ -177,12 +179,11 @@ open full screen above the tabs.
 
 ### 3.3 Week
 
-- Seven rows, Monday to Sunday: each shows the main session, the split block, and the day's status colour.
+- Seven rows, Monday to Sunday: each shows the main session (Tuesday's "Brisk walk (optional)"), the split block, and
+  the day's status colour.
 - The week's label: build or light.
-- **Swap days:** pick two days of the week to swap their main sessions; each session takes its split block along. The
-  app warns if the swap breaks a rule (two strength days in a row, intervals the day before the long run).
 - **Tapping any day** opens its page (D-057): each part (morning block, main session, split block) with its exercises,
-  their level and dose, and each exercise's name opening its YouTube video. A day to come shows what to do; on a run
+  their level, dose and purpose, and each exercise's name opening its YouTube video. A day to come shows what to do; on a run
   day it also lists the indoor version (a longer brisk walk). A day that has passed, and today once a part is done,
   marks each exercise done or not done, and a past day with nothing done says so. Tapping an exercise's name plays
   its video in a full-screen sheet inside the app, in YouTube's privacy-enhanced player, loaded only on that tap
@@ -236,7 +237,9 @@ the Tortoise Test button and the At-99 board (D-067).
 - **In the installed app:** pick the Monday on which Week 0 begins: the coming Monday by default, or today on a
   Monday. Week 1 starts seven days later. Five start questions, answered by a tap and preset to the lowest choice,
   set the first levels (push-ups, the easy run, one leg 30 s, a wall handstand 30 s, lifting weights; plan §8,
-  D-069); every other ladder starts at level 1.
+  D-069); every other ladder starts at its floor: level 2 on the strength ladders (squat, bridge, push-up, row, back
+  extension; D-091), level 1 elsewhere. A plan started before D-091 moves each strength ladder still at its start
+  level 1 up to level 2 once; a level a check-in set stays.
 - **Until Week 0 begins:** Today shows the days left. The morning block can be tried; days
   before Week 0 have no status and no streak.
 - The profile is optional.
@@ -252,7 +255,7 @@ the Tortoise Test button and the At-99 board (D-067).
 First run ─ Install card → start Monday and the start questions
 Today ──┬─ Session player (full screen)
         └─ Day detail (yesterday / any past day)
-Week ───── Day detail, swap days
+Week ───── Fixed schedule and day detail
 Progress ─ Numbers, milestones and badges (a badge's card)
 Settings ─ Profile / Units / Google Drive sync / About
 ```
@@ -272,18 +275,20 @@ Settings ─ Profile / Units / Google Drive sync / About
 - **Light-week changes:** strength sets −1 (never below 2); run and rope minutes × 0.7; interval reps halved, rounded up.
   The morning block and the splits are unchanged.
 - **Interval stage:** Block 1 → stage 1, 2 → 2, 3 → 3, 4 onward → the 4 × 4 ([plan §6.7](2-exercise-plan.md#67-intervals--thursday)).
-- **Swaps** live in a per-week override. They never change the template.
+- **Fixed schedule (D-086, D-088, D-090):** each weekday has its planned session; there are no swaps. The indoor and
+  outdoor versions of the walk and run days are the only alternative.
 
 ### 5.2 Day status and the tortoise streak
 
 | Status | Rule | Colour | Mark |
 |---|---|---|---|
-| Full | Morning block and main session both done | Moss green | Filled |
-| Shell | One of the two done. The morning block alone is the planned Shell day; the main session alone counts the same | Shell amber | Half filled |
+| Full | Morning block and main session both done; on Tuesday, whose walk is optional, the morning block alone | Moss green | Filled |
+| Shell | One of the two done (on Tuesday, the walk alone) | Shell amber | Half filled |
 | Missed | Neither done, once the day is over | Brick | Outline |
 | Ahead | A future day, or today while nothing is done yet | Pale beige | Faint fill |
 
 - On Sunday the Light session is the main session.
+- Tuesday's main session, the brisk walk, is optional (D-090): it never makes the day Shell or Missed.
 - The split block does not change the status; it feeds its own counts and milestones.
 - **Tortoise streak:** the number of done days, Full or Shell, in the current run.
   - Count back from today, or from yesterday while today has nothing done.
@@ -312,7 +317,7 @@ Settings ─ Profile / Units / Google Drive sync / About
 | `logs` | a random id, unique across devices; indexes on date and on ladder | date, sessionId, exerciseId, ladderId, level, sets [{seconds}] (reps, kg and feedback no longer written since D-069) |
 | `levels` | ladderId | level, since, history [{level, date}], askedAt, eased (D-069) |
 | `tests` | date of Day 1 | (no screen since D-067; the store keeps any test records taken before) results {rockport {minutes, heartRate, weightKg}, jumpReachCm, farmerS, heightCm, wallCm, sitRise {sit, rise}, oneLeg {openL, openR, closedL, closedR}, pushups, squatHoldS, splits {frontL, frontR, side}, handstand {wallS, freeS}, restingHr}; start answer {runMin} (Week 0 only); computed {vo2max, sitRiseScore} |
-| `overrides` | Monday of the week | swaps [[day, day]] |
+| `overrides` | Monday of the week | legacy swaps from earlier versions; retained in backups but ignored |
 | `milestones` | milestoneId | earnedAt |
 | `photos` | a random id; index on date | (no screen since D-062; the store and its Drive copy keep any photos taken before) date, dataUrl (a JPEG of at most 1280 px), note (optional); added by migration 2 (D-044) |
 | `meta` | `"meta"` | schemaVersion, createdAt, appVersion |
@@ -331,10 +336,10 @@ One typed data module, validated by a schema in the tests and at start-up:
 | Part | Holds |
 |---|---|
 | sources | id, citation, url, finding: mirrors [sources.md](sources.md) |
-| exercises | id, name, area, how, cue, mistake, why (required), sources, video link (optional: url, title, channel, the day it was checked), unit (reps, seconds or minutes) |
-| ladders | id, name, levels [{level, exerciseId, target (sets × reps or seconds, per side), pass rule}] |
-| sessions | id, kind (morning, strength, run, intervals, long, light, split), minutes (in total and per pillar), steps [{ladderId or exerciseId, sets, reps / seconds / minutes, rest}], variants {outdoor, indoor}. A main session's steps begin with its warm-up |
-| week template | Monday–Sunday → {morning, main, split (none on Sunday)} |
+| exercises | id, name, area, purpose, video link (optional: url, title, channel, the day it was checked), unit (reps, seconds or minutes) |
+| ladders | id, name, start level (the floor, D-091), levels [{level, exerciseId, target (sets × reps or seconds, per side), pass rule}] |
+| sessions | id, kind (morning, strength, run, walk, intervals, long, light, split), minutes (in total and per pillar), steps [{ladderId or exerciseId, sets, reps / seconds / minutes, rest, purpose for intervals}], variants {outdoor, indoor}. A main session's steps begin with its warm-up |
+| week template | Monday–Sunday → {morning, main, main optional (Tuesday, D-090), split (none on Sunday)} |
 | block rules | block length, light week, Week 0 and ramp changes, light-week changes, interval stages |
 | milestones | id, name, kind (streak, count, log or level), metric, ladder (for a level), threshold |
 | start rules | the start answer → starting levels |
@@ -399,8 +404,8 @@ and the Today reminder went with D-055.
   badges, REPLACE must be typed. The sync waits until then.
 - **Lineage:** replacing the Drive copy gives it a new `generation`; a device that synced under the old one compares
   again at its next sync (and may ask the same question) instead of merging its old records back in.
-- **No deletions:** records are never deleted while signed in (an undone week swap keeps its record with no swaps), since
-  a deleted record would come back from another device's copy.
+- **No deletions:** records are never deleted while signed in, since a deleted record could come back from another
+  device's copy. Legacy week-swap records are retained but no longer applied (D-086).
 - **Safety:** a phone with no plan and no days never uploads; "Delete all data" forgets the sign-in on the phone and
   leaves the Drive copy.
 - **The card** shows only the last sync's date and time (the owner: "you can just show last sync date time"), an error

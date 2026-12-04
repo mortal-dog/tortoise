@@ -3,7 +3,7 @@
 // the timers work from timestamps (`position`), so they catch up after the app comes back from the background.
 import type { BlockRules, LadderLevel, Range, Repeats, Session, Step } from '@/data/schema'
 import { adjustDose, type PlanDay } from './calendar'
-import { exercisesById, laddersById, stepLevel, stepsFor } from './plan-view'
+import { exercisesById, laddersById, purposeFor, stepLevel, stepsFor } from './plan-view'
 import type { LevelRecord, Variant } from './records'
 
 export type UnitKind = 'reps' | 'hold' | 'interval' | 'timed' | 'stretch'
@@ -22,6 +22,7 @@ export interface UnitExercise {
   title: string
   /** The exercise's teaching video (D-056), opened from its name. */
   videoUrl?: string
+  purpose: string
   note?: string
   /** The working range of a reps step: "8–12". */
   reps?: Range
@@ -45,22 +46,16 @@ export interface Unit {
   kind: UnitKind
   part: Step['part']
   exercise: UnitExercise
-  /** Steps represented by this unit, including a merged warm-up step if present. */
-  stepIds: string[]
   /** The target line: "3 × 8–12", "30 s per side", "8 × (1 min run, 2 min walk)". */
   target: string
   sets: number
   perSide: boolean
   /** Rest after each set, in seconds. */
   restS: number
-  /** A bodyweight warm-up set included before the working sets of the same exercise. */
-  warmupReps?: number
   /** A hold or stretch: seconds per set and side. Undefined for a hold to the maximum (a stopwatch). */
   holdS?: number
   /** A timed step: the planned minutes. */
   minutes?: Range
-  /** Preparation countdown before a timed step starts. */
-  readyS?: number
   /** The timeline of a hold, stretch or interval unit. */
   segments?: Segment[]
   /** Whether finishing it writes a log. */
@@ -69,8 +64,8 @@ export interface Unit {
 
 /** The preparation countdown before timed sets and timeline work (D-084). */
 export const READY_S = 10
-/** The pause to change sides in a per-side hold (builder's ruling, D-040). */
-export const SWITCH_S = 5
+/** The pause to change sides in a per-side hold (D-084: 10 s, the owner's ask). */
+export const SWITCH_S = 10
 /** The rest between hold or stretch sets when the plan gives none (builder's ruling, D-040). */
 export const DEFAULT_HOLD_REST_S = 30
 
@@ -85,33 +80,7 @@ export interface BuildInput {
 /** The units of a session, in order, with the week's changes applied. */
 export function buildUnits({ session, variant, day, levels, rules }: BuildInput): Unit[] {
   const steps = stepsFor(session, variant, day)
-  const units = steps.map((step) => unitFor(step, { session, variant, day, levels, rules }))
-  const merged: Unit[] = []
-  for (const unit of units) {
-    const previous = merged.at(-1)
-    if (
-      previous?.part === 'warmup' &&
-      unit.part === 'main' &&
-      previous.kind === 'reps' &&
-      unit.kind === 'reps' &&
-      previous.stepIds.includes('warmup-squat') &&
-      (unit.exercise.ladderId === 'squat' || unit.exercise.exerciseId === 'goblet-squat') &&
-      previous.sets === 1 &&
-      previous.exercise.reps !== undefined &&
-      previous.exercise.reps?.min === previous.exercise.reps?.max
-    ) {
-      const warmupReps = previous.exercise.reps.max
-      merged[merged.length - 1] = {
-        ...unit,
-        stepIds: [...previous.stepIds, ...unit.stepIds],
-        target: `${warmupReps} bodyweight squat warm-up reps, then ${unit.target}`,
-        warmupReps,
-      }
-    } else {
-      merged.push(unit)
-    }
-  }
-  return merged
+  return steps.map((step) => unitFor(step, { session, variant, day, levels, rules }))
 }
 
 function unitFor(step: Step, input: BuildInput): Unit {
@@ -127,7 +96,6 @@ function unitFor(step: Step, input: BuildInput): Unit {
     id: step.id,
     part: step.part,
     exercise,
-    stepIds: [step.id],
     perSide: !!(step.perSide || level?.pass.perSide),
     logged: mainWork || step.part === 'split',
   }
@@ -184,7 +152,6 @@ function unitFor(step: Step, input: BuildInput): Unit {
       sets: 1,
       restS: 0,
       minutes,
-      readyS: exercise.exerciseId === 'rope-basics' ? READY_S : undefined,
     }
   }
 
@@ -239,6 +206,7 @@ function exerciseFor(step: Step, level: LadderLevel | undefined): UnitExercise {
     name,
     title: ladder && level ? `${ladder.name} · ${levelLabel(level.code)}` : name,
     videoUrl: ex?.video?.url,
+    purpose: purposeFor(step, exerciseId),
     note: step.note,
     dose: step.dose,
   }

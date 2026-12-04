@@ -1,5 +1,6 @@
 // The starting levels from the start questions, asked when the plan starts (plan §8, D-069), our rule. A level starts
-// where the answer shows its pass is not yet met; every ladder without a matching rule starts at level 1.
+// where the answer shows its pass is not yet met; every ladder without a matching rule starts at its `startLevel`
+// (level 2 on the strength ladders since D-091, level 1 elsewhere).
 //
 // Band semantics (see StartRule in schema.ts): a band matches a value v when min ≤ v and (max === null or v < max).
 // The bands are half-open, so they meet without a gap. A yes is 1 and a no is 0. When several rules match one ladder,
@@ -21,8 +22,7 @@ export const startRules: StartRuleInput[] = [
     ladderId: 'push',
     input: 'pushups',
     bands: [
-      { min: 0, max: 5, code: '1' },
-      { min: 5, max: 15, code: '2' },
+      { min: 0, max: 15, code: '2' },
       { min: 15, max: 30, code: '3' },
       { min: 30, max: null, code: '4' },
     ],
@@ -40,8 +40,9 @@ export const startRules: StartRuleInput[] = [
   },
   yes('balance', 'oneLeg30', 'Ba2'),
   yes('handstand-skill', 'handstandWall30', 'H8'),
-  yes('squat', 'trains', '2'),
-  yes('bridge', 'trains', '2'),
-  yes('row', 'trains', 'P2'),
-  yes('back-extension', 'trains', '2'),
+  // The strength ladders start at level 2 at least (their `startLevel`, D-091); lifting already starts them one higher.
+  yes('squat', 'trains', '3'),
+  yes('bridge', 'trains', '3'),
+  yes('row', 'trains', 'P3'),
+  yes('back-extension', 'trains', '3'),
 ]

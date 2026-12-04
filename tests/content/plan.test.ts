@@ -228,16 +228,19 @@ describe('minutes', () => {
   })
 })
 
-/** The rows of the plan's Appendix A tables: an exercise's name and its video link. */
-function appendixRows(): { name: string; url?: string }[] {
+/** The rows of the plan's Appendix A tables: an exercise's name, purpose and video link. */
+function appendixRows(): { name: string; purpose: string; url?: string }[] {
   const text = readRepoFile('docs/2-exercise-plan.md')
   const appendix = text.slice(text.indexOf('## Appendix A'))
-  const rows: { name: string; url?: string }[] = []
+  const rows: { name: string; purpose: string; url?: string }[] = []
   for (const line of appendix.split('\n')) {
-    const m = /^\| ([^|]+?) \| \[[^\]]+\]\((https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11})\) \|$/.exec(line)
-    if (m) rows.push({ name: m[1] as string, url: m[2] as string })
-    const none = /^\| ([^|]+?) \| None: everyone knows it \|$/.exec(line)
-    if (none) rows.push({ name: none[1] as string })
+    const m =
+      /^\| ([^|]+?) \| ([^|]+?) \| \[[^\]]+\]\((https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11})\) \|$/.exec(
+        line,
+      )
+    if (m) rows.push({ name: m[1] as string, purpose: m[2] as string, url: m[3] as string })
+    const none = /^\| ([^|]+?) \| ([^|]+?) \| None: everyone knows it \|$/.exec(line)
+    if (none) rows.push({ name: none[1] as string, purpose: none[2] as string })
   }
   return rows
 }
@@ -246,7 +249,10 @@ describe('against the plan text', () => {
   it('has every exercise in Appendix A with its video, and nothing else (D-056)', () => {
     const rows = appendixRows()
     expect(rows.map((r) => r.name)).toEqual(plan.exercises.map((e) => e.name))
-    for (const r of rows) expect(exerciseByName(r.name)?.video?.url, r.name).toBe(r.url)
+    for (const r of rows) {
+      expect(exerciseByName(r.name)?.purpose, r.name).toBe(r.purpose)
+      expect(exerciseByName(r.name)?.video?.url, r.name).toBe(r.url)
+    }
   })
 
   it('gives every exercise a video except the everyday ones everyone knows (D-056)', () => {
@@ -260,9 +266,9 @@ describe('against the plan text', () => {
     expect(ladderCodes('push')).toHaveLength(6)
     expect(ladderCodes('handstand-skill')).toEqual(Array.from({ length: 14 }, (_, i) => `H${i + 1}`))
     expect(ladderById.get('handstand-skill')?.levels[0]).toMatchObject({
-      exerciseId: 'push-up',
-      name: 'Floor push-up',
-      pass: { sets: 3, reps: 12 },
+      exerciseId: 'hand-plank',
+      name: 'Plank on the hands: arms straight, body in one line, push the floor away',
+      pass: { sets: 3, seconds: 45 },
     })
     expect(ladderCodes('handstand-strength')).toEqual(['S1', 'S2', 'S3', 'S4'])
     expect(ladderCodes('row')).toEqual(['P1', 'P2', 'P3'])
@@ -309,7 +315,8 @@ describe('against the plan text', () => {
 
   it('has the week of §5', () => {
     expect(plan.week.mon).toMatchObject({ main: 'strength-a', split: 'split-front' })
-    expect(plan.week.tue).toMatchObject({ main: 'easy-run', split: 'split-side' })
+    expect(plan.week.tue).toMatchObject({ main: 'brisk-walk', mainOptional: true, split: 'split-side' })
+    for (const day of WEEKDAYS) expect(plan.week[day].mainOptional, day).toBe(day === 'tue')
     expect(plan.week.wed).toMatchObject({ main: 'strength-b', split: 'split-front' })
     expect(plan.week.thu).toMatchObject({ main: 'intervals', split: 'split-side' })
     expect(plan.week.fri).toMatchObject({ main: 'strength-c', split: 'split-short' })
@@ -321,25 +328,28 @@ describe('against the plan text', () => {
   it('has the sessions of §6 in their shape', () => {
     expect(session('morning').steps.map((s) => s.label)).toEqual(['1', '2', '3', '4', '5', '6', '7', '8'])
     for (const id of ['strength-a', 'strength-b', 'strength-c']) {
-      const parts = session(id).steps.map((s) => s.part)
-      expect(parts.slice(0, 3), id).toEqual(['warmup', 'warmup', 'warmup'])
-      expect(parts[3], id).toBe('main')
-      expect(session(id).minutes, id).toEqual({ min: 35, max: 35 })
+      const s = session(id)
+      const warmups = s.steps.filter((step) => step.part === 'warmup')
+      expect(warmups, id).toHaveLength(id === 'strength-a' ? 3 : 2)
+      expect(s.steps[warmups.length]?.part, id).toBe('main')
+      const minutes = { 'strength-a': 40, 'strength-b': 30, 'strength-c': 25 }[id] ?? 0
+      expect(s.minutes, id).toEqual({ min: minutes, max: minutes })
     }
     expect(
       session('strength-a')
         .steps.map((s) => s.label)
         .slice(3),
-    ).toEqual(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+    ).toEqual(['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'C3'])
+    expect(session('strength-a').steps.find((s) => s.id === 'c3')?.ladderId).toBe('bridge')
+    expect(session('strength-b').steps.find((s) => s.id === 'd')).toMatchObject({
+      exerciseId: 'forearm-plank',
+      sets: 3,
+      seconds: { min: 45, max: 60 },
+    })
     expect(session('strength-a').steps.find((s) => s.id === 'a1')?.restS).toBe(75)
     expect(session('strength-a').steps.find((s) => s.id === 'a2')?.restS).toBe(75)
-    expect(session('easy-run').minutes).toEqual({ min: 38, max: 48 })
-    expect(session('easy-run').steps.find((s) => s.id === 'indoor-walk')).toMatchObject({
-      variant: 'indoor',
-      exerciseId: 'walk',
-      minutes: { min: 45, max: 60 },
-    })
-    for (const id of ['easy-run', 'intervals', 'long']) expect(session(id).hasVariants, id).toBe(true)
+    for (const id of ['brisk-walk', 'intervals', 'long']) expect(session(id).hasVariants, id).toBe(true)
+    expect(session('brisk-walk')).toMatchObject({ kind: 'walk', minutes: { min: 30, max: 45 } })
     const light = session('light')
     expect(light.minutes).toEqual({ min: 30, max: 30 })
     expect(light.steps[0]).toMatchObject({ exerciseId: 'walk', part: 'warmup' })
@@ -348,6 +358,23 @@ describe('against the plan text', () => {
       expect(session(id).minutes, id).toEqual({ min: 10, max: 10 })
     }
     for (const s of plan.sessions) expect(s.ourRule, s.id).toBe(true)
+  })
+
+  it('spaces the leg-training days and keeps Strength B/C upper-body focused', () => {
+    const legDays = WEEKDAYS.map((day) => plan.week[day].main).flatMap((id, index) =>
+      id && ['strength-a', 'intervals', 'long'].includes(id) ? [index] : [],
+    )
+    for (let i = 0; i < legDays.length; i++) {
+      const current = legDays[i] as number
+      const previous = legDays[(i - 1 + legDays.length) % legDays.length] as number
+      expect((current - previous + WEEKDAYS.length) % WEEKDAYS.length).toBeGreaterThanOrEqual(2)
+    }
+    for (const id of ['strength-b', 'strength-c']) {
+      const sessionIds = session(id).steps.map((step) => step.ladderId ?? step.exerciseId)
+      expect(sessionIds).not.toContain('squat')
+      expect(sessionIds).not.toContain('bridge')
+      expect(sessionIds).not.toContain('jump-and-reach')
+    }
   })
 
   it('lists every milestone by its name in the tables of §11 (D-070)', () => {
@@ -374,7 +401,8 @@ describe('start rules', () => {
   // A band matches when min ≤ v and (max is null or v < max); the highest matching level wins (schema.ts).
   function startCode(ladderId: string, inputs: Partial<Record<StartRule['input'], number>>): string {
     const codes = ladderCodes(ladderId)
-    let best = codes[0] ?? ''
+    const ladder = ladderById.get(ladderId)
+    let best = ladder?.levels.find((l) => l.level === ladder.startLevel)?.code ?? ''
     for (const r of plan.startRules.filter((r) => r.ladderId === ladderId)) {
       const v = inputs[r.input]
       if (v === undefined) continue
@@ -386,8 +414,8 @@ describe('start rules', () => {
 
   it('follow the table of §8 (D-069)', () => {
     expect([0, 4, 5, 14, 15, 29, 30, 60].map((n) => startCode('push', { pushups: n }))).toEqual([
-      '1',
-      '1',
+      '2',
+      '2',
       '2',
       '2',
       '3',
@@ -406,13 +434,16 @@ describe('start rules', () => {
     expect([0, 1].map((n) => startCode('balance', { oneLeg30: n }))).toEqual(['Ba1', 'Ba2'])
     expect([0, 1].map((n) => startCode('handstand-skill', { handstandWall30: n }))).toEqual(['H1', 'H8'])
     for (const [ladder, code] of [
-      ['squat', '2'],
-      ['bridge', '2'],
-      ['row', 'P2'],
-      ['back-extension', '2'],
+      ['squat', '3'],
+      ['bridge', '3'],
+      ['row', 'P3'],
+      ['back-extension', '3'],
     ])
       expect(startCode(ladder as string, { trains: 1 }), ladder).toBe(code)
-    expect(startCode('squat', { trains: 0 })).toBe('1')
+    // The strength ladders start at level 2 at least (D-091); the others at level 1.
+    for (const ladder of ['squat', 'bridge', 'push', 'row', 'back-extension'])
+      expect(startCode(ladder, { trains: 0 }), ladder).toBe(ladderCodes(ladder)[1])
+    expect(startCode('core', {})).toBe('1')
   })
 })
 

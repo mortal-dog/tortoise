@@ -12,6 +12,7 @@ export interface DayFacts {
 
 /**
  * - Full: morning block and main session both done. Shell: one of the two.
+ *   With an optional main session (Tuesday's walk, D-090), the morning block alone is Full; the walk alone is Shell.
  * - Ahead: a future day, or today while nothing is done yet.
  * - None: a day before Week 0, which has no status.
  */
@@ -20,10 +21,14 @@ export function dayStatus(
   date: LocalDate,
   todayDate: LocalDate,
   week0: LocalDate,
+  mainRequired = true,
 ): DayStatus {
   if (compareDates(date, week0) < 0) return 'none'
-  const done = (facts?.morning?.doneAt ? 1 : 0) + (facts?.main?.doneAt ? 1 : 0)
-  if (done === 2) return 'full'
+  const mainDone = !!facts?.main?.doneAt
+  const requiresMain = mainRequired || mainDone
+  const done = (facts?.morning?.doneAt ? 1 : 0) + (mainDone ? 1 : 0)
+  const required = requiresMain ? 2 : 1
+  if (done === required) return 'full'
   if (done === 1) return 'shell'
   if (compareDates(date, todayDate) >= 0) return 'ahead'
   return 'missed'

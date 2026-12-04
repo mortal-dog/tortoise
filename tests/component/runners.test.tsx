@@ -16,8 +16,13 @@ function unit(patch: Partial<Unit>): Unit {
     id: 'u',
     kind: 'reps',
     part: 'main',
-    exercise: { stepId: 's', exerciseId: 'goblet-squat', name: 'Goblet squat', title: 'Squat' },
-    stepIds: ['s'],
+    exercise: {
+      stepId: 's',
+      exerciseId: 'goblet-squat',
+      name: 'Goblet squat',
+      title: 'Squat',
+      purpose: 'Builds leg strength.',
+    },
     target: '2 × 8',
     sets: 2,
     restS: 10,
@@ -77,10 +82,10 @@ describe('the spoken countdowns (D-072)', () => {
     expect(said).toEqual([])
   })
 
-  it('counts down for ten seconds before a timed rope step starts automatically', async () => {
+  it('counts down for ten seconds after Start before a timed step starts by itself (D-084)', async () => {
     render(
       <UnitRunner
-        unit={unit({ kind: 'timed', readyS: 10, minutes: { min: 2, max: 2 }, target: '2 min', restS: 0 })}
+        unit={unit({ kind: 'timed', minutes: { min: 2, max: 2 }, target: '2 min', restS: 0 })}
         spoken
         onComplete={() => undefined}
       />,
@@ -96,34 +101,20 @@ describe('the spoken countdowns (D-072)', () => {
     expect(said).toEqual(['Three', 'Two', 'One', 'Go. 2 minutes'])
   })
 
-  it('runs a merged squat warm-up before its working sets without logging it', () => {
-    const done = vi.fn()
+  it('counts down for ten seconds after Start before a hold to the maximum starts its stopwatch (D-084)', async () => {
     render(
       <UnitRunner
-        unit={unit({
-          kind: 'reps',
-          sets: 1,
-          restS: 10,
-          warmupReps: 10,
-          exercise: {
-            stepId: 'a1',
-            exerciseId: 'goblet-squat',
-            name: 'Goblet squat',
-            title: 'Goblet squat',
-            reps: { min: 8, max: 8 },
-            dose: '3 × 8',
-          },
-        })}
-        spoken={false}
-        onComplete={done}
+        unit={unit({ kind: 'hold', sets: 1, restS: 0, target: '1 × max' })}
+        spoken
+        onComplete={() => undefined}
       />,
     )
-    expect(screen.getByTestId('set-count')).toHaveTextContent('Warm-up · 10 reps')
-    fireEvent.click(screen.getByRole('button', { name: 'Warm-up done' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Skip the rest' }))
-    expect(screen.getByTestId('set-count')).toHaveTextContent('Set 1 of 1 · 8 reps')
-    fireEvent.click(screen.getByRole('button', { name: 'Done' }))
-    expect(done).toHaveBeenCalledWith([{}])
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(screen.getByRole('timer', { name: 'Preparation time left' })).toHaveTextContent('0:10')
+    await wait(10_000)
+    expect(screen.queryByTestId('preparing')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy()
+    expect(said).toEqual(['Three', 'Two', 'One', 'Go'])
   })
 })
 
