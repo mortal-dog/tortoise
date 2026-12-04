@@ -98,3 +98,5 @@ The stack is React 19, TypeScript, Vite, Tailwind, TanStack Router, zod, Vitest,
 - **2026-12-02, later:** a nightly sleep check: in bed, lights out, by 22:00, ticked at bedtime or the next morning
   until noon, with badges for good nights in all (D-080); a tick on either check can be undone while its day is open
   (D-081).
+- **2026-12-03:** the handstand strength track became pike push-up holds, from hands on the sofa to feet on a chair
+  (D-082): the pike push-up was too hard.

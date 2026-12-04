@@ -28,7 +28,7 @@ const rows: Row[] = [
   { id: 'chest-to-wall-handstand', name: 'Chest-to-wall handstand', area: 'handstand', unit: 'seconds' },
   { id: 'kick-up', name: 'Handstand kick-up', area: 'handstand', unit: 'reps' },
   { id: 'freestanding-handstand', name: 'Freestanding handstand', area: 'handstand', unit: 'seconds' },
-  { id: 'pike-push-up', name: 'Pike push-up', area: 'handstand', unit: 'reps' },
+  { id: 'pike-push-up', name: 'Pike push-up hold', area: 'handstand', unit: 'seconds' },
   // Strength
   { id: 'goblet-squat', name: 'Goblet squat', area: 'strength', unit: 'reps' },
   { id: 'split-squat', name: 'Split squat', area: 'strength', unit: 'reps' },

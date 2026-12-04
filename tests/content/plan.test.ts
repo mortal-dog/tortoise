@@ -273,7 +273,7 @@ describe('against the plan text', () => {
     expect(ladderCodes('bridge')).toHaveLength(5)
     expect(ladderCodes('push')).toHaveLength(6)
     expect(ladderCodes('handstand-skill')).toEqual(Array.from({ length: 14 }, (_, i) => `H${i + 1}`))
-    expect(ladderCodes('handstand-strength')).toEqual(['S1', 'S2', 'S3'])
+    expect(ladderCodes('handstand-strength')).toEqual(['S1', 'S2', 'S3', 'S4'])
     expect(ladderCodes('row')).toEqual(['P1', 'P2', 'P3'])
     expect(ladderCodes('back-extension')).toHaveLength(5)
     expect(ladderById.get('back-extension')?.sources).toContain('katzman2010')

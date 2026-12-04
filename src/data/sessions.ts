@@ -340,11 +340,10 @@ export const sessions: SessionInput[] = [
         part: 'main',
         ladderId: 'handstand-strength',
         sets: 3,
-        reps: range(5, 10),
         restS: 75,
         pairedWith: 'a1',
-        dose: '3 × 5–10',
-        note: 'Vertical push (§7.4, strength track): pike push-up, then feet on a chair, then slower',
+        dose: '3 × 20–30 s',
+        note: 'Vertical push (§7.4, strength track): pike push-up hold, hands on the sofa, then a stair, the floor, feet on a chair',
         why: 'The pressing strength a handstand stands on',
       },
       {

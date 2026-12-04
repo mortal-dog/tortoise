@@ -53,7 +53,7 @@ ramp; there is no fitness test (D-067).
 | **Jump** | Leg power, springy tendons, strong bones, confident landings | Jump and reach Monday and Thursday; rope in the strength and interval warm-ups |
 | **Run** | An aerobic base and peak aerobic power; feet, calves and tendons used to running | Easy run Tuesday, intervals Thursday, long run Saturday; calf work |
 | **Get up off the floor, carry, climb stairs, not fall** | Leg strength, grip, balance | Strength A–C, carries, daily balance |
-| **Handstand** | Wrists that carry body weight, shoulder strength, full overhead range, a hollow body line, the balance skill | 6 minutes every morning; pike push-ups, hollow holds |
+| **Handstand** | Wrists that carry body weight, shoulder strength, full overhead range, a hollow body line, the balance skill | 6 minutes every morning; pike push-up holds, hollow holds |
 | **Front split** | Long hamstrings (front leg) and hip flexors (back leg), and strength at that length | Front-split block 5 days a week; bridges and hip thrusts |
 | **Side split** | Long, strong adductors (inner thighs), and hips shaped to allow it | Side-split block 5 days a week; wide goblet squats |
 
@@ -154,7 +154,7 @@ A heart-rate monitor is optional; the talk test works everywhere.
 |---|---|---|---|---|
 | **Mon** | Morning block | **Strength A:** jumps, squat, push-up, row, back extension, core, calves | Front (10 min) | ~60 min |
 | **Tue** | Morning block | **Easy run** 30–40 min outdoors (a 45–60 min brisk walk indoors when needed) | Side (10 min) | ~70 min |
-| **Wed** | Morning block | **Strength B:** bridge, pike push-up, squat, row, carry | Front (10 min) | ~60 min |
+| **Wed** | Morning block | **Strength B:** bridge, pike push-up hold, squat, row, carry | Front (10 min) | ~60 min |
 | **Thu** | Morning block | **Intervals:** jump and reach, then rope intervals (outdoor running in good weather) | Side (10 min) | ~55–65 min |
 | **Fri** | Morning block | **Strength C:** wide goblet squat, push-up, row, side plank | Both, short form (10 min) | ~60 min |
 | **Sat** | Morning block | **Long outdoor:** long easy run 45–90 min (a brisk walk indoors, at most 60 min), then rows and farmer holds at home | Both, short form (10 min) | ~1.5–2 h |
@@ -225,7 +225,7 @@ About 30 min after the warm-up, in pairs as on Monday.
 | # | Exercise (ladder) | Sets × reps | Rest | Why |
 |---|---|---|---|---|
 | A1 | Bridge (§7.2): glute bridge, then single-leg, then hip thrust | 3 × 8–12 | after A2 | The hips and the back of the legs, lifting with no forward bend of the back under load [ros2022] |
-| A2 | Vertical push (§7.4, strength track): pike push-up, then feet on a chair, then slower | 3 × 5–10 | 75 s | The pressing strength a handstand stands on |
+| A2 | Vertical push (§7.4, strength track): pike push-up hold, hands on the sofa, then a stair, the floor, feet on a chair | 3 × 20–30 s | 75 s | The pressing strength a handstand stands on |
 | B1 | Squat (§7.1): the second leg day, at your level | 3 × 8–12 | after B2 | Legs twice a week: getting up, carrying and climbing stairs for life |
 | B2 | Row (§7.5): one-arm dumbbell row, hand and knee on a chair | 3 × 8–12 per side | 60 s | The second pulling day |
 | C | Farmer carry or hold, both dumbbells | 3 × 45–60 s | 60 s | Grip: each 5 kg less grip strength went with a 16% higher death rate [leong2015] |
@@ -396,16 +396,18 @@ their usual mistakes, a rounded back under load and an uncontrolled fall forward
 | H13 | Freestanding hold | 30 s, then 60 s |
 | H14 | Variations: tuck, straddle, and later a press to handstand (it needs the pancake, so the splits help) | — |
 
-**Strength track** (Wednesday A2; hollow holds on Monday support it)
+**Strength track.** Wednesday A2; hollow holds on Monday support it. Holds, not reps (D-082): hips high, head between
+the arms, lower halfway with the elbows bent and hold. The higher the hands, the less weight on the shoulders.
 
 | Level | Drill | Pass at |
 |---|---|---|
-| S1 | Pike push-up, feet on the floor | 3 × 10 |
-| S2 | Pike push-up, feet on a chair | 3 × 10 |
-| S3 | Pike push-up, feet on a chair, 3 s down | 3 × 10 |
+| S1 | Pike push-up hold, hands on the sofa seat: lower halfway and hold | 3 × 30 s |
+| S2 | Pike push-up hold, hands on a stair | 3 × 30 s |
+| S3 | Pike push-up hold, hands on the floor | 3 × 30 s |
+| S4 | Pike push-up hold, feet on a chair | 3 × 30 s |
 
-No wall handstand push-ups (D-061): lowering the head to the floor upside down loads the neck, and the pike push-ups
-build the same pressing strength.
+No wall handstand push-ups (D-061): lowering the head to the floor upside down loads the neck, and the pike push-up holds
+build pressing strength without it.
 
 **How long:** no trial has measured adults learning a handstand. Coaches commonly report many months to a couple of years from zero to a steady freestanding hold, with near-daily practice. That is why it gets a few minutes every morning instead of one long session a week. The first six levels stay on the floor or low on the wall, so a beginner starts where the shoulders and wrists can carry the weight. The time in the morning block is a limit, not a hold: a level asks for 3 holds of 20–60 s with 30 s of rest between them, 3–6 min in all. Move up only when all the holds are done with a straight body and the next morning feels fine. Wrists or shoulders that hurt mean going back a level.
 
@@ -638,7 +640,7 @@ A level counts once it is reached, even after a step back (D-067).
 | Topsy-Turvy | Handstand H8 |
 | Cartwheel | Handstand H10 |
 | Free Spirit | Handstand H13 |
-| Atlas | Handstand strength track S3 |
+| Atlas | Handstand strength track S4 |
 | Heron | Balance Ba3 |
 | Flamingo | Balance Ba6 |
 | Springbok | Jumps L3 |
@@ -739,7 +741,7 @@ channel as YouTube gives them; the list with its check date is in `src/data/vide
 | Chest-to-wall handstand | [3 Ways to get into a Chest-To-Wall Handstand (Yuri Marmerstein)](https://www.youtube.com/watch?v=fj6lKSg5bSM) |
 | Handstand kick-up | [HANDSTAND KICK UP TUTORIAL All the Levels! Wall to Freestanding (Paul Twyman)](https://www.youtube.com/watch?v=Z1BEEzg5L6Q) |
 | Freestanding handstand | [Handstand Progression for Perfect Freestanding Handstands (GMB Fitness (Praxis))](https://www.youtube.com/watch?v=d6_lcWtQDxw) |
-| Pike push-up | [How to do a Pike Push-Up (National Academy of Sports Medicine (NASM))](https://www.youtube.com/watch?v=XckEEwa1BPI) |
+| Pike push-up hold | [How to do a Pike Push-Up (National Academy of Sports Medicine (NASM))](https://www.youtube.com/watch?v=XckEEwa1BPI) |
 
 ### Strength
 

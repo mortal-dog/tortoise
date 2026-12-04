@@ -43,7 +43,6 @@ const COMPOSED: Record<string, string> = {
   'Plyometrics, while fresh: jump and reach, landing softly on both feet': 'the §6.7 bullet without its dose',
   'Indoors on the rope, using the alternate-foot running step and high knees. Outdoors in good weather, run the same intervals, uphill if possible. The easy parts are an easy bounce or a walk.':
     'capitalised',
-  'Wednesday A2; hollow holds on Monday support it.': 'the parenthesis after "Strength track"',
   'Static stretching at least 5 days a week was the pattern that improved range of motion. Weekly time and frequency mattered, not the length of one session [thomas2018]. Strength training improved range of motion as much as stretching did [afonso2021], which is why the wide goblet squats, bridges and hip thrusts are in the strength days.':
     'capitalised',
 }

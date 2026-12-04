@@ -119,7 +119,7 @@ export const milestones: MilestoneInput[] = [
   level('handstand-8', 'Topsy-Turvy', 'handstand-skill', 8),
   level('handstand-10', 'Cartwheel', 'handstand-skill', 10),
   level('handstand-13', 'Free Spirit', 'handstand-skill', 13),
-  level('pike-3', 'Atlas', 'handstand-strength', 3),
+  level('pike-4', 'Atlas', 'handstand-strength', 4),
   level('balance-3', 'Heron', 'balance', 3),
   level('balance-6', 'Flamingo', 'balance', 6),
   level('jumps-3', 'Springbok', 'jumps', 3),
