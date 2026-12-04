@@ -36,6 +36,8 @@ metadata:
   go one after another.
 - **Manual runs from the session:** a deploying `gh workflow run` was refused without the owner's yes; after his picker
   "Push and deploy now" it went through (14:49 ET). Runs with `-f deploy=false` went through without asking.
+  On 2026-12-03 his own message ("after the change, run CI/CD manually, I don't want to wait until tomorrow", translated)
+  was the yes: `gh workflow run ci.yml --ref main -f deploy=true` went through with no picker; the run took ~2 min.
 - **Logs:** `gh run view <run> --log --job <id>`, then strip the colour codes with sed; `gh api .../jobs/<id>/logs`
   refuses output with escape sequences unless given `--allow-escape-sequences`.
 - **Rejected speed-ups:** the Playwright image `mcr.microsoft.com/playwright:v1.65.1-noble` (1 GB compressed, about as

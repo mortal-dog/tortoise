@@ -3,14 +3,26 @@
 <!-- Written only by the compact-ai skill. This repo is PUBLIC: project facts only, no personal facts (D-022), English
      only (the owner's words are quoted in English translation). -->
 
-## Open work and next steps (as of 2026-12-02, 12:58 ET)
+## Open work and next steps (as of 2026-12-03, 19:02 ET)
 
-- **Nothing in flight; the handoff sheet is empty.** The owner's 2026-12-02 asks are built and pushed: the daily
-  eating check (D-079, `faa4837`), the nightly sleep check and Undo while the day is open (D-080, D-081, `1926fca`);
-  gates green on `1926fca`: 289 Vitest in 34 files, build, 19 e2e.
-- **Live is `ba67d2e`** (up to D-078), published by scheduled run 46768245552 (2026-12-01 23:17 UTC, 18:17 ET).
-  **Not deployed yet:** `faa4837`, `1926fca`; the next scheduled run (23:07 UTC 2026-12-02, 18:07 ET; GitHub starts schedules
-  late) publishes it. A manual deploy run needs his yes in a picker.
+- **Nothing in flight; the handoff sheet is empty.** Everything up to D-082 is built, pushed and live.
+- **Live is `a6df127`** (up to D-082), published by the manual run 47232551292 (2026-12-04 00:00 UTC, 19:00 ET), which
+  the owner asked for in his own words ("after the change, run CI/CD manually, I don't want to wait until tomorrow").
+  D-079 to D-081 (`faa4837`, `1926fca`) went out with the scheduled runs of 2026-12-03.
+- **D-082 (`a6df127`): the handstand strength track is pike push-up holds, easy to hard.** The owner (translated): "I
+  can't do the pike push-up, it's too hard", then mid-turn "it could be changed to holding for a few minutes or so";
+  his pickers: easier levels first, then "holds only, easy to hard (Recommended)" (told him minutes of bent-arm
+  holding upside down would be far harder, and the straight-arm pike hold is already H2/H3 in the morning).
+  - `src/data/ladders.ts` `handstand-strength`: kind `hold`; S1 hands on the sofa seat (lower halfway and hold), S2
+    hands on a stair, S3 hands on the floor, S4 feet on a chair; each pass 3 × 30 s (*our rule*). The player times a
+    level whose pass is in seconds as a hold (`player.ts` `holdLevel`).
+  - Wednesday A2 (`sessions.ts`): no reps, `dose: '3 × 20–30 s'`, rest 75 s.
+  - Exercise id kept `pike-push-up`, now "Pike push-up hold", unit seconds; the NASM video (`XckEEwa1BPI`) still
+    shows the full push-up (hold at the halfway point). Old reps logs stay readable (sets carry reps).
+  - Atlas: milestone id `pike-3` → `pike-4`, threshold 4 (S4, the hardest hold; easier than the old S3, which the
+    owner's ask accepts). A stored `pike-3` award would be orphaned (none expected).
+  - Tests: `plan.test.ts` codes S1–S4; the stale composed entry for the strength-track parenthesis left
+    `verbatim.test.ts`. Gates on `a6df127`: 289 Vitest, build, 19 e2e.
 - **D-079 (`faa4837`): a daily eating check on Today.** The owner (translated): "Today just gets 2 buttons that say
   whether today's eating was healthy … unhealthy can be ticked any time, because once it is unhealthy, that's it. But
   healthy only after 9 pm; the day isn't over, so you can't know … count how many days were healthy, with badges. At
@@ -184,7 +196,7 @@
   Stone (7/30/100/365/1,000 nights in bed by 22:00, in all). 29 ability:
   Floor Strong, Slow Burn, Sky Feet, Pack Mule (Push L3–L6); Split Second, Deep Roots (Squat L3/L5); Drawbridge, Stone
   Arch (Bridge L3/L5); Oarsman (Row P3); Upright, Iron Spine (Back L3/L5); Hollow Shell (Core L3); Wall Climber,
-  Topsy-Turvy, Cartwheel, Free Spirit (Handstand H6/H8/H10/H13); Atlas (strength track S3); Heron, Flamingo (Balance
+  Topsy-Turvy, Cartwheel, Free Spirit (Handstand H6/H8/H10/H13); Atlas (strength track S4, D-082); Heron, Flamingo (Balance
   Ba3/Ba6); Springbok (Jumps L3); Trotter, Pacer (Run–walk R4/R8); Limber, Supple, Willow, Silk Ribbon (10/50/100/365
   split blocks; Sunday's Light counts); Road Runner, Long Hauler, Stayer (5 km, 10 km, 90-min run). Level metric
   `level:<ladderId>` = the highest level ever in the history, so a step back keeps them. The medal has no ribbon or mark
@@ -297,7 +309,7 @@
   fetch: `ai/memory/reading-sources-raw.md`.
 - **Docs and data change together:** a plan change updates `docs/2-exercise-plan.md`, `src/data/` and (for a number)
   `docs/sources.md` in one commit; `tests/content/verbatim.test.ts` catches drift.
-- **Decisions** get a D-number in `docs/decisions.md`; **the next is D-082**. Entries sit in the section of their topic
+- **Decisions** get a D-number in `docs/decisions.md`; **the next is D-083**. Entries sit in the section of their topic
   (CI rulings under "Building and the repo"). The docs guard requires the numbers with no gap, so parallel sessions'
   entries are renumbered after main's at merge (done for D-042 and D-043; D-047 and D-048 were reserved up front).
 - **Settings saves:** `saveSettings` reads and writes the record in one transaction; a nested field (profile, units)
@@ -498,7 +510,7 @@
   `a9153fc` Phase 9 offline parts, `bd7a9b8` D-045; afternoon: `7f2ef15` the settings race, `e64c8ed` CI side by side
   (D-046), `856d3d7` the install card (D-047), `af76e29` the glass (D-048), `5a32c8d` CI e2e at 1x (D-049), `3fa4a81`
   the Phase 8 glass check; Phases 0–3 earlier (`79befb7` … `f63c61d`). 2026-11-23: `a512c90` D-050, `9e7400e`
-  D-051/D-052, `bda0535` D-053, `4933a2a` the heavy tests' limits, `dcf1621` D-054, `687985c` D-055, `f9bdde3` D-056 to D-059, `ec23c75` D-060, `df84136` D-061/D-062, `4dad116` D-063/D-064, `6f049f2` D-065 (version from git), `447a5f6` D-066, `3c09296` D-067/D-068, `c8f6d07` D-069, `12b73a1` D-070 (badge names), `5d0bb73` D-071 (sync of all state, 2026-11-27), `07b0ed9` D-072 to D-074, `a8c56bd` D-075, `d3a4295` D-076 to D-078, `faa4837` D-079 (eating check), `1926fca` D-080/D-081 (sleep check, Undo while open), and the source counts in `docs/sources.md` (Part A 21, Part B 17).
+  D-051/D-052, `bda0535` D-053, `4933a2a` the heavy tests' limits, `dcf1621` D-054, `687985c` D-055, `f9bdde3` D-056 to D-059, `ec23c75` D-060, `df84136` D-061/D-062, `4dad116` D-063/D-064, `6f049f2` D-065 (version from git), `447a5f6` D-066, `3c09296` D-067/D-068, `c8f6d07` D-069, `12b73a1` D-070 (badge names), `5d0bb73` D-071 (sync of all state, 2026-11-27), `07b0ed9` D-072 to D-074, `a8c56bd` D-075, `d3a4295` D-076 to D-078, `faa4837` D-079 (eating check), `1926fca` D-080/D-081 (sleep check, Undo while open), `a6df127` D-082 (strength track as holds), and the source counts in `docs/sources.md` (Part A 21, Part B 17).
 
 ## Background
 
