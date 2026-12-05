@@ -1,6 +1,14 @@
 <!-- Finished handoff entries of this repo, newest first (protocol: ~/Repo/script/claude/resume.md).
      This repo is PUBLIC: no personal health or household facts in this file. -->
 
+## 2026-12-04: back from a tab leaves the app (D-096) — done 2026-12-04 20:09 ET
+
+- What: the owner: back from a top-level page "should exit the app . but current behavior is move to previous other
+  top level page, worst thing is it back to sub page"; then "commit push and mannual trigger ci/cd".
+- Steps: [x] `nav-history.ts` + `main.tsx`  [x] unit + e2e tests (e2e fails without the fix)  [x] docs + D-096
+  [x] gates (307 Vitest at maxWorkers 2, 20 e2e at 1 worker: the Mac was swapping)  [x] commit, push (`4b319d7`)
+  [x] manual deploy run 47459177439 green  [x] compact
+
 ## 2026-12-04: get-ready time by − and +, 0–9 s (D-095) — done 2026-12-04 19:34 ET
 
 - What: the owner: "still use 6s as default, but lets add + and - button so usuer can randomly define the any seconds

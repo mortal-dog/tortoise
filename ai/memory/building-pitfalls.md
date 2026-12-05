@@ -96,3 +96,6 @@ work).
   read `git status` and `git log`; check such work against the gates and rule 10 before building on it.
 - **Two ladder levels can share their text** (push L3 and the H1 of `396f5b8` were both "Floor push-up", 3 x 12): a
   scripted replace in `ladders.ts` anchors on the level's `code:` line.
+- **Timeouts under machine load (2026-12-04):** with the Mac swapping (load average 100–260) four heavy e2e tests hit
+  30 s and `dates.test.ts` its 5 s; nothing in the change caused it. Check `uptime` / `sysctl vm.swapusage`, then run
+  the same gates with `pnpm test --maxWorkers=2` and `pnpm e2e --workers=1`.

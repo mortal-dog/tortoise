@@ -3,12 +3,26 @@
 <!-- Written only by the compact-ai skill. This repo is PUBLIC: project facts only, no personal facts (D-022), English
      only (the owner's words are quoted in English translation). -->
 
-## Open work and next steps (as of 2026-12-04, 19:34 ET)
+## Open work and next steps (as of 2026-12-04, 20:09 ET)
 
-- **Nothing in flight; the handoff sheet is empty.** Everything up to D-095 is built, pushed and live (`16d4b33`).
-- **Live is `16d4b33`** (up to D-095), published by the manual run 47455079909 (2026-12-05 00:33 UTC, 19:33 ET,
-  green); the owner asked for it: "commit push and mannual trigger ci/cd". Before it, `562c53e` (D-093, D-094) went
-  live by the manual run 47453081324 and `a866edb` (D-086 to D-092) by 47449341214.
+- **Nothing in flight; the handoff sheet is empty.** Everything up to D-096 is built, pushed and live (`4b319d7`).
+- **Live is `4b319d7`** (up to D-096), published by the manual run 47459177439 (2026-12-05 01:08 UTC, 20:08 ET,
+  green); the owner asked for it: "commit push and mannual trigger ci/cd" (said for D-095 and again for D-096). Before
+  it, `16d4b33` (D-095) by 47455079909, `562c53e` (D-093, D-094) by 47453081324, `a866edb` (D-086 to D-092) by
+  47449341214.
+- **D-096 (`4b319d7`): back from a tab leaves the app.** The owner: "when i on a page, and navigate into sub page, then
+  the system go back button should bring me to parent parent page … however when we are on the top level page, the
+  system back button should exit the app . but current behavior is move to previous other top level page, worst thing
+  is it back to sub page." `src/lib/nav-history.ts` `keepTopLevelAtRoot(createBrowserHistory())` in `main.tsx`: wraps
+  the history's `push`/`replace` (the router calls `this.history[push|replace]`, so patching in place works); a sub
+  page push gets `state.depth = depth + 1`; a top path (`TOP_PATHS` `/`, `/week`, `/progress`, `/settings`, any
+  search/hash) is never pushed: depth 0 → replace; depth > 0 → `go(-depth)`, then on the next history notification
+  (or after 500 ms) replace with the tab unless the root already is it. Tests: `tests/unit/nav-history.test.ts`
+  (memory history), `tests/e2e/navigation.spec.ts` (fails without the fix at the back from Settings). Forward
+  entries left after a go-back stay until the next push (harmless).
+- **Gates under load (2026-12-04 20:00 ET):** with the Mac swapping (11.7 GB swap, load average 100–260) heavy e2e
+  tests hit their 30-s limit and `dates.test.ts`'s 1900–2100 loop its 5-s limit; the same gates passed with
+  `pnpm test --maxWorkers=2` and `pnpm e2e --workers=1`. Check `uptime` before chasing such a timeout.
 - **Next for the owner (Phase 8):** on the phone, after the update: Strength ladders still at an untouched level 1 move
   to level 2 on opening Today (D-091); Tuesday shows "Brisk walk · optional"; every timer Start shows 6 s of "Get
   ready", and Settings › Player changes it with − and +, 0–9 s (D-093, D-095); Today's cards show one line of purpose, no exercise list (D-094).
