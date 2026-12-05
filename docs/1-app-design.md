@@ -66,6 +66,11 @@ A bottom tab bar, within thumb reach, floating as a glass bar (D-048), holds fou
 itself stays still (D-059). The session player
 open full screen above the tabs.
 
+**The back button (D-096):** the tabs are the top-level pages; a day page and the player are sub pages of the page that
+opened them. Back from a sub page returns to that page; back from a tab leaves the app, never to another tab or a sub
+page. So opening a tab (or the player's ✕, or "Week" on a day page) adds no history entry: from a sub page it first
+goes back to the tab underneath, then shows the new one in its place (`src/lib/nav-history.ts`).
+
 ### 3.1 Today (home)
 
 ```

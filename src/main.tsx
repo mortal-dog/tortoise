@@ -1,13 +1,16 @@
-import { createRouter, RouterProvider } from '@tanstack/react-router'
+import { createBrowserHistory, createRouter, RouterProvider } from '@tanstack/react-router'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { listenForInstallPrompt } from './lib/install'
+import { keepTopLevelAtRoot } from './lib/nav-history'
 import { registerServiceWorker } from './lib/sw-register'
 import { startAutoSync } from './lib/sync/sync'
 import { routeTree } from './routeTree.gen'
 import './styles.css'
 
-const router = createRouter({ routeTree, defaultPreload: false, scrollRestoration: true })
+// Back from a top-level page leaves the app; back from a sub page returns to its page (D-096).
+const history = keepTopLevelAtRoot(createBrowserHistory())
+const router = createRouter({ routeTree, history, defaultPreload: false, scrollRestoration: true })
 
 declare module '@tanstack/react-router' {
   interface Register {

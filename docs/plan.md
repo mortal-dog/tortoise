@@ -109,4 +109,4 @@ The stack is React 19, TypeScript, Vite, Tailwind, TanStack Router, zod, Vitest,
   change got 10 s (D-092).
 - **2026-12-04, later:** the get-ready time became a setting, 6 s unless changed (D-093); the wrist warm-up became 60 s;
   Today's cards say what each session is for instead of listing its exercises (D-094); the get-ready time is set by − and
-  + from 0 to 9 s (D-095).
+  + from 0 to 9 s (D-095); back from a tab leaves the app instead of going to another tab or a sub page (D-096).
