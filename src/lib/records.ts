@@ -23,6 +23,11 @@ export const SettingsRecord = z.object({
     .default({ mass: 'kg', distance: 'km' }),
   /** The player's spoken cues (D-040); in the record since D-071, so every device signed in to Drive shares it. */
   spokenCues: z.boolean().optional(),
+  /**
+   * The player's get-ready seconds (D-093); unset means the default, 6 s. Optional, so a record or Drive copy from before
+   * it reads unchanged; a value that is not a number reads as unset instead of failing the whole Drive copy.
+   */
+  prepS: z.number().optional().catch(undefined),
   updatedAt: Instant,
 })
 export type SettingsRecord = z.infer<typeof SettingsRecord>

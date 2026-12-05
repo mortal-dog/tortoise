@@ -67,8 +67,8 @@ const upperWarmup: StepInput[] = [
     id: 'warmup-wrist',
     part: 'warmup',
     exerciseId: 'wrist-prep',
-    seconds: range(90),
-    dose: '90 s',
+    seconds: range(60),
+    dose: '60 s',
     why: 'Readies the wrists to carry body weight',
   },
 ]
@@ -140,6 +140,8 @@ export const sessions: SessionInput[] = [
   {
     id: 'morning',
     name: 'Morning block',
+    purpose:
+      'A straight back, ready wrists, handstand practice and balance: a little every day, while fresh.',
     kind: 'morning',
     section: '6.1',
     minutes: range(15),
@@ -201,8 +203,8 @@ export const sessions: SessionInput[] = [
         label: '6',
         part: 'main',
         exerciseId: 'wrist-prep',
-        seconds: range(90),
-        dose: '90 s',
+        seconds: range(60),
+        dose: '60 s',
         why: 'Readies the wrists to carry body weight',
       },
       {
@@ -233,6 +235,8 @@ export const sessions: SessionInput[] = [
   {
     id: 'strength-a',
     name: 'Strength A',
+    purpose:
+      'The whole body, legs first: jumping power, strong legs and hips, pushing and pulling, a strong back and trunk.',
     kind: 'strength',
     section: '6.3',
     minutes: range(40),
@@ -346,6 +350,8 @@ export const sessions: SessionInput[] = [
   {
     id: 'strength-b',
     name: 'Strength B',
+    purpose:
+      'The upper body while the legs rest: shoulders for the handstand, the upper back, grip and a steady trunk.',
     kind: 'strength',
     section: '6.4',
     minutes: range(30),
@@ -408,6 +414,7 @@ export const sessions: SessionInput[] = [
   {
     id: 'strength-c',
     name: 'Strength C',
+    purpose: 'The upper body while the legs rest: chest and arms, the upper back and the sides of the trunk.',
     kind: 'strength',
     section: '6.5',
     minutes: range(25),
@@ -460,6 +467,7 @@ export const sessions: SessionInput[] = [
   {
     id: 'brisk-walk',
     name: 'Brisk walk',
+    purpose: 'Easy aerobic minutes for the heart and lungs while the legs recover.',
     kind: 'walk',
     section: '6.6',
     minutes: range(30, 45),
@@ -491,6 +499,7 @@ export const sessions: SessionInput[] = [
   {
     id: 'intervals',
     name: 'Intervals',
+    purpose: 'The heart and lungs at their hardest, after jumps while fresh: aerobic fitness and leg power.',
     kind: 'intervals',
     section: '6.7',
     minutes: range(26, 42),
@@ -537,6 +546,7 @@ export const sessions: SessionInput[] = [
   {
     id: 'long',
     name: 'Long outdoor',
+    purpose: 'Endurance: a long, easy run in daylight that builds the heart, the lungs and the legs.',
     kind: 'long',
     section: '6.8',
     minutes: range(50, 95),
@@ -579,6 +589,7 @@ export const sessions: SessionInput[] = [
   {
     id: 'light',
     name: 'Light',
+    purpose: 'An easy day: a walk, both splits held a little longer, and a deep squat.',
     kind: 'light',
     section: '6.9',
     minutes: range(30),
@@ -613,6 +624,7 @@ export const sessions: SessionInput[] = [
   {
     id: 'split-front',
     name: 'Front-split block',
+    purpose: 'Flexibility toward the front split: the hip flexors and the hamstrings.',
     kind: 'split',
     section: '6.9',
     minutes: range(10),
@@ -623,6 +635,7 @@ export const sessions: SessionInput[] = [
   {
     id: 'split-side',
     name: 'Side-split block',
+    purpose: 'Flexibility toward the side split: the inner thighs and the hips.',
     kind: 'split',
     section: '6.9',
     minutes: range(10),
@@ -633,6 +646,7 @@ export const sessions: SessionInput[] = [
   {
     id: 'split-short',
     name: 'Both splits, short form',
+    purpose: 'Keeps both splits moving on a busy day: one short hold of each position.',
     kind: 'split',
     section: '6.9',
     minutes: range(10),

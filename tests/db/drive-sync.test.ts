@@ -254,6 +254,35 @@ describe('the first sync after signing in (D-071)', () => {
     expect(sharedFile(drive).stores.settings[0].startDate).toBe('2026-11-09')
   })
 
+  it('syncs the get-ready time, and reads a copy without it, or with an odd value, as the default (D-093)', async () => {
+    const drive = fakeDrive()
+    await startPlan('2026-11-02')
+    await done('2026-11-03')
+    await saveSettings({ prepS: 3 })
+    await exchange('token', drive)
+    expect(sharedFile(drive).stores.settings[0].prepS).toBe(3)
+    // A second phone signs in and gets it.
+    await anotherDevice(drive)
+    expect((await exchange('token', drive)).outcome).toBe('took-remote')
+    expect((await getSettings()).prepS).toBe(3)
+    // A phone still on an older version saves its settings: a newer record without the field. Nothing breaks; the
+    // time falls back to the default.
+    editShared(drive, (file) => {
+      delete file.stores.settings[0].prepS
+      file.stores.settings[0].updatedAt = '2030-01-01T00:00:00.000Z'
+    })
+    expect((await exchange('token', drive)).outcome).toBe('synced')
+    expect((await getSettings()).prepS).toBeUndefined()
+    expect([...(await getAllDays()).keys()]).toEqual(['2026-11-03'])
+    // A value this version cannot read (a later version's) reads as unset instead of refusing the copy.
+    editShared(drive, (file) => {
+      file.stores.settings[0].prepS = 'ten'
+      file.stores.settings[0].updatedAt = '2030-01-02T00:00:00.000Z'
+    })
+    expect((await exchange('token', drive)).outcome).toBe('synced')
+    expect((await getSettings()).prepS).toBeUndefined()
+  })
+
   it("replaces Drive's plan without progress with this phone's progress", async () => {
     const drive = fakeDrive()
     await startPlan('2026-11-23')

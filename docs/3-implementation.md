@@ -205,7 +205,7 @@ Phase 4; the Progress, Library and Settings tabs hold only what Phase 3 needs un
   stages applied.
 - Step kinds: reps, hold, interval, timed, stretch.
 - Timers based on timestamps, so they catch up after the app returns from the background.
-- Ten-second preparation after every Start that starts a timer, then the timer runs by itself; 10-s side changes (D-084, D-092).
+- A preparation after every Start that starts a timer, then the timer runs by itself, and the same pause for side changes: the get-ready time, a setting, 6 s unless changed (D-084, D-092, D-093).
 - Sound: audio unlocked on Start; tones; spoken cues, on until switched off, reading every countdown (D-072).
 - Screen: the wake lock, held by the root layout whenever the app is open (D-050), with a looping silent video as a
   fallback (D-072).

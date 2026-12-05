@@ -190,6 +190,23 @@ on Monday, Wednesday and Friday. The morning block's holds are light daily skill
 
 ## 6. The sessions in detail
 
+**What each session is for** (*our rule*). Today's cards show this line; the exercises are listed in the player and on
+the day page (D-094).
+
+| Session | Purpose |
+|---|---|
+| Morning block | A straight back, ready wrists, handstand practice and balance: a little every day, while fresh. |
+| Strength A | The whole body, legs first: jumping power, strong legs and hips, pushing and pulling, a strong back and trunk. |
+| Strength B | The upper body while the legs rest: shoulders for the handstand, the upper back, grip and a steady trunk. |
+| Strength C | The upper body while the legs rest: chest and arms, the upper back and the sides of the trunk. |
+| Brisk walk | Easy aerobic minutes for the heart and lungs while the legs recover. |
+| Intervals | The heart and lungs at their hardest, after jumps while fresh: aerobic fitness and leg power. |
+| Long outdoor | Endurance: a long, easy run in daylight that builds the heart, the lungs and the legs. |
+| Light | An easy day: a walk, both splits held a little longer, and a deep squat. |
+| Front-split block | Flexibility toward the front split: the hip flexors and the hamstrings. |
+| Side-split block | Flexibility toward the side split: the inner thighs and the hips. |
+| Both splits, short form | Keeps both splits moving on a busy day: one short hold of each position. |
+
 ### 6.1 Morning block — every day, 15 min
 
 | # | Exercise | Dose | Why |
@@ -199,7 +216,7 @@ on Monday, Wednesday and Friday. The morning block's holds are light daily skill
 | 3 | Wall angel | 8 slow | Shoulder blades down and back, arms overhead with the ribs down: the handstand shoulder position |
 | 4 | Back extension, arms in a W | 5 × 3–5 s hold | The UK consensus dose for the back extensors [ros2022]. Eight years after a back-extension programme, fewer spine bones had fractured: 1.6% against 4.3% [sinaki2002] |
 | 5 | Half-kneeling hip-flexor stretch | 30 s per side | Undoes sitting; prepares the front split's back leg |
-| 6 | Wrist prep | 90 s | Readies the wrists to carry body weight |
+| 6 | Wrist prep | 60 s | Readies the wrists to carry body weight |
 | 7 | Handstand practice at your level (§7.4) | Your level's holds, with rests: 3–6 min in all | A skill grows with frequency: little, often, and fresh (*our rule*) |
 | 8 | One-leg stance at your level (§7.12) | The level's time per leg (10–60 s) | At 51–75, people who could not stand 10 s on one leg died at a 1.84 times higher rate [araujo2022] |
 
@@ -220,7 +237,7 @@ Sunday's walk warms up the flexibility session.
 | Exercise | Dose | Why |
 |---|---|---|
 | Wall angel | 8 slow | Shoulder blades down and back, arms overhead with the ribs down: the handstand shoulder position |
-| Wrist warm-up | 90 s | Readies the wrists to carry body weight |
+| Wrist warm-up | 60 s | Readies the wrists to carry body weight |
 
 ### 6.3 Strength A — Monday, about 35 min after the warm-up
 

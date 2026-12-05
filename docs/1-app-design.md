@@ -78,7 +78,7 @@ open full screen above the tabs.
 ├────────────────────────────────────────┤
 │ STRENGTH A                   35 min    │  card: main session, warm-up included
 │ ◷ Lunch to mid-afternoon, 3–4 h after… │
-│ Jumps · Squat L1 · Push L3 · Row ...   │  current levels
+│ The whole body, legs first: jumping …  │  what the session is for (D-094)
 │ [ Start ]          [ Done as planned ] │
 ├────────────────────────────────────────┤
 │ FRONT SPLIT BLOCK            10 min    │
@@ -102,8 +102,9 @@ open full screen above the tabs.
 - **Cards in the order of the day:** morning block, main session, split block. Tuesday's main card is the brisk walk,
   titled "optional" (D-090). Each card shows when in the day
   it belongs (plan §4: after waking; lunch to mid-afternoon; right after the main session, in the same sitting, D-052),
-  its time, its exercises with their current ladder levels, **Start** (opens the player) and **Done as planned** (one tap). The main
-  card includes the session's warm-up.
+  its time, what the session is for in one line (D-094; the exercises and their levels are in the player and on the
+  day page), **Start** (opens the player) and **Done as planned** (one tap). The main card includes the session's
+  warm-up.
 - **Continue (D-078):** a session left in the player before its summary was saved (by the ✕, a swipe, or the phone
   closing the app) shows **Continue** in place of Start, beside **Done as planned**. Continue opens the player at the
   first unfinished step; Done as planned drops the left session. Only today's cards offer it.
@@ -158,9 +159,10 @@ open full screen above the tabs.
   exercise; two items are never shown as one.
 - **Every countdown is read out (D-072):** its start, its last three seconds ("Three, Two, One", with a tick) and its
   end ("Go", "Stop", "Done"), while spoken cues are on (the default).
-- **Preparation (D-084, D-092):** every Start that starts a timer is followed by 10 seconds of "Get ready" (timeline
-  lead-ins, timed steps such as the rope, walks and runs, and holds to the maximum); the timer then begins by itself,
-  and the preparation can be skipped. The pause to change sides in a per-side hold is 10 seconds too.
+- **Preparation (D-084, D-092, D-093):** every Start that starts a timer is followed by the get-ready time of "Get
+  ready" (timeline lead-ins, timed steps such as the rope, walks and runs, and holds to the maximum); the timer then
+  begins by itself, and the preparation can be skipped. The pause to change sides in a per-side hold is the same time.
+  It is a setting (Settings › Player: 3, 5, 6, 8 or 10 s), 6 s unless changed.
 - **Every rest can be skipped (D-072):** "Skip the rest" between sets, and in a timeline a Skip button on every rest,
   walk, side change and lead-in.
 - **Fixed doses (D-069):** no questions after an exercise and no rep or weight steppers; the session is the plan's.
@@ -216,8 +218,9 @@ the Tortoise Test button and the At-99 board (D-067).
 | Plan | Start date (the Monday of Week 1); "Restart from Week 0" on a chosen Monday (keeps history) |
 | Profile (on this phone only) | Birth year, sex, weight and height: all optional, used only for HRmax and Rockport |
 | Units | kg or lb; km or mi. One card |
+| Player | The get-ready time before every timer and to change sides: 3, 5, 6, 8 or 10 s, 6 s unless changed (D-093) |
 | Google Drive sync | The last sync's date and time, and nothing else to read; Sign in with Google, or Sync now and Sign out ([§10](#10-backup-and-restore), D-054, D-055) |
-| About | App version (built from git: major.minor and the commit count, with the commit hash; D-065), plan version; **the equipment**: a yoga mat, a jump rope and one pair of fixed dumbbells (7–15 kg each), with what is already at home (a wall, a chair, a sofa, thick books, a stair), so nothing else is bought (D-063); the number of sources with a link to their list in the repo (opens outside the app); the privacy statement (Google only after sign-in, a YouTube video only on a tap); the runtime libraries' licences |
+| About | App version (built from git: major.minor and the commit count, with the commit hash; D-065), plan version; **the equipment**: a yoga mat, a jump rope and one pair of fixed dumbbells (7–15 kg each), with what is already at home (a wall, a chair, a sofa, a stair), so nothing else is bought (D-063); the number of sources with a link to their list in the repo (opens outside the app); the privacy statement (Google only after sign-in, a YouTube video only on a tap); the runtime libraries' licences |
 | Reset | Delete all data (type DELETE to confirm) |
 
 ### 3.8 First run
@@ -257,7 +260,7 @@ Today ──┬─ Session player (full screen)
         └─ Day detail (yesterday / any past day)
 Week ───── Fixed schedule and day detail
 Progress ─ Numbers, milestones and badges (a badge's card)
-Settings ─ Profile / Units / Google Drive sync / About
+Settings ─ Profile / Units / Player / Google Drive sync / About
 ```
 
 ---
@@ -312,7 +315,7 @@ Settings ─ Profile / Units / Google Drive sync / About
 
 | Store | Key | Fields |
 |---|---|---|
-| `settings` | `"settings"` | startDate; profile {birthYear, sex, weightKg, heightCm} (all optional); units {mass, distance}; spokenCues (D-071). Records from before D-053 also held dumbbellKg, location, runDefault and reminders, and from before D-055 backup {lastAt, everyDays}; they are dropped when read |
+| `settings` | `"settings"` | startDate; profile {birthYear, sex, weightKg, heightCm} (all optional); units {mass, distance}; spokenCues (D-071); prepS, the get-ready seconds (D-093; unset = 6, a non-number reads as unset). Records from before D-053 also held dumbbellKg, location, runDefault and reminders, and from before D-055 backup {lastAt, everyDays}; they are dropped when read |
 | `days` | `YYYY-MM-DD` | morning {doneAt, steps}; main {doneAt, sessionId, variant (outdoor or indoor), minutes, distanceKm, effort 1–10 and note (no longer written since D-069), asPlanned (a one-tap "Done as planned"), steps}; split {doneAt, kind (front, side, both or long), steps}; folded (the "Make it a Shell day" tap); eating {mark (healthy or unhealthy), at, prev {mark, at} (the healthy mark an unhealthy tap replaced, for its Undo)}, null after an Undo of the only mark (D-079); sleep, for the night of this date's evening, {mark (onTime or late), at, prev {mark, at}} the same way (D-080). `steps` lists the step ids the player finished; without it the whole part counts (D-057). Records from before D-057 may hold paused; it is dropped when read |
 | `logs` | a random id, unique across devices; indexes on date and on ladder | date, sessionId, exerciseId, ladderId, level, sets [{seconds}] (reps, kg and feedback no longer written since D-069) |
 | `levels` | ladderId | level, since, history [{level, date}], askedAt, eased (D-069) |

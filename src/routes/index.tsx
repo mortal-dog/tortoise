@@ -11,11 +11,10 @@ import { dayTimes } from '@/data/week'
 import { adjustDose, dayTemplate, type PlanDay } from '@/lib/calendar'
 import { cn } from '@/lib/cn'
 import { compareDates, daysBetween, formatShort, type LocalDate } from '@/lib/dates'
-import { useLive } from '@/lib/live'
-import { minutesText, sessionOf, sessionSummary, splitKind, stepsFor } from '@/lib/plan-view'
+import { minutesText, sessionOf, splitKind, stepsFor } from '@/lib/plan-view'
 import { clearProgress, progressFor, pruneProgress } from '@/lib/play-progress'
-import { type DayRecord, type LevelRecord, nowIso, type Variant } from '@/lib/records'
-import { getLevels, raiseToStartLevels, type Slot, updateDay } from '@/lib/repo'
+import { type DayRecord, nowIso, type Variant } from '@/lib/records'
+import { raiseToStartLevels, type Slot, updateDay } from '@/lib/repo'
 import { type History, planDayOf, useHistory, useSettings, useToday } from '@/lib/use-app'
 
 export const Route = createFileRoute('/')({
@@ -55,7 +54,7 @@ function BeforeWeek0({ week0, t }: { week0: LocalDate; t: LocalDate }) {
       </Card>
       <Card>
         <h2 className="font-semibold tracking-wide text-primary uppercase">{morning.name}</h2>
-        <p className="mt-1 text-sm">{sessionSummary(morning, 'outdoor', new Map()).join(' · ')}</p>
+        <p className="mt-1 text-sm">{morning.purpose}</p>
       </Card>
     </main>
   )
@@ -69,7 +68,6 @@ interface TodayProps {
 
 function TodayPlan({ startDate, history, t }: TodayProps) {
   const pd = planDayOf(startDate, t)
-  const levels = useLive(getLevels, []) ?? new Map<string, LevelRecord>()
   const tmpl = dayTemplate(pd, plan.week)
   const day = history.days.get(t)
   const [variantChoice, setVariantChoice] = useState<Variant | null>(null)
@@ -123,7 +121,7 @@ function TodayPlan({ startDate, history, t }: TodayProps) {
         title={morning.name}
         when={dayTimes.morning}
         minutes={minutesText(morning.minutes)}
-        lines={[sessionSummary(morning, variant, levels, pd).join(' · ')]}
+        lines={[morning.purpose]}
         done={morningDone}
         onDone={() => void updateDay(t, (d) => ({ ...d, morning: { doneAt: nowIso() } }))}
         onUndo={() => void updateDay(t, (d) => ({ ...d, morning: null }))}
@@ -136,7 +134,7 @@ function TodayPlan({ startDate, history, t }: TodayProps) {
           title={tmpl.mainOptional ? `${main.name} · optional` : main.name}
           when={dayTimes.main}
           minutes={minutesText(sessionMinutes(main, pd, variant))}
-          lines={[sessionSummary(main, variant, levels, pd).join(' · ')]}
+          lines={[main.purpose]}
           done={mainDone}
           onDone={() => void markMain(main.id, main.hasVariants ? variant : undefined)}
           start={{ date: t, slot: 'main', sessionId: main.id, ...(main.hasVariants ? { variant } : {}) }}
@@ -154,7 +152,7 @@ function TodayPlan({ startDate, history, t }: TodayProps) {
           title={split.name}
           when={dayTimes.split}
           minutes={minutesText(split.minutes)}
-          lines={[sessionSummary(split, variant, levels, pd).join(' · ')]}
+          lines={[split.purpose]}
           done={splitDone}
           onDone={() =>
             void updateDay(t, (d) => ({ ...d, split: { doneAt: nowIso(), kind: splitKind(split.id) } }))

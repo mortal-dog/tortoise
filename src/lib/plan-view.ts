@@ -77,19 +77,6 @@ export function stepName(step: Step, levels: ReadonlyMap<string, LevelRecord>, d
   return 'Intervals'
 }
 
-/** The main work of a session, without warm-up and cool-down, as short names. */
-export function sessionSummary(
-  session: Session,
-  variant: Variant,
-  levels: ReadonlyMap<string, LevelRecord>,
-  day?: PlanDay,
-): string[] {
-  const steps = stepsFor(session, variant, day)
-  const main = steps.filter((s) => s.part === 'main' || s.part === 'split')
-  const names = (main.length ? main : steps).map((s) => stepName(s, levels, day))
-  return [...new Set(names)]
-}
-
 export function minutesText(r: { min: number; max: number }): string {
   return r.min === r.max ? `${r.min} min` : `${r.min}–${r.max} min`
 }

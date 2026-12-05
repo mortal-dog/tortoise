@@ -79,8 +79,8 @@ test('Strength A runs one exercise at a time with the rest timer, and saves the 
   await expect(page.getByTestId('unit-title')).toHaveText('Jump rope')
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(page.getByTestId('preparing')).toBeVisible()
-  await expect(page.getByRole('timer', { name: 'Preparation time left' })).toHaveText('0:10')
-  await page.clock.runFor(10_500)
+  await expect(page.getByRole('timer', { name: 'Preparation time left' })).toHaveText('0:06') // the default get-ready time (D-093)
+  await page.clock.runFor(6_500)
   await expect(page.getByTestId('preparing')).toHaveCount(0)
   await expect(page.getByRole('timer', { name: 'Elapsed' })).toBeVisible()
   await page.clock.runFor(2 * 60_000)
@@ -169,8 +169,9 @@ test('Strength A runs one exercise at a time with the rest timer, and saves the 
       }),
   )
   expect(level).toMatchObject({ level: 3, askedAt: '2026-12-28' })
-  await page.reload()
-  await expect(page.getByTestId('card-main')).toContainText('Push L3')
+  // The day page lists the new level (Today's card shows the session's purpose, D-094).
+  await page.goto('/day/2026-12-28')
+  await expect(page.getByTestId('day-part').nth(1)).toContainText('Push L3')
 })
 
 test('the 4 × 4 runs from timestamps through work and rest, and catches up after a jump', async ({
@@ -189,7 +190,7 @@ test('the 4 × 4 runs from timestamps through work and rest, and catches up afte
   await expect(page.getByTestId('unit-target')).toHaveText('4 × (4 min hard, 3 min easy)')
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(page.getByTestId('segment')).toHaveText('Get ready')
-  await page.clock.runFor(10_500)
+  await page.clock.runFor(6_500)
   await expect(page.getByTestId('segment')).toHaveText('Hard')
   await expect(page.getByTestId('segment-count')).toHaveText('Round 1 of 4')
   await page.clock.runFor(240_000)

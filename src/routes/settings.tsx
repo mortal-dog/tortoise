@@ -17,6 +17,7 @@ import {
   type LocalDate,
   weekday,
 } from '@/lib/dates'
+import { PREP_CHOICES, prepSeconds } from '@/lib/player'
 import type { SettingsRecord } from '@/lib/records'
 import { resetAll, saveSettings, startPlan } from '@/lib/repo'
 import { driveSignOut } from '@/lib/sync/sync'
@@ -40,6 +41,7 @@ function Settings() {
         <PlanSection settings={settings} t={t} />
         <ProfileSection settings={settings} />
         <UnitsSection settings={settings} />
+        <PlayerSection settings={settings} />
         <DriveCard />
         <AboutSection />
         <ResetCard
@@ -196,6 +198,22 @@ function UnitsSection({ settings }: { settings: SettingsRecord }) {
         ]}
         value={u.distance}
         onChange={(v) => void saveSettings((s) => ({ units: { ...s.units, distance: v } }))}
+      />
+    </Card>
+  )
+}
+
+/** The player's get-ready time (D-093): before every timer and between the sides of a hold; synced like every setting. */
+function PlayerSection({ settings }: { settings: SettingsRecord }) {
+  const value = String(prepSeconds(settings.prepS))
+  return (
+    <Card>
+      <SectionTitle>Player</SectionTitle>
+      <Choice
+        legend="Get-ready time, before every timer and to change sides"
+        options={PREP_CHOICES.map((s) => ({ value: String(s), label: `${s} s` }))}
+        value={value}
+        onChange={(v) => void saveSettings({ prepS: Number(v) })}
       />
     </Card>
   )

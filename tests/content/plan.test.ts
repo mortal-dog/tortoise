@@ -255,6 +255,14 @@ describe('against the plan text', () => {
     }
   })
 
+  it("has every session's purpose in the table at the top of §6, and nothing else (D-094)", () => {
+    const text = readRepoFile('docs/2-exercise-plan.md')
+    const start = text.indexOf('**What each session is for**')
+    const table = text.slice(start, text.indexOf('### 6.1', start))
+    const rows = [...table.matchAll(/^\| (?!Session |---)(.+?) \| (.+?) \|$/gm)].map((m) => [m[1], m[2]])
+    expect(rows).toEqual(plan.sessions.map((s) => [s.name, s.purpose]))
+  })
+
   it('gives every exercise a video except the everyday ones everyone knows (D-056)', () => {
     expect(plan.exercises.filter((e) => !e.video).map((e) => e.id)).toEqual([...NO_VIDEO])
   })

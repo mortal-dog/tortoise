@@ -165,6 +165,8 @@ export type SessionKind = z.infer<typeof SessionKind>
 export const Session = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
+  /** What the session is for, in a line: Today's card shows it in place of the exercises (D-094). */
+  purpose: z.string().min(1),
   kind: SessionKind,
   /** The plan section, e.g. "6.3". */
   section: z.string(),

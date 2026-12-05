@@ -48,7 +48,14 @@ function Play() {
   const units = useMemo(
     () =>
       ready && session && pd && levels
-        ? buildUnits({ session, variant: variant ?? 'outdoor', day: pd, levels, rules: plan.blockRules })
+        ? buildUnits({
+            session,
+            variant: variant ?? 'outdoor',
+            day: pd,
+            levels,
+            rules: plan.blockRules,
+            prepS: settings?.prepS,
+          })
         : null,
     [ready, session?.id, variant],
   )

@@ -82,7 +82,7 @@ describe('the spoken countdowns (D-072)', () => {
     expect(said).toEqual([])
   })
 
-  it('counts down for ten seconds after Start before a timed step starts by itself (D-084)', async () => {
+  it('counts down for the default 6 s after Start before a timed step starts by itself (D-084, D-093)', async () => {
     render(
       <UnitRunner
         unit={unit({ kind: 'timed', minutes: { min: 2, max: 2 }, target: '2 min', restS: 0 })}
@@ -92,8 +92,8 @@ describe('the spoken countdowns (D-072)', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     expect(screen.getByTestId('preparing')).toBeTruthy()
-    expect(screen.getByRole('timer', { name: 'Preparation time left' })).toHaveTextContent('0:10')
-    await wait(9_750)
+    expect(screen.getByRole('timer', { name: 'Preparation time left' })).toHaveTextContent('0:06')
+    await wait(5_750)
     expect(screen.getByTestId('preparing')).toBeTruthy()
     await wait(250)
     expect(screen.queryByTestId('preparing')).toBeNull()
@@ -101,17 +101,19 @@ describe('the spoken countdowns (D-072)', () => {
     expect(said).toEqual(['Three', 'Two', 'One', 'Go. 2 minutes'])
   })
 
-  it('counts down for ten seconds after Start before a hold to the maximum starts its stopwatch (D-084)', async () => {
+  it('counts down for the chosen get-ready time before a hold to the maximum starts its stopwatch (D-093)', async () => {
     render(
       <UnitRunner
-        unit={unit({ kind: 'hold', sets: 1, restS: 0, target: '1 × max' })}
+        unit={unit({ kind: 'hold', sets: 1, restS: 0, target: '1 × max', prepS: 8 })}
         spoken
         onComplete={() => undefined}
       />,
     )
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
-    expect(screen.getByRole('timer', { name: 'Preparation time left' })).toHaveTextContent('0:10')
-    await wait(10_000)
+    expect(screen.getByRole('timer', { name: 'Preparation time left' })).toHaveTextContent('0:08')
+    await wait(7_750)
+    expect(screen.getByTestId('preparing')).toBeTruthy()
+    await wait(250)
     expect(screen.queryByTestId('preparing')).toBeNull()
     expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy()
     expect(said).toEqual(['Three', 'Two', 'One', 'Go'])

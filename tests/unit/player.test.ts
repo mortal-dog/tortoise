@@ -8,6 +8,7 @@ import {
   holdSegments,
   pauseClock,
   position,
+  prepSeconds,
   repeatSegments,
   resumeClock,
   startClock,
@@ -180,15 +181,30 @@ describe('the step engine', () => {
 describe('timelines', () => {
   const segs = repeatSegments({ repeats: 2, workS: 60, restS: 30, workLabel: 'run', restLabel: 'walk' })
 
-  it('lead in with 10 s, then alternate work and rest, without a rest after the last', () => {
-    expect(segs.map((s) => `${s.kind}:${s.seconds}`)).toEqual(['ready:10', 'work:60', 'rest:30', 'work:60'])
+  it('lead in with the default get-ready time, 6 s, then alternate work and rest, without a rest after the last', () => {
+    expect(segs.map((s) => `${s.kind}:${s.seconds}`)).toEqual(['ready:6', 'work:60', 'rest:30', 'work:60'])
     expect(segs[1]?.label).toBe('Run')
-    expect(totalSeconds(segs)).toBe(160)
+    expect(totalSeconds(segs)).toBe(156)
+  })
+
+  it('take the get-ready time from Settings for the lead-in and the side change (D-093)', () => {
+    const h = holdSegments(1, 30, true, 20, 3)
+    expect(h.map((s) => `${s.kind}:${s.seconds}`)).toEqual(['ready:3', 'work:30', 'switch:3', 'work:30'])
+    expect(repeatSegments({ repeats: 1, workS: 60, restS: 0 }, 10)[0]?.seconds).toBe(10)
+  })
+
+  it('read the stored get-ready time leniently: a missing or odd value means 6 s (D-093)', () => {
+    expect(prepSeconds(undefined)).toBe(6)
+    expect(prepSeconds(3)).toBe(3)
+    expect(prepSeconds(4.6)).toBe(5)
+    expect(prepSeconds(-1)).toBe(6)
+    expect(prepSeconds(600)).toBe(6)
+    expect(prepSeconds(Number.NaN)).toBe(6)
   })
 
   it('find the position from elapsed time alone, so a phone back from the background lands right', () => {
     expect(position(segs, 0).index).toBe(0)
-    const p = position(segs, 10_000 + 70_000) // 70 s after the lead-in: 10 s into the walk
+    const p = position(segs, 6_000 + 70_000) // 70 s after the lead-in: 10 s into the walk
     expect(p.segment.kind).toBe('rest')
     expect(p.remainingMs).toBe(20_000)
     expect(p.workS).toBe(60)

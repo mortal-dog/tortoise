@@ -60,12 +60,26 @@ export interface Unit {
   segments?: Segment[]
   /** Whether finishing it writes a log. */
   logged: boolean
+  /** The get-ready seconds before its timer starts (D-093); PREP_DEFAULT_S when unset. */
+  prepS?: number
 }
 
-/** The preparation countdown before timed sets and timeline work (D-084). */
-export const READY_S = 10
-/** The pause to change sides in a per-side hold (D-084: 10 s, the owner's ask). */
-export const SWITCH_S = 10
+/**
+ * The get-ready time: the preparation before timed sets and timeline work, and the pause to change sides in a per-side
+ * hold. A setting since D-093 (`SettingsRecord.prepS`), 6 s unless changed (10 s under D-084 and D-092).
+ */
+export const PREP_DEFAULT_S = 6
+/** The choices Settings offers for the get-ready time (D-093). */
+export const PREP_CHOICES = [3, 5, 6, 8, 10] as const
+/**
+ * The get-ready seconds from the stored setting: a whole number from 0 to 60, else the default. Lenient on purpose: a
+ * value a later version stores never stops this one.
+ */
+export function prepSeconds(stored: number | undefined): number {
+  return typeof stored === 'number' && Number.isFinite(stored) && stored >= 0 && stored <= 60
+    ? Math.round(stored)
+    : PREP_DEFAULT_S
+}
 /** The rest between hold or stretch sets when the plan gives none (builder's ruling, D-040). */
 export const DEFAULT_HOLD_REST_S = 30
 
@@ -75,16 +89,19 @@ export interface BuildInput {
   day: PlanDay
   levels: ReadonlyMap<string, LevelRecord>
   rules: BlockRules
+  /** The get-ready seconds from Settings (D-093); PREP_DEFAULT_S when unset. */
+  prepS?: number
 }
 
 /** The units of a session, in order, with the week's changes applied. */
-export function buildUnits({ session, variant, day, levels, rules }: BuildInput): Unit[] {
-  const steps = stepsFor(session, variant, day)
-  return steps.map((step) => unitFor(step, { session, variant, day, levels, rules }))
+export function buildUnits(input: BuildInput): Unit[] {
+  const steps = stepsFor(input.session, input.variant, input.day)
+  return steps.map((step) => unitFor(step, input))
 }
 
 function unitFor(step: Step, input: BuildInput): Unit {
   const { session, day, levels, rules } = input
+  const prepS = prepSeconds(input.prepS)
   const ladder = step.ladderId ? laddersById.get(step.ladderId) : undefined
   const level = ladder ? stepLevel(step, ladder, levels, day) : undefined
   const exercise = exerciseFor(step, level)
@@ -98,6 +115,7 @@ function unitFor(step: Step, input: BuildInput): Unit {
     exercise,
     perSide: !!(step.perSide || level?.pass.perSide),
     logged: mainWork || step.part === 'split',
+    prepS,
   }
 
   // The interval session's main set follows the block's stage.
@@ -109,7 +127,7 @@ function unitFor(step: Step, input: BuildInput): Unit {
       target: repeatsText(set),
       sets: set.repeats,
       restS: set.restS,
-      segments: repeatSegments(set),
+      segments: repeatSegments(set, prepS),
       perSide: false,
     }
   }
@@ -127,7 +145,7 @@ function unitFor(step: Step, input: BuildInput): Unit {
         target: repeatsText(set),
         sets: set.repeats,
         restS: set.restS,
-        segments: repeatSegments(set),
+        segments: repeatSegments(set, prepS),
         perSide: false,
       }
     }
@@ -176,7 +194,7 @@ function unitFor(step: Step, input: BuildInput): Unit {
       sets,
       restS,
       holdS,
-      segments: holdS ? holdSegments(sets, holdS, perSide, restS) : undefined,
+      segments: holdS ? holdSegments(sets, holdS, perSide, restS, prepS) : undefined,
     }
   }
 
@@ -254,8 +272,8 @@ export function repeatsText(r: Repeats): string {
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** Work/rest cycles after a preparation countdown; no rest after the last one. */
-export function repeatSegments(r: Repeats): Segment[] {
-  const out: Segment[] = [{ kind: 'ready', seconds: READY_S, label: 'Get ready' }]
+export function repeatSegments(r: Repeats, prepS = PREP_DEFAULT_S): Segment[] {
+  const out: Segment[] = prepS > 0 ? [{ kind: 'ready', seconds: prepS, label: 'Get ready' }] : []
   for (let i = 1; i <= r.repeats; i++) {
     out.push({ kind: 'work', seconds: r.workS, label: cap(r.workLabel ?? 'work'), set: i })
     if (i < r.repeats && r.restS > 0) {
@@ -266,12 +284,18 @@ export function repeatSegments(r: Repeats): Segment[] {
 }
 
 /** Hold sets, each side in turn for a per-side hold, with a rest between sets. */
-export function holdSegments(sets: number, holdS: number, perSide: boolean, restS: number): Segment[] {
-  const out: Segment[] = [{ kind: 'ready', seconds: READY_S, label: 'Get ready' }]
+export function holdSegments(
+  sets: number,
+  holdS: number,
+  perSide: boolean,
+  restS: number,
+  prepS = PREP_DEFAULT_S,
+): Segment[] {
+  const out: Segment[] = prepS > 0 ? [{ kind: 'ready', seconds: prepS, label: 'Get ready' }] : []
   for (let i = 1; i <= sets; i++) {
     if (perSide) {
       out.push({ kind: 'work', seconds: holdS, label: 'Left side', set: i, side: 'left' })
-      out.push({ kind: 'switch', seconds: SWITCH_S, label: 'Change sides', set: i })
+      if (prepS > 0) out.push({ kind: 'switch', seconds: prepS, label: 'Change sides', set: i })
       out.push({ kind: 'work', seconds: holdS, label: 'Right side', set: i, side: 'right' })
     } else {
       out.push({ kind: 'work', seconds: holdS, label: 'Hold', set: i })

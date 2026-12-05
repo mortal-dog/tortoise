@@ -107,3 +107,5 @@ The stack is React 19, TypeScript, Vite, Tailwind, TanStack Router, zod, Vitest,
   forearm plank joined Wednesday (D-089), and Tuesday's run became an optional brisk walk (D-090). H1 became a 45-s high
   plank instead of daily push-ups (D-089); the strength ladders start at level 2 (D-091); every timer's Start and side
   change got 10 s (D-092).
+- **2026-12-04, later:** the get-ready time became a setting, 6 s unless changed (D-093); the wrist warm-up became 60 s;
+  Today's cards say what each session is for instead of listing its exercises (D-094).

@@ -18,10 +18,15 @@ test('the start questions set the run–walk step, and Progress shows the badges
   await page.getByRole('button', { name: 'Start the plan' }).click()
 
   // Week 1: the run starts at R4 (about 10 min), the other answers left at their lowest start at each ladder's floor (D-069, D-091).
+  // Today's card says what the session is for (D-094); the day page lists the exercises with their levels.
   await at(page, '2026-12-05') // Saturday: the long run
-  await expect(page.getByTestId('card-main')).toContainText('Run–walk R4')
-  await at(page, '2026-11-30')
-  await expect(page.getByTestId('card-main')).toContainText('Push L2')
+  await expect(page.getByTestId('card-main')).toContainText('Endurance: a long, easy run')
+  await expect(page.getByTestId('card-main')).not.toContainText('Run–walk')
+  await page.goto('/day/2026-12-05')
+  await expect(page.getByTestId('day-part').nth(1)).toContainText('Run–walk R4')
+  await page.goto('/day/2026-11-30')
+  await expect(page.getByTestId('day-part').nth(1)).toContainText('Push L2')
+  await page.goto('/')
   await expect(page.getByText(/Tortoise Test/)).toHaveCount(0)
 
   // Progress: the badges; no Shell, photos, trends, level charts (D-062), test or At-99 board (D-067).

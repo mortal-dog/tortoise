@@ -8,9 +8,9 @@ import {
   type Clock,
   clockText,
   elapsedMs,
+  PREP_DEFAULT_S,
   pauseClock,
   position,
-  READY_S,
   resumeClock,
   type Segment,
   startClock,
@@ -75,13 +75,13 @@ function restStart(restS: number, spoken: boolean): Clock {
 }
 
 /**
- * The preparation after every Start that starts a timer (D-084): READY_S seconds of "Get ready", its last three
- * seconds read out, then `onGo` with the moment it ended, so a phone back from the background starts on time.
+ * The preparation after every Start that starts a timer (D-084, D-093): the get-ready seconds of "Get ready", its last
+ * three seconds read out, then `onGo` with the moment it ended, so a phone back from the background starts on time.
  */
-function usePrep(spoken: boolean, onGo: (startedAt: number) => void) {
+function usePrep(spoken: boolean, prepS: number, onGo: (startedAt: number) => void) {
   const [prep, setPrep] = useState<Clock | null>(null)
   const now = useNow(prep !== null, 250)
-  const left = prep ? READY_S * 1000 - elapsedMs(prep, now) : 0
+  const left = prep ? prepS * 1000 - elapsedMs(prep, now) : 0
   const cued = useRef(-1)
   useEffect(() => {
     if (!prep) {
@@ -95,7 +95,7 @@ function usePrep(spoken: boolean, onGo: (startedAt: number) => void) {
     }
     if (left <= 0) {
       setPrep(null)
-      onGo(prep.startedAt + READY_S * 1000)
+      onGo(prep.startedAt + prepS * 1000)
     }
   })
   return {
@@ -354,7 +354,7 @@ function StopwatchRunner({ unit, spoken, onComplete }: RunnerProps) {
   const now = useNow(clock !== null || rest !== null)
   const restLeft = rest ? unit.restS * 1000 - elapsedMs(rest, now) : 0
   useRestCues(rest ? restLeft : null, spoken, () => setRest(null))
-  const prep = usePrep(spoken, (startedAt) => {
+  const prep = usePrep(spoken, unit.prepS ?? PREP_DEFAULT_S, (startedAt) => {
     playTone('start')
     if (spoken) speak('Go')
     setClock(startClock(startedAt))
@@ -425,7 +425,7 @@ function TimedRunner({ unit, spoken, onComplete }: RunnerProps) {
   const cued = useRef({ min: false, max: false })
   const minMs = (unit.minutes?.min ?? 0) * 60_000
   const maxMs = (unit.minutes?.max ?? 0) * 60_000
-  const prep = usePrep(spoken, (startedAt) => {
+  const prep = usePrep(spoken, unit.prepS ?? PREP_DEFAULT_S, (startedAt) => {
     playTone('start')
     if (spoken) speak(unit.minutes ? `Go. ${unit.minutes.min} minutes` : 'Go')
     setClock(startClock(startedAt))
