@@ -3,23 +3,30 @@
 <!-- Written only by the compact-ai skill. This repo is PUBLIC: project facts only, no personal facts (D-022), English
      only (the owner's words are quoted in English translation). -->
 
-## Open work and next steps (as of 2026-12-04, 19:18 ET)
+## Open work and next steps (as of 2026-12-04, 19:34 ET)
 
-- **Nothing in flight; the handoff sheet is empty.** Everything up to D-094 is built, pushed and live (`562c53e`).
-- **Live is `562c53e`** (up to D-094), published by the manual run 47453081324 (2026-12-05 00:17 UTC, 19:17 ET,
-  green) on the owner's picker "Run deploy now (Recommended)". Before it, `a866edb` (D-086 to D-092) went live by the
-  manual run 47449341214, after "i want to use new app immidiately".
+- **Nothing in flight; the handoff sheet is empty.** Everything up to D-095 is built, pushed and live (`16d4b33`).
+- **Live is `16d4b33`** (up to D-095), published by the manual run 47455079909 (2026-12-05 00:33 UTC, 19:33 ET,
+  green); the owner asked for it: "commit push and mannual trigger ci/cd". Before it, `562c53e` (D-093, D-094) went
+  live by the manual run 47453081324 and `a866edb` (D-086 to D-092) by 47449341214.
 - **Next for the owner (Phase 8):** on the phone, after the update: Strength ladders still at an untouched level 1 move
   to level 2 on opening Today (D-091); Tuesday shows "Brisk walk · optional"; every timer Start shows 6 s of "Get
-  ready", and Settings › Player changes it (D-093); Today's cards show one line of purpose, no exercise list (D-094).
+  ready", and Settings › Player changes it with − and +, 0–9 s (D-093, D-095); Today's cards show one line of purpose, no exercise list (D-094).
 - **D-093 (`562c53e`): the get-ready time is a setting, 6 s unless changed; the wrist warm-up is 60 s.** The owner: "10
   sec prepare time too long now. make it default to 6 seconds. and make it configurable in settings. and these new
   settings should be synced smoothly with old states in google drive. and wrist warm up 90 seconds is too .how about
   60 sec ?"
-  - Settings › Player (`settings.tsx` `PlayerSection`): 3, 5, 6, 8 or 10 s (`player.ts` `PREP_CHOICES`); one value for
+  - **D-095 (`16d4b33`) replaced the five choices:** the owner: "still use 6s as default, but lets add + and - button so
+    usuer can randomly define the any seconds between 0s upto 12 sec", then mid-turn "nope up to 9 seconds".
+    `PlayerSection` is a fieldset with − / + buttons (labels "Shorter/Longer get-ready time", disabled at the ends) and
+    an `<output data-testid="prep-seconds">`; each tap saves `prepSeconds(prepSeconds(s.prepS) ± 1)` as a function of
+    the stored record. `PREP_MIN_S 0`, `PREP_MAX_S 9`; `prepSeconds()` rounds and clamps to 0–9 (a stored 10 reads as
+    9), a non-number → 6. At 0 s `usePrep().begin` calls `onGo` at once and the segments have no ready or switch.
+    The first version below (D-093) offered 3, 5, 6, 8 or 10 s.
+  - Settings › Player (`settings.tsx` `PlayerSection`); one value for
     the Start preparation (`runners.tsx` `usePrep(spoken, prepS, onGo)`), timeline lead-ins and the change-sides pause
     (`repeatSegments(r, prepS)`, `holdSegments(…, prepS)`). `READY_S` and `SWITCH_S` are gone: `PREP_DEFAULT_S = 6`,
-    `prepSeconds(stored)` (a whole number 0–60, else 6). `BuildInput.prepS` from `settings.prepS` in the play route;
+    `prepSeconds(stored)` (0–9 since D-095, else 6). `BuildInput.prepS` from `settings.prepS` in the play route;
     each `Unit.prepS` carries it; a built session keeps its time (units are frozen).
   - Sync: `SettingsRecord.prepS: z.number().optional().catch(undefined)`: an old record or Drive copy reads unchanged
     (= 6 s); a non-number reads as unset instead of failing the copy. An older app version on another device strips the

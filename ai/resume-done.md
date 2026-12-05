@@ -1,6 +1,13 @@
 <!-- Finished handoff entries of this repo, newest first (protocol: ~/Repo/script/claude/resume.md).
      This repo is PUBLIC: no personal health or household facts in this file. -->
 
+## 2026-12-04: get-ready time by − and +, 0–9 s (D-095) — done 2026-12-04 19:34 ET
+
+- What: the owner: "still use 6s as default, but lets add + and - button so usuer can randomly define the any seconds
+  between 0s upto 12 sec", then "nope up to 9 seconds", then "commit push and mannual trigger ci/cd".
+- Steps: [x] stepper + clamp 0–9 + 0 s starts at once  [x] tests (301 Vitest, 19 e2e)  [x] docs + D-095
+  [x] commit, push (`16d4b33`)  [x] manual deploy run 47455079909 green  [x] compact
+
 ## 2026-12-04: configurable get-ready time (default 6 s), wrist warm-up 60 s, session purposes on Today (D-093, D-094) — done 2026-12-04 19:18 ET
 
 - What: the owner: "10 sec prepare time too long now. make it default to 6 seconds. and make it configurable in
