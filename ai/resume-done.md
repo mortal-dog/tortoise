@@ -1,6 +1,17 @@
 <!-- Finished handoff entries of this repo, newest first (protocol: ~/Repo/script/claude/resume.md).
      This repo is PUBLIC: no personal health or household facts in this file. -->
 
+## 2026-12-04: configurable get-ready time (default 6 s), wrist warm-up 60 s, session purposes on Today (D-093, D-094) — done 2026-12-04 19:18 ET
+
+- What: the owner: "10 sec prepare time too long now. make it default to 6 seconds. and make it configurable in
+  settings. and these new settings should be synced smoothly with old states in google drive. and wrist warm up 90
+  seconds is too .how about 60 sec ?"
+- Mid-turn ask: "in the today page wo don't need to list all exercises under monrning block , strenth, and both splits
+  short form etc. just tell what is the purpose this section of exercise" → D-094 (`Session.purpose`, plan §6 table).
+- Steps: [x] settings field + sync safety  [x] player uses it  [x] Settings UI  [x] wrist 60 s (plan doc + data)
+  [x] docs + D-093, D-094  [x] gates (299 Vitest, build, 19 e2e)  [x] commit, push (`562c53e`)
+  [x] manual deploy run 47453081324 green (owner's picker)  [x] compact
+
 ## 2026-12-04: finish another AI's half-done asks (D-086 to D-092) — done 2026-12-04 18:49 ET
 
 - What: the owner's six asks (10-s preparation and side changes, harder items, one item each with no alternatives but

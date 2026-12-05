@@ -93,3 +93,10 @@ no `generation` yet) and only if `tapUsed` is false; the armed tap sets it, a re
 the hidden frame never renews, so before this every hour any tap opened Google's window ("feels like a virus"). A test
 of the rationing must wait after `document.body.click()` (the popup opens after an awaited `loadGis()`); asserting at
 once passed even with the gate removed.
+
+**A new synced setting (D-093, 2026-12-04): optional, lenient, and lost to older versions.** `SettingsRecord.prepS` is
+`z.number().optional().catch(undefined)`: a record or Drive copy from before it reads unchanged, and a value it cannot
+read becomes unset instead of making `parseBackup` refuse the whole copy. An older app version strips unknown keys
+(zod), so a device not yet updated that saves its settings writes a newer record without the field, and every device
+falls back to the default until it updates (a tie on `updatedAt` keeps the stored record). Same for any new field in
+any record: never `.default()` a new field with a meaning the user chose, never make it required.

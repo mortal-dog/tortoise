@@ -3,15 +3,35 @@
 <!-- Written only by the compact-ai skill. This repo is PUBLIC: project facts only, no personal facts (D-022), English
      only (the owner's words are quoted in English translation). -->
 
-## Open work and next steps (as of 2026-12-04, 18:49 ET)
+## Open work and next steps (as of 2026-12-04, 19:18 ET)
 
-- **Nothing in flight; the handoff sheet is empty.** Everything up to D-092 is built, pushed and live (`a866edb`).
-- **Live is `a866edb`** (up to D-092), published by the manual run 47449341214 (2026-12-04 23:46 UTC, 18:46 ET,
-  green) on the owner's picker "Run deploy now (Recommended)", after "i want to use new app immidiately". `396f5b8`
-  (D-083 to D-085) had gone live with the scheduled run of 21:27 UTC.
+- **Nothing in flight; the handoff sheet is empty.** Everything up to D-094 is built, pushed and live (`562c53e`).
+- **Live is `562c53e`** (up to D-094), published by the manual run 47453081324 (2026-12-05 00:17 UTC, 19:17 ET,
+  green) on the owner's picker "Run deploy now (Recommended)". Before it, `a866edb` (D-086 to D-092) went live by the
+  manual run 47449341214, after "i want to use new app immidiately".
 - **Next for the owner (Phase 8):** on the phone, after the update: Strength ladders still at an untouched level 1 move
-  to level 2 on opening Today (D-091); Tuesday shows "Brisk walk · optional"; every timer Start shows 10 s of "Get
-  ready".
+  to level 2 on opening Today (D-091); Tuesday shows "Brisk walk · optional"; every timer Start shows 6 s of "Get
+  ready", and Settings › Player changes it (D-093); Today's cards show one line of purpose, no exercise list (D-094).
+- **D-093 (`562c53e`): the get-ready time is a setting, 6 s unless changed; the wrist warm-up is 60 s.** The owner: "10
+  sec prepare time too long now. make it default to 6 seconds. and make it configurable in settings. and these new
+  settings should be synced smoothly with old states in google drive. and wrist warm up 90 seconds is too .how about
+  60 sec ?"
+  - Settings › Player (`settings.tsx` `PlayerSection`): 3, 5, 6, 8 or 10 s (`player.ts` `PREP_CHOICES`); one value for
+    the Start preparation (`runners.tsx` `usePrep(spoken, prepS, onGo)`), timeline lead-ins and the change-sides pause
+    (`repeatSegments(r, prepS)`, `holdSegments(…, prepS)`). `READY_S` and `SWITCH_S` are gone: `PREP_DEFAULT_S = 6`,
+    `prepSeconds(stored)` (a whole number 0–60, else 6). `BuildInput.prepS` from `settings.prepS` in the play route;
+    each `Unit.prepS` carries it; a built session keeps its time (units are frozen).
+  - Sync: `SettingsRecord.prepS: z.number().optional().catch(undefined)`: an old record or Drive copy reads unchanged
+    (= 6 s); a non-number reads as unset instead of failing the copy. An older app version on another device strips the
+    field (zod) and, if it saves its settings, its newer record resets the time to 6 s until it updates (minor,
+    accepted, in D-093). Tested in `tests/db/drive-sync.test.ts`.
+  - Wrist: both `wrist-prep` steps (morning step 6 and the Strength B/C warm-up) 60 s, plan §6.1 and §6.2.
+- **D-094 (`562c53e`): Today's cards show what each session is for.** The owner: "in the today page wo don't need to
+  list all exercises under monrning block , strenth, and both splits short form etc. just tell what is the purpose
+  this section of exercise. because when we start we will see the detail list of excercise theyre". `Session.purpose`
+  (required, schema) for all 11 sessions, in the table at the top of plan §6 (content test in `plan.test.ts`); shown by
+  `index.tsx` on the three cards and the first-run card; `sessionSummary()` removed. The day page and the player still
+  list the exercises with levels (e2e checks levels on `/day/<date>` now).
 - **2026-12-04: another AI (Copilot in VS Code) did part of the owner's asks; this session reviewed and finished it.**
   The owner's asks, in his words: "1. increase internal switch or prepare duration from 3 or 5 seconds to 10 seconds.
   and add 10 seconds prepared time after each start button. 2. some exercise items are too simple so make them harder.
@@ -33,7 +53,7 @@
     missing one (content tests guarantee none).
   - **D-088** leg training (strength, running, jumping; not balance or split mobility) a day apart: Mon Strength A,
     Thu intervals, Sat long run. Strength B (Wed: pike push-up hold, row, farmer carry, forearm plank) and C (Fri:
-    push-up one level above Monday's, row, side plank) are upper body with an upper warm-up (wall angel 8, wrist 90 s);
+    push-up one level above Monday's, row, side plank) are upper body with an upper warm-up (wall angel 8, wrist 60 s since D-093);
     Saturday has no rows or farmer holds; the easy run left (its sources lee2014, pedisic2020 moved to the long run's
     why). A content test checks the leg days are 2+ days apart around the week.
   - **D-089** (owner's pickers) H1 = high plank 3 × 45 s again (exercise `hand-plank`, NASM video `MDxfAuBbHHA`
@@ -50,8 +70,9 @@
     floor when no level is stored (used by `currentLevel` and `checkInsDue`); `levelsToRaise()` + `repo.ts`
     `raiseToStartLevels()` (called from Today) lift a stored level below the floor with one history entry to the floor,
     once; a level a check-in set stays. Data-derived, no new synced field, so safe with Drive sync and older versions.
-  - **D-092** a 10-s "Get ready" after every Start that starts a timer (`runners.tsx` `usePrep()` + `PrepView`, in the
-    timed and stopwatch runners; timelines already lead in with READY_S), SWITCH_S 10 (was 5); the squat merge,
+  - **D-092** a "Get ready" after every Start that starts a timer (`runners.tsx` `usePrep()` + `PrepView`, in the
+    timed and stopwatch runners; timelines already lead in with one), and the side change, both 10 s then (6 s and a
+    setting since D-093); the squat merge,
     `Unit.stepIds` and `warmupReps` are gone (`Unit.exercise.stepId` is the step); the splits' holds and chair support
     fixed, depth progresses to a 5–7 stretch; sync: no record schema changed, old `easy-run` day records still count as
     runs (`kindOf` fallback), a session left half way under old unit ids starts over, and an old Tuesday run no longer
