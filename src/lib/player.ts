@@ -66,19 +66,19 @@ export interface Unit {
 
 /**
  * The get-ready time: the preparation before timed sets and timeline work, and the pause to change sides in a per-side
- * hold. A setting since D-093 (`SettingsRecord.prepS`), 6 s unless changed (10 s under D-084 and D-092).
+ * hold. A setting since D-093 (`SettingsRecord.prepS`), 6 s unless changed (10 s under D-084 and D-092); Settings
+ * steps it by a second from 0 (no preparation) to 9 (D-095).
  */
 export const PREP_DEFAULT_S = 6
-/** The choices Settings offers for the get-ready time (D-093). */
-export const PREP_CHOICES = [3, 5, 6, 8, 10] as const
+export const PREP_MIN_S = 0
+export const PREP_MAX_S = 9
 /**
- * The get-ready seconds from the stored setting: a whole number from 0 to 60, else the default. Lenient on purpose: a
- * value a later version stores never stops this one.
+ * The get-ready seconds from the stored setting: rounded to a whole number and held within 0–9; anything that is not
+ * a number means the default. Lenient on purpose: a value a later version stores never stops this one.
  */
 export function prepSeconds(stored: number | undefined): number {
-  return typeof stored === 'number' && Number.isFinite(stored) && stored >= 0 && stored <= 60
-    ? Math.round(stored)
-    : PREP_DEFAULT_S
+  if (typeof stored !== 'number' || !Number.isFinite(stored)) return PREP_DEFAULT_S
+  return Math.min(PREP_MAX_S, Math.max(PREP_MIN_S, Math.round(stored)))
 }
 /** The rest between hold or stretch sets when the plan gives none (builder's ruling, D-040). */
 export const DEFAULT_HOLD_REST_S = 30

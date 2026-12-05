@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Minus, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { DriveCard } from '@/components/settings/DriveCard'
 import { Choice, inputClass, numberIn, SavedField, SectionTitle } from '@/components/settings/fields'
@@ -17,7 +17,7 @@ import {
   type LocalDate,
   weekday,
 } from '@/lib/dates'
-import { PREP_CHOICES, prepSeconds } from '@/lib/player'
+import { PREP_MAX_S, PREP_MIN_S, prepSeconds } from '@/lib/player'
 import type { SettingsRecord } from '@/lib/records'
 import { resetAll, saveSettings, startPlan } from '@/lib/repo'
 import { driveSignOut } from '@/lib/sync/sync'
@@ -203,18 +203,45 @@ function UnitsSection({ settings }: { settings: SettingsRecord }) {
   )
 }
 
-/** The player's get-ready time (D-093): before every timer and between the sides of a hold; synced like every setting. */
+/**
+ * The player's get-ready time (D-093, D-095): before every timer and between the sides of a hold, 0–9 s by − and +;
+ * synced like every setting. Each tap steps from the stored value, so quick taps never undo each other.
+ */
 function PlayerSection({ settings }: { settings: SettingsRecord }) {
-  const value = String(prepSeconds(settings.prepS))
+  const value = prepSeconds(settings.prepS)
+  const step = (by: number) => void saveSettings((s) => ({ prepS: prepSeconds(prepSeconds(s.prepS) + by) }))
   return (
     <Card>
       <SectionTitle>Player</SectionTitle>
-      <Choice
-        legend="Get-ready time, before every timer and to change sides"
-        options={PREP_CHOICES.map((s) => ({ value: String(s), label: `${s} s` }))}
-        value={value}
-        onChange={(v) => void saveSettings({ prepS: Number(v) })}
-      />
+      <fieldset className="mt-2">
+        <legend className="text-sm">Get-ready time, before every timer and to change sides</legend>
+        <div className="mt-1 flex items-center gap-3">
+          <Button
+            variant="quiet"
+            aria-label="Shorter get-ready time"
+            disabled={value <= PREP_MIN_S}
+            onClick={() => step(-1)}
+            className="size-11 p-0"
+          >
+            <Minus aria-hidden className="size-5" />
+          </Button>
+          <output
+            className="min-w-16 text-center font-semibold text-2xl tabular-nums"
+            data-testid="prep-seconds"
+          >
+            {value} s
+          </output>
+          <Button
+            variant="quiet"
+            aria-label="Longer get-ready time"
+            disabled={value >= PREP_MAX_S}
+            onClick={() => step(1)}
+            className="size-11 p-0"
+          >
+            <Plus aria-hidden className="size-5" />
+          </Button>
+        </div>
+      </fieldset>
     </Card>
   )
 }

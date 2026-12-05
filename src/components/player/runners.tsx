@@ -101,7 +101,8 @@ function usePrep(spoken: boolean, prepS: number, onGo: (startedAt: number) => vo
   return {
     preparing: prep !== null,
     left,
-    begin: () => setPrep(startClock(Date.now())),
+    // A get-ready time of 0 s (D-095) starts the timer at once.
+    begin: () => (prepS > 0 ? setPrep(startClock(Date.now())) : onGo(Date.now())),
     skip: () => {
       setPrep(null)
       onGo(Date.now())

@@ -120,6 +120,21 @@ describe('the spoken countdowns (D-072)', () => {
   })
 })
 
+describe('a get-ready time of 0 s (D-095)', () => {
+  it('starts a timed step at once, with no preparation', () => {
+    render(
+      <UnitRunner
+        unit={unit({ kind: 'timed', minutes: { min: 2, max: 2 }, target: '2 min', restS: 0, prepS: 0 })}
+        spoken={false}
+        onComplete={() => undefined}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    expect(screen.queryByTestId('preparing')).toBeNull()
+    expect(screen.getByTestId('timed-target')).toHaveTextContent('Planned: 2 min')
+  })
+})
+
 describe('skipping in a timeline (D-072)', () => {
   it('skips a rest between holds and goes on to the next hold', async () => {
     const segments = holdSegments(2, 5, false, 60)

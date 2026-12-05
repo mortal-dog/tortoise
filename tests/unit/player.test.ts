@@ -193,13 +193,20 @@ describe('timelines', () => {
     expect(repeatSegments({ repeats: 1, workS: 60, restS: 0 }, 10)[0]?.seconds).toBe(10)
   })
 
-  it('read the stored get-ready time leniently: a missing or odd value means 6 s (D-093)', () => {
+  it('read the stored get-ready time leniently: whole seconds within 0–9, anything else 6 s (D-093, D-095)', () => {
     expect(prepSeconds(undefined)).toBe(6)
+    expect(prepSeconds(0)).toBe(0)
     expect(prepSeconds(3)).toBe(3)
+    expect(prepSeconds(9)).toBe(9)
     expect(prepSeconds(4.6)).toBe(5)
-    expect(prepSeconds(-1)).toBe(6)
-    expect(prepSeconds(600)).toBe(6)
+    expect(prepSeconds(-1)).toBe(0)
+    expect(prepSeconds(12)).toBe(9)
     expect(prepSeconds(Number.NaN)).toBe(6)
+  })
+
+  it('leave out the lead-in and the side change at a get-ready time of 0 s (D-095)', () => {
+    const h = holdSegments(1, 30, true, 20, 0)
+    expect(h.map((s) => s.kind)).toEqual(['work', 'work'])
   })
 
   it('find the position from elapsed time alone, so a phone back from the background lands right', () => {

@@ -100,6 +100,14 @@ test('Settings keeps the data only through the Google Drive sync: no backup file
   await expect(page.getByRole('heading', { name: 'Backup file' })).toHaveCount(0)
   await expect(page.getByLabel('Backup file to import')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Back up now' })).toHaveCount(0)
+  // The get-ready time: 6 s unless changed, stepped by a second within 0–9 (D-093, D-095).
+  const prep = page.getByTestId('prep-seconds')
+  await expect(prep).toHaveText('6 s')
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Longer get-ready time' }).click()
+  await expect(prep).toHaveText('9 s')
+  await expect(page.getByRole('button', { name: 'Longer get-ready time' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Shorter get-ready time' }).click()
+  await expect(prep).toHaveText('8 s')
   // About names the three things to have (D-063).
   await expect(page.getByTestId('equipment').getByRole('listitem')).toHaveText([
     'A yoga mat',
