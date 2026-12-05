@@ -5,6 +5,13 @@
 
 # In progress
 
-**Current: empty.**
+## 2026-12-04: configurable preparation time (default 6 s), wrist warm-up 60 s
+
+- What: the owner: "10 sec prepare time too long now. make it default to 6 seconds. and make it configurable in
+  settings. and these new settings should be synced smoothly with old states in google drive. and wrist warm up 90
+  seconds is too .how about 60 sec ?"
+- Steps: [ ] settings field + sync safety  [ ] player uses it  [ ] Settings UI  [ ] wrist 60 s (plan doc + data)
+  [ ] docs + D-093  [ ] gates  [ ] commit, push  [ ] compact
+
 
 ---
