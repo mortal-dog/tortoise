@@ -3,12 +3,28 @@
 <!-- Written only by the compact-ai skill. This repo is PUBLIC: project facts only, no personal facts (D-022), English
      only (the owner's words are quoted in English translation). -->
 
-## Open work and next steps (as of 2026-12-07, 20:10 ET)
+## Open work and next steps (as of 2026-12-18)
 
-- **Nothing in flight; the handoff sheet is empty.** Everything up to D-100 is built and pushed (`04ebc84`); live is
-  `0d4b7b2` (up to D-098, published by the scheduled runs 47702686529, 2026-12-06 21:15 UTC, and 47747236517,
-  2026-12-07 04:09 UTC) until the next scheduled CI/CD run publishes `main`. The schedule's times are 13:07 and 23:07
-  UTC, but GitHub started these runs hours late (21:15 and 04:09 UTC). No manual deploy run was asked for.
+- **Nothing in flight; the handoff sheet is empty.** Everything up to D-103 is pushed (`9688014`). Live is `701e685`
+  (the app up to D-100), published by the scheduled runs, the latest 50356172186 (2026-12-18 18:03 UTC, success); the
+  next scheduled run publishes `9688014`, whose CI is the first with `pnpm run init --frozen-lockfile` and pnpm
+  12.30.1 (D-102): if that run fails at setup, look there first. The schedule's times are 13:07 and 23:07 UTC, but
+  GitHub starts the runs hours late. No manual deploy run was asked for.
+- **D-102 (`9688014`): `pnpm run init` sets up a checkout** (`scripts/init-pnpm.mjs`, the same script as the owner's
+  French and ib repos, Biome-formatted here). It reads pnpm's version on PATH from an empty temp folder; older than
+  `package.json`'s `packageManager` pin, it runs `pnpm self-update`; newer, it moves the pin up, installs, and puts the
+  old pin and lockfile back if that install fails; `--frozen-lockfile` demands the exact pin (CI uses it).
+  `pnpm-workspace.yaml` (`pmOnFail: warn`, `verifyDepsBeforeRun: false`) and `.npmrc`
+  (`manage-package-manager-versions=false`, for pnpm 10) let pnpm reach the script while the versions differ: without
+  them pnpm 12 on an Intel Mac stopped every command (`ERR_PNPM_PNPM_ENGINE_NO_NATIVE_BINARY`: `@pnpm/exe@11.20.0`
+  has no darwin-x64 binary). The pin moved 11.20.0 → 12.30.1; pnpm 12 writes its own pin as a first YAML document at
+  the head of `pnpm-lock.yaml`, and the dependency document after it was byte-identical.
+- **D-103 (`9688014`): no `.claude/`, no repo copy of `compact-ai`, no `ai/resume-done.md`.** The owner: "do same
+  thing as in french repo, delete .claude folder, compact-ai skill and resume-done.md file and update AGENTS.md to find
+  skills in .github. claude also read AGENTS.md so we don't need .claude folder". `compact-ai` is the shared
+  `~/Repo/script/.github/skills/compact-ai/SKILL.md`, with this repo's settings in `AGENTS.md` ("compact-ai
+  settings"); repo skills, if any, go in `.github/skills/<name>/SKILL.md` (none today); `.gitignore` ignores all of
+  `.claude/`. The old finished handoff entries moved unchanged to `ai/archive/resume/01.md`.
 - **D-099 (`04ebc84`): a day is done or it is not; no day status in between.** The owner (translated): "no Shell day;
   remove the key word Shell day cleanly everywhere; a day where not everything is finished is not finished, only
   everything finished counts as finished, with no Shell day in between". His picker "All three cards done
@@ -474,7 +490,8 @@
   CI/CD "like the other repos: runs automatically twice a day, manual deploy supported. That saves GitHub Actions quota,
   and we can push any number of times without triggering a run." Details and how to test a workflow change without
   deploying: `ai/memory/ci-pipeline.md`.
-- **Pushes (D-064, AGENTS.md rule 9):** every finished job ends with commit, push to `main` and `compact-ai`, unasked,
+- **Pushes (D-064, AGENTS.md rule 9):** every finished job ends with commit, push to `main` and the shared `compact-ai`
+  (`~/Repo/script/.github/skills/compact-ai/SKILL.md`, D-103), unasked,
   once the full gates are green (the owner: "every time, commit, push and compact; no special instruction from me
   needed, it is the default routine"; his picker: this repo only). A scheduled run then publishes `main`. A manual run
   that deploys still needs his yes in a picker; a run with `-f deploy=false`, or on a branch, never deploys. Do not
@@ -491,7 +508,7 @@
   fetch: `ai/memory/reading-sources-raw.md`.
 - **Docs and data change together:** a plan change updates `docs/2-exercise-plan.md`, `src/data/` and (for a number)
   `docs/sources.md` in one commit; `tests/content/verbatim.test.ts` catches drift.
-- **Decisions** get a D-number in `docs/decisions.md`; **the next is D-101**. Entries sit in the section of their topic
+- **Decisions** get a D-number in `docs/decisions.md`; **the next is D-104**. Entries sit in the section of their topic
   (CI rulings under "Building and the repo"). The docs guard requires the numbers with no gap, so parallel sessions'
   entries are renumbered after main's at merge (done for D-042 and D-043; D-047 and D-048 were reserved up front).
 - **Settings saves:** `saveSettings` reads and writes the record in one transaction; a nested field (profile, units)
@@ -647,7 +664,7 @@
   (D-015); Week 0 at half volume, all levels 1, one start question since D-056 (D-030); plan repairs (D-031).
 - **Stack (D-016):** TypeScript 7.0.2, React 19.3.1, Vite 8.3.8, Tailwind CSS 4.3.5, TanStack Router 1.170.46 (plugin
   1.169.0), zod 4.6.7, lucide-react 1.77.0, Biome 2.6.8, Vitest 5.1.1, Playwright 1.65.1, jsdom 31.0.1,
-  fake-indexeddb 6.2.8, Node 24, pnpm 11.20.0. First-party service worker (D-017); hand-made SVG charts (D-019).
+  fake-indexeddb 6.2.8, Node 24, pnpm 11.20.0 (12.30.1 since D-102). First-party service worker (D-017); hand-made SVG charts (D-019).
 - **Building rulings:** D-036 (Phase 0), D-037 (Phases 2–3), D-038 (Phase 1 gaps), D-039 (CI/CD, owner), D-040
   (player), D-041 (test wizard, Progress), D-042 (settings, backup, reminders), D-043 (library, content), D-044
   (spoken coaching, photos; weather not built), D-045 (owner: no weather hint; video links as chosen), D-046 (CI gates
@@ -696,7 +713,7 @@
   not a step before, and earnable at all (D-068); `unit/progression.test.ts` the check-in turns; `db/milestone-repo`
   the start levels and awards; screenshots land
   in `test-results/`).
-- `scripts/` `make-icons.mjs`, `guard-hash.mjs`, `guard-key.mjs`, `vite-pwa-plugin.ts`.
+- `scripts/` `init-pnpm.mjs` (D-102), `make-icons.mjs`, `guard-hash.mjs`, `guard-key.mjs`, `vite-pwa-plugin.ts`.
 - Commits of 2026-11-22: `35f88ff` CI/CD, `d8e112c` Phase 4, `97cd9a1` Phase 6, `c332503` Phase 7, `7f3b5be` Phase 5,
   `a9153fc` Phase 9 offline parts, `bd7a9b8` D-045; afternoon: `7f2ef15` the settings race, `e64c8ed` CI side by side
   (D-046), `856d3d7` the install card (D-047), `af76e29` the glass (D-048), `5a32c8d` CI e2e at 1x (D-049), `3fa4a81`

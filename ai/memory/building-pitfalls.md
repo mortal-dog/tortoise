@@ -99,3 +99,10 @@ work).
 - **Timeouts under machine load (2026-12-04):** with the Mac swapping (load average 100–260) four heavy e2e tests hit
   30 s and `dates.test.ts` its 5 s; nothing in the change caused it. Check `uptime` / `sysctl vm.swapusage`, then run
   the same gates with `pnpm test --maxWorkers=2` and `pnpm e2e --workers=1`.
+  Again on 2026-12-18 on an Intel Mac, with no app code changed: a full `pnpm e2e` failed 2 of 22 each time, different
+  ones per run (`player.spec.ts:69` read the get-ready timer after it left `0:06`; `daily-loop.spec.ts:156`; the
+  dark-theme screens), and both failing tests passed alone with `--workers=1`.
+- **A new machine (2026-12-18):** run `pnpm run init` (D-102; `node scripts/init-pnpm.mjs` works when pnpm itself
+  refuses), then `pnpm exec playwright install webkit` (otherwise every e2e fails at once with "Executable doesn't
+  exist … ms-playwright/webkit-…"), and copy `.guard-key` in (otherwise `tests/guard/personal-terms.test.ts` fails:
+  "The guard key is missing"); the key is not on every machine and is never committed.

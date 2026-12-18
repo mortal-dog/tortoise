@@ -5,7 +5,8 @@ metadata:
   type: feedback
 ---
 
-When a job's gates are green: commit, push to `main`, then run the `compact-ai` skill, all without waiting for the
+When a job's gates are green: commit, push to `main`, then run the shared `compact-ai` skill
+(`~/Repo/script/.github/skills/compact-ai/SKILL.md`, D-103), all without waiting for the
 owner to say so. The owner, 2026-11-23 (translated): "record this rule: every time, commit, push and compact; no special
 instruction from me needed, it is the default routine." His picker: **this repo only**; other repos keep the global
 rules (a push that deploys needs his yes; compact-ai only when asked).
