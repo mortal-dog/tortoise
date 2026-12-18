@@ -29,7 +29,7 @@ TypeScript 7 were already out on that day) and writes the pinned versions into D
 | Lint and format | Biome | The owner's existing stack; never apply `--unsafe` fixes unread |
 | Unit and component tests | Vitest 4, Testing Library, jsdom, fake-indexeddb | The owner's existing stack; fake-indexeddb runs the real database code under Node |
 | End-to-end tests | Playwright with WebKit and an iPhone device profile | WebKit is the engine closest to iPhone Safari |
-| Package manager | pnpm | The owner's existing stack |
+| Package manager | pnpm, its exact version pinned in `package.json`'s `packageManager`; `pnpm run init` sets up a machine (D-102) | The owner's existing stack; the same setup command as the owner's other repos |
 | Hosting | GitHub Pages from this public repo, custom domain tortoise.doctornova.net | Public repos use no billed Actions minutes on standard runners |
 
 **Runtime dependencies:** react, react-dom, @tanstack/react-router, zod, lucide-react. Nothing else ships to the phone.
@@ -43,7 +43,7 @@ tortoise/
 ├─ AGENTS.md                 rules for AI sessions in this repo
 ├─ README.md
 ├─ docs/                     the plan (this folder)
-├─ ai/                       handoff sheet; now.md and memory/ (written only by compact-ai)
+├─ ai/                       handoff sheet; now.md and memory/ (written only by compact-ai); archive/ (frozen history)
 ├─ public/                   icons, manifest, robots.txt
 ├─ src/
 │  ├─ routes/                screens (TanStack Router, file-based)

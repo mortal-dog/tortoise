@@ -1,0 +1,4 @@
+# Let `pnpm run init` compare versions before pnpm downloads a project binary.
+pmOnFail: warn
+# The init script chooses the version before any dependency install.
+verifyDepsBeforeRun: false

@@ -17,8 +17,9 @@ phone checks, is next. See `docs/3-implementation.md`.
 | `docs/decisions.md` | Every decision as a D-number (the next number is at the top) |
 | `docs/sources.md` | Every source, with the finding read in its raw text |
 | `ai/now.md`, `ai/memory/` | The current state and the project's facts; **read them, and `ai/resume.md`'s in-progress section, at the start of every session** (no hook injects them) |
-| `ai/resume.md` | The handoff sheet (global §0); finished entries move to `ai/resume-done.md` |
-| `.github/skills/` | The skills, for any agent (`compact-ai` among them); Claude Code reaches each through the link `.claude/skills/<name>` (D-101) |
+| `ai/resume.md` | The handoff sheet (global §0); a finished entry is cleared, its lasting effect written into `ai/now.md` or `ai/memory/` |
+| `ai/archive/` | Frozen history: the old finished handoff entries in `ai/archive/resume/`; never deleted to make room |
+| `.github/skills/<name>/SKILL.md` | This repo's own skills, for any agent, when it has any (none today). `compact-ai` is the shared one at `~/Repo/script/.github/skills/compact-ai/SKILL.md`; no copy or link here (D-103) |
 | `src/data/` | The plan as data (schema, sessions, ladders, milestones, energy, sources); changes with the plan docs (rule 6) |
 | `src/lib/` | The rules as pure functions (calendar, day status and streak, check-ins, milestones, badges, calories) and the IndexedDB layer |
 | `src/routes/`, `src/components/` | The screens (TanStack Router, file-based) |
@@ -53,7 +54,7 @@ phone checks, is next. See `docs/3-implementation.md`.
 8. **Publishing:** CI/CD (`.github/workflows/ci.yml`) runs twice a day and by hand, never on a push (D-039); a scheduled
    run publishes whatever is on `main`.
 9. **Finish every job with commit, push and compact, unasked (D-064).** When a job's gates are green: commit, push to
-   `main`, then run the `compact-ai` skill (`.github/skills/compact-ai/SKILL.md`). The owner: "record this rule: every time, commit, push and compact; no
+   `main`, then run the shared `compact-ai` skill (`~/Repo/script/.github/skills/compact-ai/SKILL.md`, with the settings below). The owner: "record this rule: every time, commit, push and compact; no
    special instruction from me needed, it is the default routine" (his picker: this repo only). It replaces, here only,
    the picker before a push to `main` and the global "do not run compact-ai unasked". A manual deploy run
    (`gh workflow run ci.yml` with deploy on) still needs his yes; the scheduled runs publish by themselves.
@@ -64,10 +65,18 @@ phone checks, is next. See `docs/3-implementation.md`.
     (a removed or renamed ladder, level, session, metric or record). `tests/unit/badges.test.ts` catches an
     unearnable badge; difficulty is judged by hand. The owner: "check this before every commit".
 
+## compact-ai settings
+
+- **Commit subject** `ai: <one line of what changed>`.
+- **Delivery** Commit to `main` and push to `origin main` (rule 9).
+- **Size check** Use the shared skill's check.
+- **Public repo** `ai/now.md`, `ai/memory/` and `ai/archive/` hold project facts only (rule 1).
+
 ## Commands
 
 | Command | Does |
 |---|---|
+| `pnpm run init` | Sets up a checkout: updates pnpm on PATH if it is older than the pin, moves the pin up to a newer PATH pnpm, then installs (D-102); `--frozen-lockfile` demands the pinned version |
 | `pnpm dev` | The dev server (no service worker, no Content Security Policy) |
 | `pnpm check` | Biome, then TypeScript for the app and for the service worker |
 | `pnpm test` | Vitest: unit, content, database, component and guard tests |

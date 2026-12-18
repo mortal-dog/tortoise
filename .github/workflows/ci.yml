@@ -82,7 +82,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm run init --frozen-lockfile
       - name: Gates (check, test, build)
         run: pnpm check && pnpm test && pnpm build
       - uses: actions/upload-pages-artifact@v5
@@ -122,7 +122,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm run init --frozen-lockfile
       # Most of this job's time: WebKit's system libraries come from apt (about 55 s); the browser itself takes 4 s.
       - run: pnpm exec playwright install --with-deps webkit
       - name: Gate (e2e, shard ${{ matrix.shard }} of 3)
