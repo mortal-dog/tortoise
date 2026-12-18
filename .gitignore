@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+# The personal-term guard key (D-034). Never commit it.
+.guard-key
+# Agent worktrees and local tool state; .claude/skills/ holds only the tracked links to .github/skills/ (D-101)
+.claude/*
+!.claude/skills/
