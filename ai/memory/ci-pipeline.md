@@ -5,16 +5,14 @@ metadata:
   type: project
 ---
 
-**Current policy (2026-12-20, `5ecd451`):** only a manual run on `main` with `deploy`
-enabled can upload a Pages artifact and deploy. The scheduled runs execute the same checks and build.
-The dated decisions below describe how the workflow evolved.
+**Current policy (owner 2026-12-20):** `ci.yml` runs only by manual dispatch. An owner-approved
+run on `main` with `deploy` enabled uploads the Pages artifact and publishes after every gate passes.
+Before the owner disabled deployment schedules in `5ecd451`, the workflow ran twice daily and deployed.
 
-- **Jobs** (`.github/workflows/ci.yml`): `changes` (scheduled runs only; skips the slot when main's head sha is the last
-  green run's), `check, test, build` (`pnpm check && pnpm test && pnpm build`; uploads `dist/` as the Pages artifact;
-  holds the guard key secret), `e2e 1/3` to `e2e 3/3` (each runs `pnpm exec playwright install --with-deps webkit`, then
-  `pnpm e2e --shard=N/3`, with `TORTOISE_E2E_DPR=1`), `deploy` (needs `checks` and `e2e`; main only; Pages set up;
-  a scheduled run or the `deploy` input). A skipped job skips its dependants unless their `if` says otherwise, so
-  `checks` and `e2e` start with `!cancelled()` and `deploy` names each needed job's result.
+- **Jobs** (`.github/workflows/ci.yml`): `check, test, build` (`pnpm check && pnpm test && pnpm build`;
+  holds the guard key secret), `e2e 1/3` to `e2e 3/3` (each runs `pnpm exec playwright install --with-deps webkit`,
+  then `pnpm e2e --shard=N/3`, with `TORTOISE_E2E_DPR=1`), and `deploy` (needs successful `checks` and `e2e`,
+  `main`, Pages configured and the `deploy` input enabled).
 - **The build is deterministic** (the service worker's version is a hash of the files): two builds compared byte for
   byte, so the e2e shards' own builds are the files that deploy, except the version string: since D-065 the build
   counts commits for the app's version, and only the `check, test, build` job (whose `dist/` deploys) checks out with

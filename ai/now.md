@@ -5,8 +5,8 @@
 
 ## Open work and next steps (as of 2026-12-18)
 
-- **Deployment is manual** (2026-12-20, `5ecd451`). The twice-daily CI checks and builds remain.
-  To publish, obtain owner approval for a manual run with `deploy` enabled on `main`. GitHub's
+- **GitHub CI and deployment are manual-only** (owner 2026-12-20). Manual runs check, test
+  and build; an owner-approved run on `main` with `deploy` enabled also publishes Pages. The
   former scheduled deploy of `701e685` was `50356172186` (2026-12-18 18:03 UTC, success).
 - **D-102 (`9688014`): `pnpm run init` sets up a checkout** (`scripts/init-pnpm.mjs`, the same script as the owner's
   French and ib repos, Biome-formatted here). It reads pnpm's version on PATH from an empty temp folder; older than
@@ -479,15 +479,12 @@
   the rerun; give it the same 30-s limit if it fails again.
 - **Docs, code and badges agree before every commit (D-068, AGENTS.md rule 10):** read the change against plan.md and
   the docs 1–3, decisions and AGENTS.md; check no badge becomes impossible, much harder or much easier.
-- **CI/CD (D-039, D-046, D-049):** one workflow `.github/workflows/ci.yml`, run twice a day (13:07 and 23:07 UTC) and
-  by hand ("Run workflow", or `gh workflow run ci.yml --repo mortal-dog/tortoise`, input `deploy` true by default),
-  never on a push or pull request. A scheduled slot works only when main changed since the workflow's last green run
-  (GitHub's run history; nothing written to the repo); a manual run always runs in full. The gates run side by side:
-  `check, test, build` (uploads `dist/` for Pages only on a manual deploy) and three e2e shards at 1x. Deploy waits
-  for all four, on `main` and only after an owner-approved manual run. A run takes about 1:20 to 1:50, mostly the apt install of WebKit's system libraries (23–58 s per job). The owner:
-  CI/CD "like the other repos: runs automatically twice a day, manual deploy supported. That saves GitHub Actions quota,
-  and we can push any number of times without triggering a run." Details and how to test a workflow change without
-  deploying: `ai/memory/ci-pipeline.md`.
+- **CI/CD (D-039, D-046, D-049, updated 2026-12-20):** `.github/workflows/ci.yml` runs by hand
+  ("Run workflow", or `gh workflow run ci.yml --repo mortal-dog/tortoise`, input `deploy` true by
+  default). The gates run in parallel: `check, test, build` and three e2e shards at 1x. An
+  owner-approved run on `main` with `deploy` enabled uploads `dist/` and deploys after the gates
+  pass. Historical CI times were about 1:20 to 1:50, largely the WebKit setup (23–58 s per job).
+  See `ai/memory/ci-pipeline.md` for the earlier schedule policy and testing with deploy off.
 - **Pushes (D-064, AGENTS.md rule 9):** every finished job ends with commit, push to `main` and the shared `compact-ai`
   (`~/Repo/script/.github/skills/compact-ai/SKILL.md`, D-103), unasked,
   once the full gates are green (the owner: "every time, commit, push and compact; no special instruction from me
