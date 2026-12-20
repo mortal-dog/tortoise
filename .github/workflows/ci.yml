@@ -4,7 +4,7 @@
 # request starts a run): twice a day on a schedule, doing real work only when main changed since this workflow's last
 # green run (the state is GitHub's own run history; nothing is written to the repo). A manual run ("Run workflow" on
 # GitHub, or `gh workflow run ci.yml --repo mortal-dog/tortoise`) always runs in full. A red run is not covered: the
-# next slot tries again.
+# next slot tries again. The owner on 2026-12-20 restricted deployment to manual runs.
 #
 # How it runs (D-046): the four gates run side by side. "checks" runs pnpm check, pnpm test and pnpm build and uploads
 # that dist/ for Pages; three "e2e" shards each install WebKit and run a third of the Playwright tests against their
@@ -86,6 +86,7 @@ jobs:
       - name: Gates (check, test, build)
         run: pnpm check && pnpm test && pnpm build
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy
         with:
           path: dist
       - name: Is GitHub Pages set up
@@ -134,7 +135,7 @@ jobs:
     if: >-
       !cancelled() && needs.checks.result == 'success' && needs.e2e.result == 'success' &&
       github.ref == 'refs/heads/main' && needs.checks.outputs.pages == 'true' &&
-      (github.event_name == 'schedule' || inputs.deploy)
+      github.event_name == 'workflow_dispatch' && inputs.deploy
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
