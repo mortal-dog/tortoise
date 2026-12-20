@@ -5,6 +5,10 @@ metadata:
   type: project
 ---
 
+**Current policy (2026-12-20, `5ecd451`):** only a manual run on `main` with `deploy`
+enabled can upload a Pages artifact and deploy. The scheduled runs execute the same checks and build.
+The dated decisions below describe how the workflow evolved.
+
 - **Jobs** (`.github/workflows/ci.yml`): `changes` (scheduled runs only; skips the slot when main's head sha is the last
   green run's), `check, test, build` (`pnpm check && pnpm test && pnpm build`; uploads `dist/` as the Pages artifact;
   holds the guard key secret), `e2e 1/3` to `e2e 3/3` (each runs `pnpm exec playwright install --with-deps webkit`, then

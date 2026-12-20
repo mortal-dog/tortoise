@@ -5,11 +5,9 @@
 
 ## Open work and next steps (as of 2026-12-18)
 
-- **Nothing in flight; the handoff sheet is empty.** Everything up to D-103 is pushed (`9688014`). Live is `701e685`
-  (the app up to D-100), published by the scheduled runs, the latest 50356172186 (2026-12-18 18:03 UTC, success); the
-  next scheduled run publishes `9688014`, whose CI is the first with `pnpm run init --frozen-lockfile` and pnpm
-  12.30.1 (D-102): if that run fails at setup, look there first. The schedule's times are 13:07 and 23:07 UTC, but
-  GitHub starts the runs hours late. No manual deploy run was asked for.
+- **Deployment is manual** (2026-12-20, `5ecd451`). The twice-daily CI checks and builds remain.
+  To publish, obtain owner approval for a manual run with `deploy` enabled on `main`. GitHub's
+  former scheduled deploy of `701e685` was `50356172186` (2026-12-18 18:03 UTC, success).
 - **D-102 (`9688014`): `pnpm run init` sets up a checkout** (`scripts/init-pnpm.mjs`, the same script as the owner's
   French and ib repos, Biome-formatted here). It reads pnpm's version on PATH from an empty temp folder; older than
   `package.json`'s `packageManager` pin, it runs `pnpm self-update`; newer, it moves the pin up, installs, and puts the
@@ -485,16 +483,16 @@
   by hand ("Run workflow", or `gh workflow run ci.yml --repo mortal-dog/tortoise`, input `deploy` true by default),
   never on a push or pull request. A scheduled slot works only when main changed since the workflow's last green run
   (GitHub's run history; nothing written to the repo); a manual run always runs in full. The gates run side by side:
-  `check, test, build` (uploads `dist/` for Pages) and three e2e shards at 1x; the deploy waits for all four, from main
-  only. A run takes about 1:20 to 1:50, mostly the apt install of WebKit's system libraries (23–58 s per job). The owner:
+  `check, test, build` (uploads `dist/` for Pages only on a manual deploy) and three e2e shards at 1x. Deploy waits
+  for all four, on `main` and only after an owner-approved manual run. A run takes about 1:20 to 1:50, mostly the apt install of WebKit's system libraries (23–58 s per job). The owner:
   CI/CD "like the other repos: runs automatically twice a day, manual deploy supported. That saves GitHub Actions quota,
   and we can push any number of times without triggering a run." Details and how to test a workflow change without
   deploying: `ai/memory/ci-pipeline.md`.
 - **Pushes (D-064, AGENTS.md rule 9):** every finished job ends with commit, push to `main` and the shared `compact-ai`
   (`~/Repo/script/.github/skills/compact-ai/SKILL.md`, D-103), unasked,
   once the full gates are green (the owner: "every time, commit, push and compact; no special instruction from me
-  needed, it is the default routine"; his picker: this repo only). A scheduled run then publishes `main`. A manual run
-  that deploys still needs his yes in a picker; a run with `-f deploy=false`, or on a branch, never deploys. Do not
+  needed, it is the default routine"; his picker: this repo only). Publishing `main` requires a manual run
+  and his yes in a picker; a run with `-f deploy=false`, or on a branch, never deploys. Do not
   chain a commit and a push in one command.
 - **The personal-term guard needs the untracked `.guard-key`** at the repo root (D-034); CI has it as the secret
   `TORTOISE_GUARD_KEY`. Copy it into an agent's worktree (never print it). Details: `ai/memory/guard-tests.md`.

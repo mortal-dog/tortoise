@@ -51,13 +51,13 @@ phone checks, is next. See `docs/3-implementation.md`.
      Drive backup (D-054), and YouTube's privacy-enhanced player (`youtube-nocookie.com`), only after the user taps an
      exercise's name (D-060);
    - English UI.
-8. **Publishing:** CI/CD (`.github/workflows/ci.yml`) runs twice a day and by hand, never on a push (D-039); a scheduled
-   run publishes whatever is on `main`.
+8. **Publishing:** GitHub Actions checks, tests and builds twice daily and on demand. Only an
+   owner-approved manual run of `.github/workflows/ci.yml` with `deploy` enabled publishes Pages.
 9. **Finish every job with commit, push and compact, unasked (D-064).** When a job's gates are green: commit, push to
    `main`, then run the shared `compact-ai` skill (`~/Repo/script/.github/skills/compact-ai/SKILL.md`, with the settings below). The owner: "record this rule: every time, commit, push and compact; no
    special instruction from me needed, it is the default routine" (his picker: this repo only). It replaces, here only,
    the picker before a push to `main` and the global "do not run compact-ai unasked". A manual deploy run
-   (`gh workflow run ci.yml` with deploy on) still needs his yes; the scheduled runs publish by themselves.
+   (`gh workflow run ci.yml` with deploy on) requires his approval. Scheduled runs check the app.
 10. **Before every commit, docs, code and badges agree (D-068).** Read the change against every doc that describes it
     (`docs/plan.md`, `docs/1-app-design.md`, `docs/2-exercise-plan.md`, `docs/3-implementation.md`,
     `docs/decisions.md`, this file) and fix what no longer matches. Then check the badges (`src/data/milestones.ts`,
